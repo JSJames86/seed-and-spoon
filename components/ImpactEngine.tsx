@@ -1,381 +1,523 @@
 "use client";
 
-import { useState } from "react";
+/**
+ * Impact Engine v2.
+ *
+ *   1. Where New Jersey Is     (need_estimates, live)
+ *   2. Where Seed & Spoon Is   (impact_org_snapshot(), live, aggregates only)
+ *   3. Where We Can Go         (projections anchored to 1 and 2)
+ *
+ * Seed & Spoon doesn't plan to close this gap alone. "Our path" is Seed &
+ * Spoon's own plan; "What it takes, together" are shared goals for schools,
+ * parent leaders, community groups and policymakers, with Seed & Spoon as one
+ * partner. Never present the Together goals as Seed & Spoon's fundraising
+ * targets.
+ */
+import { useEffect, useMemo, useState } from "react";
+import {
+  calcOutputs,
+  childrenPerFamily,
+  countySlug,
+  DEFAULT_COST_PER_MEAL_EQUIVALENT,
+  fmt,
+  fmtDollar,
+  fmtPct,
+  HOME_COUNTY,
+  MEAL_EQUIVALENTS_PER_CHILD_WEEK,
+  OUR_PHASES,
+  pct,
+  PILOT_CAPACITY_CHILDREN,
+  VOLUNTEER_HOURS_PER_FAMILY_WEEK,
+  type NeedData,
+  type OrgSnapshot,
+} from "@/lib/impactEngine/model";
+import NeedSection from "./impact/NeedSection";
+import OrgSection from "./impact/OrgSection";
+import { BRAND, card, grid, label, ProgressBar, SectionHeader, StatCard } from "./impact/ui";
 
-const BRAND = {
-  green: "#2d5a27",
-  greenLight: "#4FAF3B",
-  orange: "#E86A1D",
-  cream: "#FAF7F2",
-  dark: "#1a1a1a",
-  muted: "#6b7280",
-};
+type Selection =
+  | { kind: "ours"; id: 1 | 2 | 3 }
+  | { kind: "together"; id: "county" | "state" }
+  | { kind: "custom" };
 
-const PHASES = [
-  { id: 1, label: "Phase 1", name: "Pilot", families: 25, year: "2025–2026" },
-  { id: 2, label: "Phase 2", name: "Growth", families: 500, year: "2026–2027" },
-  { id: 3, label: "Phase 3", name: "Scale", families: 10000, year: "2028–2030" },
-  { id: 4, label: "Phase 4", name: "Full Deploy", families: 50000, year: "2031+" },
-];
+export default function ImpactEngine({ need, org }: { need: NeedData | null; org: OrgSnapshot | null }) {
+  const counties = need?.counties ?? [];
+  const [county, setCounty] = useState<string>(HOME_COUNTY);
+  const [costPerMeal, setCostPerMeal] = useState(DEFAULT_COST_PER_MEAL_EQUIVALENT);
+  const [selection, setSelection] = useState<Selection>({ kind: "ours", id: 1 });
+  const [ourPhaseId, setOurPhaseId] = useState<1 | 2 | 3>(1);
+  const [customChildren, setCustomChildren] = useState<number | null>(null);
+  const [yourPart, setYourPart] = useState<number | null>(null);
+  const [tab, setTab] = useState("outputs");
 
-const NEWARK_ZONES = [
-  { name: "Newark South", county: "Essex", pop: 42713 },
-  { name: "Newark West", county: "Essex", pop: 49065 },
-  { name: "Newark North & Central", county: "Essex", pop: 49741 },
-  { name: "Newark East", county: "Essex", pop: 40427 },
-  { name: "East Orange", county: "Essex", pop: 45808 },
-  { name: "Irvington", county: "Essex", pop: 28367 },
-  { name: "Orange / West Orange", county: "Essex", pop: 35976 },
-];
+  // County lives in the URL (?county=camden) so people can share their county's view.
+  useEffect(() => {
+    const slug = new URLSearchParams(window.location.search).get("county");
+    const match = counties.find((c) => countySlug(c.name) === slug);
+    if (match) setCounty(match.name);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  function chooseCounty(name: string) {
+    setCounty(name);
+    const url = new URL(window.location.href);
+    if (name === HOME_COUNTY) url.searchParams.delete("county");
+    else url.searchParams.set("county", countySlug(name));
+    window.history.replaceState(null, "", url.toString());
+  }
 
-const TOTAL_FOOD_DESERT_POP = NEWARK_ZONES.reduce((a, z) => a + z.pop, 0);
-const CHILD_RATE = 0.24;
-const AVG_HOUSEHOLD_SIZE = 3.6;
-const MEALS_PER_KIT = 10; // 5 Loaves weekend kit: 10 meal-equivalents
-const KITS_PER_FAMILY_WEEK = 1;
-const GROCERY_TRIPS_AVOIDED_PER_WEEK = 1.5;
-const LBS_PER_KIT = 12;
-const WEEKS_PER_YEAR = 52;
+  const countyRow = counties.find((c) => c.name === county) ?? null;
+  const homeRow = counties.find((c) => c.name === HOME_COUNTY) ?? null;
+  const countyNeed = countyRow?.count ?? null;
+  const stateNeed = need?.state?.count ?? null;
+  const hasTogether = countyNeed !== null && stateNeed !== null;
+  const kidsPerFamily = childrenPerFamily(org);
 
-function fmt(n: number) {
-  if (n >= 1_000_000) return (n / 1_000_000).toFixed(1) + "M";
-  if (n >= 1_000) return (n / 1_000).toFixed(1) + "K";
-  return n.toLocaleString();
-}
+  const togetherGoals = hasTogether
+    ? [
+        { id: "county" as const, name: `Every food-insecure child in ${county} County`, children: countyNeed!, of: countyNeed!, ofLabel: `${county} County` },
+        { id: "state" as const, name: "Every food-insecure child in New Jersey", children: stateNeed!, of: stateNeed!, ofLabel: "New Jersey" },
+      ]
+    : [];
 
-function fmtDollar(n: number) {
-  if (n >= 1_000_000) return "$" + (n / 1_000_000).toFixed(2) + "M";
-  if (n >= 1_000) return "$" + (n / 1_000).toFixed(0) + "K";
-  return "$" + n.toLocaleString();
-}
+  const selectedChildren = (() => {
+    if (selection.kind === "custom") return customChildren ?? 0;
+    if (selection.kind === "ours") return OUR_PHASES.find((p) => p.id === selection.id)!.children;
+    return togetherGoals.find((g) => g.id === selection.id)?.children ?? 0;
+  })();
+  const selectedOurPhase = selection.kind === "ours" ? OUR_PHASES.find((p) => p.id === selection.id)! : null;
+  const out = calcOutputs(
+    selectedChildren,
+    costPerMeal,
+    selectedOurPhase?.families ? selectedOurPhase.children / selectedOurPhase.families : kidsPerFamily
+  );
+  const countyShare = pct(selectedChildren, countyNeed);
+  const stateShare = pct(selectedChildren, stateNeed);
 
-function calcOutputs(families: number, costPerKit: number) {
-  const people = Math.round(families * AVG_HOUSEHOLD_SIZE);
-  const children = Math.round(people * CHILD_RATE);
-  const mealsPerYear = families * KITS_PER_FAMILY_WEEK * MEALS_PER_KIT * WEEKS_PER_YEAR;
-  const lbsPerYear = families * KITS_PER_FAMILY_WEEK * LBS_PER_KIT * WEEKS_PER_YEAR;
-  const tripsAvoided = Math.round(families * GROCERY_TRIPS_AVOIDED_PER_WEEK * WEEKS_PER_YEAR);
-  const annualCost = families * KITS_PER_FAMILY_WEEK * costPerKit * WEEKS_PER_YEAR;
-  const costPerMeal = annualCost / mealsPerYear;
-  const coveragePct = ((families * AVG_HOUSEHOLD_SIZE) / TOTAL_FOOD_DESERT_POP * 100).toFixed(1);
-  const mealsPerDollar = 1 / costPerMeal;
-  const familiesPer100k = Math.round(100000 / (costPerKit * WEEKS_PER_YEAR));
-  const familiesPerMillion = Math.round(1_000_000 / (costPerKit * WEEKS_PER_YEAR));
-  return {
-    people, children, mealsPerYear, lbsPerYear, tripsAvoided,
-    annualCost, costPerMeal, coveragePct, mealsPerDollar,
-    familiesPer100k, familiesPerMillion,
-  };
-}
+  const ourPhase = OUR_PHASES.find((p) => p.id === ourPhaseId)!;
+  const fiveLoaves = org?.campaigns.find((c) => c.slug === "five-loaves");
+  const raisedTowardPath = (fiveLoaves ? fiveLoaves.raised_cash + fiveLoaves.in_kind : 0) + (org?.giving.unrestricted_total ?? 0);
 
-function StatCard({ label, value, sub, accent }: { label: string; value: string; sub?: string; accent?: boolean }) {
+  const grantRows = useMemo(
+    () => [10_000, 50_000, 100_000, 500_000, 1_000_000].map((funding) => {
+      const children = Math.floor(funding / out.perChild);
+      const o = calcOutputs(children, costPerMeal, kidsPerFamily);
+      return { funding, ...o };
+    }),
+    [out.perChild, costPerMeal, kidsPerFamily]
+  );
+
+  const isTogether = selection.kind === "together";
+  const scenarioLabel =
+    selection.kind === "ours" ? `${OUR_PHASES.find((p) => p.id === selection.id)!.name} phase`
+    : selection.kind === "together" ? togetherGoals.find((g) => g.id === selection.id)?.name ?? ""
+    : "Custom scenario";
+
   return (
-    <div style={{
-      background: "#fff",
-      border: `1px solid ${accent ? BRAND.orange : "#e5e7eb"}`,
-      borderLeft: `4px solid ${accent ? BRAND.orange : BRAND.greenLight}`,
-      borderRadius: 8,
-      padding: "16px 20px",
-      display: "flex",
-      flexDirection: "column" as const,
-      gap: 4,
-    }}>
-      <span style={{ fontSize: 11, fontFamily: "monospace", color: BRAND.muted, textTransform: "uppercase" as const, letterSpacing: "0.08em" }}>{label}</span>
-      <span style={{ fontSize: 26, fontWeight: 800, color: accent ? BRAND.orange : BRAND.green, lineHeight: 1.1 }}>{value}</span>
-      {sub && <span style={{ fontSize: 12, color: BRAND.muted, fontFamily: "monospace" }}>{sub}</span>}
+    <div style={{ fontFamily: "sans-serif", background: BRAND.cream, minHeight: "100vh", padding: "0 0 60px" }}>
+      <div style={{ background: BRAND.green, padding: "28px 32px 24px" }}>
+        <div style={{ fontSize: 13, fontFamily: "monospace", color: "rgba(255,255,255,0.8)", letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: 6 }}>🌱 Seed &amp; Spoon</div>
+        <h1 style={{ margin: 0, fontSize: 28, color: "#fff", fontWeight: 900 }}>Impact Engine</h1>
+        <p style={{ margin: "8px 0 0", fontSize: 14, color: "rgba(255,255,255,0.85)", maxWidth: 640, lineHeight: 1.5 }}>
+          Where New Jersey is, where Seed &amp; Spoon is, and what it would take, together, to make sure no child goes without the nutrition they need.
+        </p>
+      </div>
+
+      <div style={{ padding: "24px 20px", maxWidth: 960, margin: "0 auto" }}>
+        {need && <NeedSection need={need} selectedCounty={county} />}
+        <OrgSection org={org} homeCountyNeed={homeRow?.count ?? null} />
+
+        {/* ───────────── 3. Where we can go ───────────── */}
+        <section aria-labelledby="where-we-can-go">
+          <SectionHeader id="where-we-can-go" eyebrow="3 · Projections" title="Where We Can Go" />
+
+          {hasTogether && (
+            <p style={{ ...card, margin: "0 0 16px", fontSize: 15, lineHeight: 1.6, borderLeft: `4px solid ${BRAND.green}` }}>
+              <strong>Today:</strong> {org ? `${org.applications.children.toLocaleString("en-US")} children applied for ${PILOT_CAPACITY_CHILDREN} pilot spots. ` : ""}
+              <strong>{county} County:</strong> {countyNeed!.toLocaleString("en-US")} food-insecure children.{" "}
+              <strong>Reaching all of them together:</strong> {fmtDollar(countyNeed! * out.perChild)}/year.
+            </p>
+          )}
+          {!need && (
+            <p style={{ ...card, margin: "0 0 16px", fontSize: 14, color: BRAND.muted }}>
+              County need data is temporarily unavailable, so only Seed &amp; Spoon&apos;s own phases are shown.
+            </p>
+          )}
+
+          <div style={{ ...grid(260), marginBottom: 16 }}>
+            {hasTogether && (
+              <div style={card}>
+                <label htmlFor="county-picker" style={{ ...label, display: "block", marginBottom: 6 }}>Your county</label>
+                <select
+                  id="county-picker"
+                  value={county}
+                  onChange={(e) => chooseCounty(e.target.value)}
+                  style={{ width: "100%", padding: "8px 10px", fontSize: 16, borderRadius: 6, border: `1px solid ${BRAND.border}`, background: "#fff" }}
+                >
+                  {counties.map((c) => <option key={c.name} value={c.name}>{c.name} County</option>)}
+                </select>
+                <p style={{ margin: "6px 0 0", fontSize: 12, color: BRAND.muted }}>Share this page and it opens on your county.</p>
+              </div>
+            )}
+            <div style={card}>
+              <label htmlFor="cost-per-meal" style={{ ...label, display: "block", marginBottom: 6 }}>Cost per meal-equivalent</label>
+              <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+                <input
+                  id="cost-per-meal"
+                  type="range" min={3} max={12} step={0.25} value={costPerMeal}
+                  onChange={(e) => setCostPerMeal(Number(e.target.value))}
+                  aria-valuetext={`$${costPerMeal.toFixed(2)} per meal-equivalent`}
+                  style={{ flex: 1, accentColor: BRAND.green }}
+                />
+                <span style={{ fontSize: 22, fontWeight: 800, color: BRAND.green, minWidth: 64 }}>${costPerMeal.toFixed(2)}</span>
+              </div>
+              <p style={{ margin: "6px 0 0", fontSize: 12, color: BRAND.muted }}>
+                $5 is Seed &amp; Spoon&apos;s standard. {MEAL_EQUIVALENTS_PER_CHILD_WEEK} meal-equivalents per child per week, year-round = {fmtDollar(out.perChild)} per child per year.
+              </p>
+            </div>
+          </div>
+
+          {/* Our path */}
+          <h3 style={{ margin: "0 0 4px", fontSize: 17, color: BRAND.dark }}>Our path</h3>
+          <p style={{ margin: "0 0 10px", fontSize: 13, color: BRAND.muted }}>Seed &amp; Spoon&apos;s own plan.</p>
+          <div style={{ ...grid(220), marginBottom: 22 }}>
+            {OUR_PHASES.map((p) => {
+              const o = calcOutputs(p.children, costPerMeal, p.families ? p.children / p.families : kidsPerFamily);
+              const active = selection.kind === "ours" && selection.id === p.id;
+              return (
+                <button
+                  key={p.id}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => { setSelection({ kind: "ours", id: p.id }); setOurPhaseId(p.id); }}
+                  style={phaseButton(active)}
+                >
+                  <div style={{ fontSize: 11, fontFamily: "monospace", color: active ? "rgba(255,255,255,0.8)" : BRAND.muted, textTransform: "uppercase" }}>
+                    Phase {p.id}{p.period ? ` · ${p.period}` : ""}
+                  </div>
+                  <div style={{ fontSize: 18, fontWeight: 800, color: active ? "#fff" : BRAND.dark }}>{p.name}</div>
+                  <div style={{ fontSize: 22, fontWeight: 800, color: active ? "#c8f0bd" : BRAND.green, marginTop: 4 }}>{fmt(p.children)} <span style={{ fontSize: 12, fontWeight: 500 }}>children</span></div>
+                  <div style={{ fontSize: 12, fontFamily: "monospace", color: active ? "rgba(255,255,255,0.8)" : BRAND.muted, marginTop: 4 }}>
+                    {p.families ? `up to ${p.families}` : `~${fmt(o.families)}`} families · {fmtDollar(o.annualCost)}/yr
+                    {homeRow?.count ? ` · ${fmtPct(pct(p.children, homeRow.count))} of ${HOME_COUNTY}` : ""}
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Together */}
+          {hasTogether && (
+            <>
+              <h3 style={{ margin: "0 0 4px", fontSize: 17, color: BRAND.dark }}>What it takes, together</h3>
+              <p style={{ margin: "0 0 10px", fontSize: 14, color: BRAND.dark, lineHeight: 1.6 }}>
+                No single organization will close this gap. These are shared goals for schools, parent leaders, community
+                groups, and policymakers, with Seed &amp; Spoon as one partner.
+              </p>
+              <div style={{ ...grid(280), marginBottom: 12 }}>
+                {togetherGoals.map((g) => {
+                  const o = calcOutputs(g.children, costPerMeal, kidsPerFamily);
+                  const active = selection.kind === "together" && selection.id === g.id;
+                  return (
+                    <button key={g.id} type="button" aria-pressed={active} onClick={() => setSelection({ kind: "together", id: g.id })} style={phaseButton(active)}>
+                      <div style={{ fontSize: 11, fontFamily: "monospace", color: active ? "rgba(255,255,255,0.8)" : BRAND.muted, textTransform: "uppercase" }}>Shared goal</div>
+                      <div style={{ fontSize: 16, fontWeight: 800, color: active ? "#fff" : BRAND.dark, lineHeight: 1.3 }}>{g.name}</div>
+                      <div style={{ fontSize: 22, fontWeight: 800, color: active ? "#c8f0bd" : BRAND.green, marginTop: 4 }}>{fmt(g.children)} <span style={{ fontSize: 12, fontWeight: 500 }}>children</span></div>
+                      <div style={{ fontSize: 12, fontFamily: "monospace", color: active ? "rgba(255,255,255,0.8)" : BRAND.muted, marginTop: 4 }}>
+                        ~{fmt(o.families)} families · {fmtDollar(o.annualCost)}/yr combined
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Shared bar */}
+              <SharedBar
+                goal={togetherGoals.find((g) => isTogether && g.id === (selection as { id: string }).id) ?? togetherGoals[0]}
+                ours={ourPhase.children}
+                oursLabel={`Seed & Spoon (${ourPhase.name})`}
+                yourPart={yourPart}
+                perChild={out.perChild}
+              />
+              <div style={{ ...card, marginBottom: 22 }}>
+                <label htmlFor="your-part" style={{ ...label, display: "block", marginBottom: 6 }}>Your part (optional)</label>
+                <input
+                  id="your-part"
+                  type="number" min={0} inputMode="numeric" placeholder="Number of children you could reach"
+                  value={yourPart ?? ""}
+                  onChange={(e) => setYourPart(e.target.value ? Math.max(0, Number(e.target.value)) : null)}
+                  style={{ width: "100%", padding: "8px 12px", border: `1px solid ${BRAND.border}`, borderRadius: 6, fontSize: 16, fontFamily: "monospace" }}
+                />
+                <p style={{ margin: "6px 0 0", fontSize: 13, color: BRAND.muted, lineHeight: 1.5 }}>
+                  Run a pantry, a school, a congregation, or a council office? Enter how many children you could reach and see your share.
+                  {yourPart ? ` That's ${fmtDollar(yourPart * out.perChild)} a year at full coverage.` : ""} Nothing you enter is saved or sent anywhere.
+                </p>
+              </div>
+            </>
+          )}
+
+          {/* Custom */}
+          <div style={{ ...card, marginBottom: 20 }}>
+            <label htmlFor="custom-children" style={{ ...label, display: "block", marginBottom: 6 }}>Custom number of children</label>
+            <div style={{ display: "flex", gap: 10 }}>
+              <input
+                id="custom-children"
+                type="number" min={1} inputMode="numeric" placeholder="e.g. 2500"
+                value={customChildren ?? ""}
+                onChange={(e) => {
+                  const v = e.target.value ? Math.max(0, Number(e.target.value)) : null;
+                  setCustomChildren(v);
+                  setSelection(v ? { kind: "custom" } : { kind: "ours", id: ourPhaseId });
+                }}
+                style={{ flex: 1, padding: "8px 12px", border: `1px solid ${BRAND.border}`, borderRadius: 6, fontSize: 16, fontFamily: "monospace" }}
+              />
+              {customChildren !== null && (
+                <button type="button" onClick={() => { setCustomChildren(null); setSelection({ kind: "ours", id: ourPhaseId }); }}
+                  style={{ padding: "8px 14px", background: "#f3f4f6", border: "none", borderRadius: 6, cursor: "pointer", fontSize: 13 }}>
+                  Clear
+                </button>
+              )}
+            </div>
+          </div>
+
+          {/* Funding progress: our path only */}
+          {selection.kind === "ours" && org && (
+            <div style={{ ...card, marginBottom: 20, borderLeft: `4px solid ${BRAND.orange}` }}>
+              <div style={label}>Funding the {ourPhase.name.toLowerCase()} phase · year-round</div>
+              <div style={{ ...grid(160), marginTop: 8 }}>
+                <div><div style={{ fontSize: 20, fontWeight: 800, color: BRAND.green }}>{fmtDollar(out.annualCost)}</div><div style={{ fontSize: 12, color: BRAND.muted }}>annual cost</div></div>
+                <div><div style={{ fontSize: 20, fontWeight: 800, color: BRAND.green }}>{fmtDollar(raisedTowardPath)}</div><div style={{ fontSize: 12, color: BRAND.muted }}>raised so far</div></div>
+                <div><div style={{ fontSize: 20, fontWeight: 800, color: BRAND.orangeDark }}>{fmtDollar(Math.max(0, out.annualCost - raisedTowardPath))}</div><div style={{ fontSize: 12, color: BRAND.muted }}>still needed</div></div>
+              </div>
+              {out.weeklyCost > 0 && (
+                <p style={{ margin: "10px 0 0", fontSize: 14, color: BRAND.dark }}>
+                  What&apos;s raised so far covers{" "}
+                  <strong>{(raisedTowardPath / out.weeklyCost).toFixed(raisedTowardPath / out.weeklyCost < 1 ? 2 : 1)} weeks</strong>{" "}
+                  for every child in this phase. Every gift adds days.
+                </p>
+              )}
+              <p style={{ margin: "8px 0 0", fontSize: 12, color: BRAND.muted }}>
+                The 2027 pilot itself runs 15 weekends; its campaign goal is on the 5 Loaves page. This view models year-round coverage.
+              </p>
+            </div>
+          )}
+
+          {/* Tabs */}
+          <div role="tablist" aria-label="Projection details" style={{ display: "flex", gap: 4, marginBottom: 16, background: "#e5e7eb", borderRadius: 8, padding: 4 }}>
+            {[
+              { id: "outputs", label: "Outputs" },
+              { id: "grant", label: "Grant Calculator" },
+              { id: "coverage", label: "Coverage" },
+              { id: "kpis", label: "KPIs" },
+            ].map((t) => (
+              <button key={t.id} type="button" role="tab" aria-selected={tab === t.id} onClick={() => setTab(t.id)} style={{
+                flex: 1, padding: "8px 4px", border: "none", borderRadius: 6,
+                background: tab === t.id ? "#fff" : "transparent",
+                color: tab === t.id ? BRAND.green : BRAND.muted,
+                fontFamily: "monospace", fontSize: 11, fontWeight: tab === t.id ? 700 : 500,
+                cursor: "pointer", textTransform: "uppercase",
+                boxShadow: tab === t.id ? "0 1px 3px rgba(0,0,0,0.1)" : "none",
+              }}>{t.label}</button>
+            ))}
+          </div>
+          <div style={{ fontSize: 13, color: BRAND.muted, marginBottom: 10 }}>Showing: <strong style={{ color: BRAND.dark }}>{scenarioLabel}</strong> · {selectedChildren.toLocaleString("en-US")} children</div>
+
+          {tab === "outputs" && (
+            <div role="tabpanel">
+              <div style={{ ...grid(200), marginBottom: 14 }}>
+                <StatCard label="Children" value={fmt(out.children)} sub={selectedOurPhase?.families ? `up to ${selectedOurPhase.families} families (pilot plan)` : `~${fmt(out.families)} families (based on 5 Loaves applicants)`} accent />
+                <StatCard label="Meal-equivalents / year" value={fmt(out.mealEqPerYear)} sub={`${MEAL_EQUIVALENTS_PER_CHILD_WEEK} per child per week`} />
+                <StatCard label="Lbs food / year" value={fmt(out.lbsPerYear)} sub="est. 1.2 lbs per meal-equivalent" />
+                <StatCard label="Grocery trips avoided" value={fmt(out.tripsAvoided)} sub="per year, est." />
+                <StatCard label={`Share of ${county} need`} value={fmtPct(countyShare)} sub={countyNeed ? `of ${countyNeed.toLocaleString("en-US")} children` : "need data unavailable"} accent />
+                <StatCard label="Share of NJ need" value={fmtPct(stateShare)} sub={stateNeed ? `of ${stateNeed.toLocaleString("en-US")} children` : "need data unavailable"} />
+              </div>
+              <div style={{ ...grid(200), marginBottom: 14 }}>
+                <StatCard label="Annual cost" value={fmtDollar(out.annualCost)} sub="year-round, full coverage" />
+                <StatCard label="Cost per meal-equivalent" value={`$${costPerMeal.toFixed(2)}`} sub="fully loaded" />
+                <StatCard label="Cost per child / year" value={fmtDollar(out.perChild)} />
+                <StatCard label="Children per $100K" value={fmt(out.childrenPer100k)} sub="covered year-round" />
+              </div>
+              <div style={{ background: BRAND.green, borderRadius: 10, padding: "20px 24px" }}>
+                <div style={{ fontSize: 11, fontFamily: "monospace", color: "rgba(255,255,255,0.8)", textTransform: "uppercase", marginBottom: 10 }}>📋 Grant statement</div>
+                <p style={{ margin: 0, color: "#fff", fontSize: 14, lineHeight: 1.7, fontStyle: "italic" }}>
+                  {isTogether ? (
+                    <>&ldquo;Reaching all {selectedChildren.toLocaleString("en-US")} food-insecure children in {togetherGoals.find((g) => g.id === (selection as { id: string }).id)?.ofLabel} would take approximately <strong>{fmt(out.mealEqPerYear)} meal-equivalents</strong> a year, at a combined full-coverage, year-round cost of <strong>{fmtDollar(out.annualCost)}</strong> (${costPerMeal.toFixed(2)} per meal-equivalent). No single organization will meet this alone; Seed &amp; Spoon&apos;s Impact Engine helps schools, community groups, and policymakers see their share.&rdquo;</>
+                  ) : (
+                    <>&ldquo;At {selectedChildren.toLocaleString("en-US")} children, Seed &amp; Spoon&apos;s operating model projects approximately <strong>{fmt(out.mealEqPerYear)} meal-equivalents</strong> a year, at a full-coverage, year-round cost of <strong>{fmtDollar(out.annualCost)}</strong> (${costPerMeal.toFixed(2)} per meal-equivalent, {fmtDollar(out.perChild)} per child).{countyNeed ? <> This represents <strong>{fmtPct(countyShare)}</strong> of the estimated {countyNeed.toLocaleString("en-US")} food-insecure children in {county} County.</> : null}&rdquo;</>
+                  )}
+                </p>
+              </div>
+            </div>
+          )}
+
+          {tab === "grant" && (
+            <div role="tabpanel">
+              <p style={{ margin: "0 0 10px", fontSize: 13, color: BRAND.muted }}>What a year of funding covers at ${costPerMeal.toFixed(2)} per meal-equivalent, year-round.</p>
+              {grantRows.map((r) => (
+                <div key={r.funding} style={{ ...card, marginBottom: 8, padding: "14px 18px" }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
+                    <span style={{ fontSize: 20, fontWeight: 800, color: BRAND.orangeDark }}>{fmtDollar(r.funding)}</span>
+                    <span style={{ fontSize: 12, fontFamily: "monospace", color: BRAND.muted }}>per year</span>
+                  </div>
+                  <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 8 }}>
+                    {[
+                      { l: "Children", v: fmt(r.children) },
+                      { l: "Families", v: fmt(r.families) },
+                      { l: "Meal-eq.", v: fmt(r.mealEqPerYear) },
+                      { l: "Lbs food", v: fmt(r.lbsPerYear) },
+                    ].map((s) => (
+                      <div key={s.l} style={{ textAlign: "center" }}>
+                        <div style={{ fontSize: 16, fontWeight: 700, color: BRAND.green }}>{s.v}</div>
+                        <div style={{ fontSize: 11, fontFamily: "monospace", color: BRAND.muted }}>{s.l}</div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {tab === "coverage" && (
+            <div role="tabpanel">
+              {[
+                countyRow && { name: `${county} County`, need: countyRow.count },
+                county !== HOME_COUNTY && homeRow && { name: `${HOME_COUNTY} County`, need: homeRow.count },
+                need?.state && { name: "New Jersey", need: need.state.count },
+              ].filter(Boolean).map((g) => {
+                const { name, need: n } = g as { name: string; need: number | null };
+                if (!n) return null;
+                const reached = Math.min(n, selectedChildren);
+                const p = pct(reached, n);
+                return (
+                  <div key={name} style={{ ...card, marginBottom: 8, padding: "14px 18px" }}>
+                    <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 8 }}>
+                      <div>
+                        <div style={{ fontWeight: 700, fontSize: 14, color: BRAND.dark }}>{name}</div>
+                        <div style={{ fontSize: 12, fontFamily: "monospace", color: BRAND.muted }}>{n.toLocaleString("en-US")} food-insecure children</div>
+                      </div>
+                      <div style={{ textAlign: "right" }}>
+                        <div style={{ fontSize: 18, fontWeight: 800, color: BRAND.green }}>{fmtPct(p)}</div>
+                        <div style={{ fontSize: 12, fontFamily: "monospace", color: BRAND.muted }}>{reached.toLocaleString("en-US")} reached</div>
+                      </div>
+                    </div>
+                    <ProgressBar value={reached} max={n} labelText={`${name}: ${fmtPct(p)} of food-insecure children reached in this scenario`} />
+                  </div>
+                );
+              })}
+              {!need && <p style={{ fontSize: 13, color: BRAND.muted }}>Coverage needs the county data, which is temporarily unavailable.</p>}
+            </div>
+          )}
+
+          {tab === "kpis" && (
+            <div role="tabpanel">
+              {[
+                {
+                  category: "Operational KPIs", color: BRAND.green,
+                  items: [
+                    { kpi: "Meal kits delivered / week", target: fmt(out.children), unit: "kits (1 per child)" },
+                    { kpi: "Meal-equivalents / week", target: fmt(out.children * MEAL_EQUIVALENTS_PER_CHILD_WEEK), unit: "meal-eq." },
+                    { kpi: "Lbs food distributed / week", target: fmt(Math.round(out.lbsPerYear / 52)), unit: "lbs" },
+                    { kpi: "On-time delivery rate", target: "≥ 95%", unit: "target" },
+                    { kpi: "Volunteer hours / week", target: fmt(Math.ceil(out.families * VOLUNTEER_HOURS_PER_FAMILY_WEEK)), unit: "hrs est." },
+                  ],
+                },
+                {
+                  category: "Impact KPIs", color: BRAND.orangeDark,
+                  items: [
+                    { kpi: "Children reached", target: fmt(out.children), unit: "children" },
+                    { kpi: "Families reached", target: fmt(out.families), unit: "est." },
+                    { kpi: `Share of ${county} need`, target: fmtPct(countyShare), unit: "children" },
+                    { kpi: "Grocery trips avoided / yr", target: fmt(out.tripsAvoided), unit: "trips" },
+                    { kpi: "Family retention rate", target: "≥ 80%", unit: "target" },
+                  ],
+                },
+                {
+                  category: "Financial KPIs", color: "#4f46e5",
+                  items: [
+                    { kpi: "Annual cost", target: fmtDollar(out.annualCost), unit: "projected" },
+                    { kpi: "Cost per meal-equivalent", target: `$${costPerMeal.toFixed(2)}`, unit: "fully loaded" },
+                    { kpi: "Cost per child / year", target: fmtDollar(out.perChild), unit: "year-round" },
+                    { kpi: "Children per $100K", target: fmt(out.childrenPer100k), unit: "annually" },
+                    { kpi: "Children per $1M", target: fmt(out.childrenPerMillion), unit: "annually" },
+                  ],
+                },
+              ].map((section) => (
+                <div key={section.category} style={{ marginBottom: 16 }}>
+                  <div style={{ fontSize: 11, fontFamily: "monospace", color: section.color, textTransform: "uppercase", marginBottom: 8, fontWeight: 700 }}>{section.category}</div>
+                  {section.items.map((item) => (
+                    <div key={item.kpi} style={{ ...card, padding: "10px 16px", display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 6 }}>
+                      <span style={{ fontSize: 13, color: BRAND.dark }}>{item.kpi}</span>
+                      <div style={{ textAlign: "right" }}>
+                        <span style={{ fontSize: 15, fontWeight: 800, color: section.color }}>{item.target}</span>
+                        <span style={{ fontSize: 11, fontFamily: "monospace", color: BRAND.muted, marginLeft: 6 }}>{item.unit}</span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
+          )}
+        </section>
+
+        <div style={{ marginTop: 32, paddingTop: 16, borderTop: `1px solid ${BRAND.border}`, textAlign: "center" }}>
+          <p style={{ margin: 0, fontSize: 12, fontFamily: "monospace", color: BRAND.muted, lineHeight: 1.6 }}>
+            Seed &amp; Spoon, Inc. · Newark, NJ · Impact Engine v2.0<br />
+            Service Capacity Projections based on standardized operating assumptions. Need figures: Map the Meal Gap estimates via NJ OFSA; see Methods &amp; sources above.
+          </p>
+        </div>
+      </div>
     </div>
   );
 }
 
-function PhaseBar({ phase, families, costPerKit, active, onClick }: {
-  phase: typeof PHASES[0]; families: number; costPerKit: number; active: boolean; onClick: () => void;
-}) {
-  const out = calcOutputs(families, costPerKit);
-  return (
-    <button onClick={onClick} style={{
-      background: active ? BRAND.green : "#fff",
-      border: `2px solid ${active ? BRAND.green : "#e5e7eb"}`,
-      borderRadius: 10,
-      padding: "14px 18px",
-      cursor: "pointer",
-      textAlign: "left" as const,
-      transition: "all 0.2s",
-      width: "100%",
-    }}>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
-        <div>
-          <div style={{ fontSize: 11, fontFamily: "monospace", color: active ? "rgba(255,255,255,0.7)" : BRAND.muted, textTransform: "uppercase" as const }}>{phase.label} · {phase.year}</div>
-          <div style={{ fontSize: 18, fontWeight: 800, color: active ? "#fff" : BRAND.dark, marginTop: 2 }}>{phase.name}</div>
-        </div>
-        <div style={{ textAlign: "right" as const }}>
-          <div style={{ fontSize: 22, fontWeight: 800, color: active ? BRAND.greenLight : BRAND.green }}>{fmt(families)}</div>
-          <div style={{ fontSize: 11, fontFamily: "monospace", color: active ? "rgba(255,255,255,0.6)" : BRAND.muted }}>families</div>
-        </div>
-      </div>
-      <div style={{ marginTop: 10, display: "flex", gap: 12 }}>
-        {[
-          { l: "Children", v: fmt(out.children) },
-          { l: "Meals/yr", v: fmt(out.mealsPerYear) },
-          { l: "Coverage", v: out.coveragePct + "%" },
-        ].map(s => (
-          <div key={s.l}>
-            <div style={{ fontSize: 13, fontWeight: 700, color: active ? "#fff" : BRAND.dark, fontFamily: "monospace" }}>{s.v}</div>
-            <div style={{ fontSize: 10, color: active ? "rgba(255,255,255,0.55)" : BRAND.muted, fontFamily: "monospace" }}>{s.l}</div>
-          </div>
-        ))}
-      </div>
-    </button>
-  );
+function phaseButton(active: boolean): React.CSSProperties {
+  return {
+    background: active ? BRAND.green : "#fff",
+    border: `2px solid ${active ? BRAND.green : BRAND.border}`,
+    borderRadius: 10,
+    padding: "14px 18px",
+    cursor: "pointer",
+    textAlign: "left",
+    transition: "all 0.2s",
+    width: "100%",
+  };
 }
 
-export default function ImpactEngine() {
-  const [activePhase, setActivePhase] = useState(1);
-  const [costPerKit, setCostPerKit] = useState(50); // $5 per meal-equivalent x 10
-  const [customFamilies, setCustomFamilies] = useState<number | null>(null);
-  const [tab, setTab] = useState("outputs");
-
-  const phase = PHASES.find(p => p.id === activePhase)!;
-  const families = customFamilies !== null ? customFamilies : phase.families;
-  const out = calcOutputs(families, costPerKit);
-
-  const grantRows = [
-    { funding: 10000, label: "$10K" },
-    { funding: 50000, label: "$50K" },
-    { funding: 100000, label: "$100K" },
-    { funding: 500000, label: "$500K" },
-    { funding: 1000000, label: "$1M" },
-  ].map(r => {
-    const f = Math.round(r.funding / (costPerKit * WEEKS_PER_YEAR));
-    const o = calcOutputs(f, costPerKit);
-    return { ...r, families: f, meals: o.mealsPerYear, children: o.children, lbs: o.lbsPerYear };
-  });
-
+function SharedBar({ goal, ours, oursLabel, yourPart, perChild }: {
+  goal: { name: string; children: number; ofLabel: string };
+  ours: number;
+  oursLabel: string;
+  yourPart: number | null;
+  perChild: number;
+}) {
+  const total = goal.children;
+  const s = Math.min(ours, total);
+  const y = Math.min(yourPart ?? 0, total - s);
+  const rest = Math.max(0, total - s - y);
+  const segs = [
+    { key: "ss", label: oursLabel, value: s, color: BRAND.orange },
+    ...(y > 0 ? [{ key: "you", label: "Your part", value: y, color: "#4f46e5" }] : []),
+    { key: "rest", label: "Room for partners and policy", value: rest, color: "#cfe7c9" },
+  ];
   return (
-    <div style={{ fontFamily: "sans-serif", background: BRAND.cream, minHeight: "100vh", padding: "0 0 60px" }}>
-      {/* Header */}
-      <div style={{ background: BRAND.green, padding: "28px 32px 24px" }}>
-        <div style={{ fontSize: 13, fontFamily: "monospace", color: "rgba(255,255,255,0.7)", letterSpacing: "0.12em", textTransform: "uppercase" as const, marginBottom: 6 }}>🌱 Seed & Spoon</div>
-        <h1 style={{ margin: 0, fontSize: 28, color: "#fff", fontWeight: 900 }}>Impact Engine</h1>
-        <p style={{ margin: "8px 0 0", fontSize: 13, color: "rgba(255,255,255,0.65)", fontFamily: "monospace" }}>Forward-looking community outcome projections</p>
+    <div style={{ ...card, marginBottom: 12 }}>
+      <div style={{ ...label, marginBottom: 8 }}>{goal.ofLabel}: {total.toLocaleString("en-US")} children, shared</div>
+      <div aria-hidden="true" style={{ display: "flex", height: 18, borderRadius: 6, overflow: "hidden", background: "#eef0f2" }}>
+        {segs.map((g) => (
+          <div key={g.key} style={{ width: `${(g.value / total) * 100}%`, minWidth: g.value > 0 ? 4 : 0, background: g.color }} />
+        ))}
       </div>
-
-      <div style={{ padding: "24px 20px", maxWidth: 900, margin: "0 auto" }}>
-
-        {/* Cost input */}
-        <div style={{ background: "#fff", border: "1px solid #e5e7eb", borderRadius: 10, padding: "16px 20px", marginBottom: 20 }}>
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap" as const, gap: 12 }}>
-            <div>
-              <div style={{ fontSize: 11, fontFamily: "monospace", color: BRAND.muted, textTransform: "uppercase" as const }}>Cost per meal kit</div>
-              <div style={{ fontSize: 12, color: BRAND.muted, marginTop: 2 }}>Adjust to model different funding scenarios</div>
-            </div>
-            <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-              <input type="range" min={30} max={150} step={5} value={costPerKit}
-                onChange={e => setCostPerKit(Number(e.target.value))}
-                style={{ width: 140, accentColor: BRAND.green }} />
-              <div style={{ fontSize: 24, fontWeight: 800, color: BRAND.green, minWidth: 60 }}>${costPerKit}</div>
-            </div>
-          </div>
-        </div>
-
-        {/* Phase selector */}
-        <div style={{ marginBottom: 20 }}>
-          <div style={{ fontSize: 11, fontFamily: "monospace", color: BRAND.muted, textTransform: "uppercase" as const, marginBottom: 10 }}>Select Phase</div>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: 10 }}>
-            {PHASES.map(p => (
-              <PhaseBar key={p.id} phase={p} families={p.families} costPerKit={costPerKit}
-                active={activePhase === p.id && customFamilies === null}
-                onClick={() => { setActivePhase(p.id); setCustomFamilies(null); }} />
-            ))}
-          </div>
-        </div>
-
-        {/* Custom families */}
-        <div style={{ background: "#fff", border: "1px solid #e5e7eb", borderRadius: 10, padding: "14px 18px", marginBottom: 20 }}>
-          <div style={{ fontSize: 11, fontFamily: "monospace", color: BRAND.muted, textTransform: "uppercase" as const, marginBottom: 8 }}>Custom family count</div>
-          <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
-            <input type="number" min={1} max={100000} placeholder="e.g. 2500"
-              value={customFamilies || ""}
-              onChange={e => setCustomFamilies(e.target.value ? Number(e.target.value) : null)}
-              style={{ flex: 1, padding: "8px 12px", border: "1px solid #e5e7eb", borderRadius: 6, fontSize: 16, fontFamily: "monospace", outline: "none" }} />
-            {customFamilies && (
-              <button onClick={() => setCustomFamilies(null)}
-                style={{ padding: "8px 14px", background: "#f3f4f6", border: "none", borderRadius: 6, cursor: "pointer", fontSize: 12 }}>
-                Clear
-              </button>
-            )}
-          </div>
-        </div>
-
-        {/* Tabs */}
-        <div style={{ display: "flex", gap: 4, marginBottom: 16, background: "#e5e7eb", borderRadius: 8, padding: 4 }}>
-          {[
-            { id: "outputs", label: "Outputs" },
-            { id: "grant", label: "Grant Calculator" },
-            { id: "coverage", label: "Coverage" },
-            { id: "kpis", label: "KPIs" },
-          ].map(t => (
-            <button key={t.id} onClick={() => setTab(t.id)} style={{
-              flex: 1, padding: "8px 4px", border: "none", borderRadius: 6,
-              background: tab === t.id ? "#fff" : "transparent",
-              color: tab === t.id ? BRAND.green : BRAND.muted,
-              fontFamily: "monospace", fontSize: 11, fontWeight: tab === t.id ? 700 : 400,
-              cursor: "pointer", textTransform: "uppercase" as const,
-              boxShadow: tab === t.id ? "0 1px 3px rgba(0,0,0,0.1)" : "none",
-            }}>{t.label}</button>
-          ))}
-        </div>
-
-        {/* OUTPUTS TAB */}
-        {tab === "outputs" && (
-          <div>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: 10, marginBottom: 20 }}>
-              <StatCard label="People Reached" value={fmt(out.people)} sub={`avg ${AVG_HOUSEHOLD_SIZE} per household`} />
-              <StatCard label="Children Served" value={fmt(out.children)} sub="~24% of households" accent />
-              <StatCard label="Meals / Year" value={fmt(out.mealsPerYear)} sub={`${MEALS_PER_KIT} meals per kit`} />
-              <StatCard label="Lbs Food / Year" value={fmt(out.lbsPerYear)} sub={`${LBS_PER_KIT} lbs per kit`} />
-              <StatCard label="Grocery Trips Avoided" value={fmt(out.tripsAvoided)} sub="per year" />
-              <StatCard label="Food Desert Coverage" value={out.coveragePct + "%"} sub={`of ${fmt(TOTAL_FOOD_DESERT_POP)} Essex residents`} accent />
-            </div>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: 10, marginBottom: 20 }}>
-              <StatCard label="Annual Program Cost" value={fmtDollar(out.annualCost)} sub="at current kit cost" />
-              <StatCard label="Cost Per Meal" value={"$" + out.costPerMeal.toFixed(2)} sub="fully loaded" />
-              <StatCard label="Meals Per $1" value={out.mealsPerDollar.toFixed(2)} sub="impact per dollar" accent />
-              <StatCard label="Families Per $100K" value={fmt(out.familiesPer100k)} sub="annual investment" />
-            </div>
-            <div style={{ background: BRAND.green, borderRadius: 10, padding: "20px 24px" }}>
-              <div style={{ fontSize: 11, fontFamily: "monospace", color: "rgba(255,255,255,0.6)", textTransform: "uppercase" as const, marginBottom: 10 }}>📋 Grant Statement</div>
-              <p style={{ margin: 0, color: "#fff", fontSize: 14, lineHeight: 1.7, fontStyle: "italic" }}>
-                &ldquo;At {families.toLocaleString()} families served, Seed & Spoon&apos;s operating model is projected to deliver approximately <strong>{fmt(out.mealsPerYear)} meals</strong> and <strong>{fmt(out.lbsPerYear)} pounds of food</strong> annually, reaching an estimated <strong>{fmt(out.children)} children</strong> and representing <strong>{out.coveragePct}%</strong> of Essex County&apos;s designated food desert population of {fmt(TOTAL_FOOD_DESERT_POP)} residents. At a cost of ${costPerKit} per weekly meal kit, each program dollar generates approximately <strong>{out.mealsPerDollar.toFixed(2)} meals</strong> of direct nutritional impact.&rdquo;
-              </p>
-            </div>
-          </div>
-        )}
-
-        {/* GRANT CALCULATOR TAB */}
-        {tab === "grant" && (
-          <div>
-            {grantRows.map(r => (
-              <div key={r.label} style={{ background: "#fff", border: "1px solid #e5e7eb", borderRadius: 10, padding: "14px 18px", marginBottom: 8 }}>
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
-                  <span style={{ fontSize: 20, fontWeight: 800, color: BRAND.orange }}>{r.label}</span>
-                  <span style={{ fontSize: 12, fontFamily: "monospace", color: BRAND.muted }}>annually</span>
-                </div>
-                <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 8 }}>
-                  {[
-                    { l: "Families", v: fmt(r.families) },
-                    { l: "Children", v: fmt(r.children) },
-                    { l: "Meals", v: fmt(r.meals) },
-                    { l: "Lbs Food", v: fmt(r.lbs) },
-                  ].map(s => (
-                    <div key={s.l} style={{ textAlign: "center" as const }}>
-                      <div style={{ fontSize: 16, fontWeight: 700, color: BRAND.green }}>{s.v}</div>
-                      <div style={{ fontSize: 10, fontFamily: "monospace", color: BRAND.muted }}>{s.l}</div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
-
-        {/* COVERAGE TAB */}
-        {tab === "coverage" && (
-          <div>
-            {NEWARK_ZONES.map(z => {
-              const reached = Math.min(z.pop, Math.round((families * AVG_HOUSEHOLD_SIZE) * (z.pop / TOTAL_FOOD_DESERT_POP)));
-              const pct = ((reached / z.pop) * 100).toFixed(1);
-              return (
-                <div key={z.name} style={{ background: "#fff", border: "1px solid #e5e7eb", borderRadius: 10, padding: "14px 18px", marginBottom: 8 }}>
-                  <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 8 }}>
-                    <div>
-                      <div style={{ fontWeight: 700, fontSize: 14, color: BRAND.dark }}>{z.name}</div>
-                      <div style={{ fontSize: 11, fontFamily: "monospace", color: BRAND.muted }}>{z.pop.toLocaleString()} residents</div>
-                    </div>
-                    <div style={{ textAlign: "right" as const }}>
-                      <div style={{ fontSize: 18, fontWeight: 800, color: BRAND.green }}>{pct}%</div>
-                      <div style={{ fontSize: 11, fontFamily: "monospace", color: BRAND.muted }}>{reached.toLocaleString()} reached</div>
-                    </div>
-                  </div>
-                  <div style={{ background: "#f3f4f6", borderRadius: 4, height: 6, overflow: "hidden" }}>
-                    <div style={{ height: "100%", width: pct + "%", background: `linear-gradient(90deg, ${BRAND.greenLight}, ${BRAND.green})`, borderRadius: 4, transition: "width 0.4s" }} />
-                  </div>
-                </div>
-              );
-            })}
-            <div style={{ background: BRAND.green, borderRadius: 10, padding: "16px 20px" }}>
-              <div style={{ display: "flex", justifyContent: "space-between" }}>
-                <div>
-                  <div style={{ fontSize: 11, fontFamily: "monospace", color: "rgba(255,255,255,0.6)" }}>Total Essex Food Desert Pop</div>
-                  <div style={{ fontSize: 24, fontWeight: 800, color: "#fff" }}>{fmt(TOTAL_FOOD_DESERT_POP)}</div>
-                </div>
-                <div style={{ textAlign: "right" as const }}>
-                  <div style={{ fontSize: 11, fontFamily: "monospace", color: "rgba(255,255,255,0.6)" }}>Projected Coverage</div>
-                  <div style={{ fontSize: 24, fontWeight: 800, color: BRAND.greenLight }}>{out.coveragePct}%</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* KPIs TAB */}
-        {tab === "kpis" && (
-          <div>
-            {[
-              {
-                category: "Operational KPIs", color: BRAND.green,
-                items: [
-                  { kpi: "Meal kits delivered / week", target: fmt(families * KITS_PER_FAMILY_WEEK), unit: "kits" },
-                  { kpi: "Meals delivered / week", target: fmt(families * KITS_PER_FAMILY_WEEK * MEALS_PER_KIT), unit: "meals" },
-                  { kpi: "Lbs food distributed / week", target: fmt(families * KITS_PER_FAMILY_WEEK * LBS_PER_KIT), unit: "lbs" },
-                  { kpi: "On-time delivery rate", target: "≥ 95%", unit: "target" },
-                  { kpi: "Volunteer hours / week", target: fmt(Math.ceil(families * 0.15)), unit: "hrs est." },
-                ],
-              },
-              {
-                category: "Impact KPIs", color: BRAND.orange,
-                items: [
-                  { kpi: "Active families served", target: fmt(families), unit: "households" },
-                  { kpi: "Children reached", target: fmt(out.children), unit: "est." },
-                  { kpi: "Food desert coverage", target: out.coveragePct + "%", unit: "Essex County" },
-                  { kpi: "Grocery trips avoided / yr", target: fmt(out.tripsAvoided), unit: "trips" },
-                  { kpi: "Family retention rate", target: "≥ 80%", unit: "target" },
-                ],
-              },
-              {
-                category: "Financial KPIs", color: "#6366f1",
-                items: [
-                  { kpi: "Annual program cost", target: fmtDollar(out.annualCost), unit: "projected" },
-                  { kpi: "Cost per meal", target: "$" + out.costPerMeal.toFixed(2), unit: "fully loaded" },
-                  { kpi: "Meals per $1 donated", target: out.mealsPerDollar.toFixed(2), unit: "meals" },
-                  { kpi: "Families per $100K", target: fmt(out.familiesPer100k), unit: "annually" },
-                  { kpi: "Families per $1M", target: fmt(out.familiesPerMillion), unit: "annually" },
-                ],
-              },
-            ].map(section => (
-              <div key={section.category} style={{ marginBottom: 16 }}>
-                <div style={{ fontSize: 11, fontFamily: "monospace", color: section.color, textTransform: "uppercase" as const, marginBottom: 8, fontWeight: 700 }}>{section.category}</div>
-                {section.items.map(item => (
-                  <div key={item.kpi} style={{ background: "#fff", border: "1px solid #e5e7eb", borderRadius: 8, padding: "10px 16px", display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 6 }}>
-                    <span style={{ fontSize: 13, color: BRAND.dark }}>{item.kpi}</span>
-                    <div style={{ textAlign: "right" as const }}>
-                      <span style={{ fontSize: 15, fontWeight: 800, color: section.color }}>{item.target}</span>
-                      <span style={{ fontSize: 10, fontFamily: "monospace", color: BRAND.muted, marginLeft: 6 }}>{item.unit}</span>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            ))}
-          </div>
-        )}
-
-        <div style={{ marginTop: 32, paddingTop: 16, borderTop: "1px solid #e5e7eb", textAlign: "center" as const }}>
-          <p style={{ margin: 0, fontSize: 11, fontFamily: "monospace", color: BRAND.muted }}>
-            Seed & Spoon, Inc. · Newark, NJ · Impact Engine v1.0<br />
-            All figures are Service Capacity Projections based on standardized operating assumptions.
-          </p>
-        </div>
-
-      </div>
+      <ul style={{ listStyle: "none", padding: 0, margin: "10px 0 0", display: "grid", gap: 6 }}>
+        {segs.map((g) => (
+          <li key={g.key} style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 13, color: BRAND.dark }}>
+            <span aria-hidden="true" style={{ width: 12, height: 12, borderRadius: 3, background: g.color, flex: "none" }} />
+            <span style={{ flex: 1 }}>{g.label}</span>
+            <span style={{ fontFamily: "monospace" }}>
+              {g.value.toLocaleString("en-US")} · {fmtPct(pct(g.value, total))} · {fmtDollar(g.value * perChild)}/yr
+            </span>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
