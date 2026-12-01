@@ -3,6 +3,7 @@
  * Live from impact_org_snapshot(), which returns aggregate counts only.
  * Totals only, never per-family detail.
  */
+import Link from "next/link";
 import {
   fmt,
   fmtDollar,
@@ -10,9 +11,10 @@ import {
   HOME_COUNTY,
   pct,
   PILOT_CAPACITY_CHILDREN,
+  statusForCount,
   type OrgSnapshot,
 } from "@/lib/impactEngine/model";
-import { BRAND, card, grid, label, ProgressBar, SectionHeader, StatCard } from "./ui";
+import { BRAND, card, grid, label, ProgressBar, SectionHeader, StatCard, StatusBadge } from "./ui";
 
 const usd = (n: number) => "$" + Math.round(n).toLocaleString("en-US");
 
@@ -48,9 +50,9 @@ export default function OrgSection({ org, homeCountyNeed }: { org: OrgSnapshot |
 
       {live ? (
         <div style={{ ...grid(200), marginBottom: 14 }}>
-          <StatCard label="Children enrolled" value={fmt(enrolled.children)} sub={`${fmt(enrolled.families)} families`} accent />
-          <StatCard label="Meal-equivalents delivered" value={fmt(service.meal_equivalents_delivered)} />
-          <StatCard label="Deliveries completed" value={fmt(service.deliveries_completed)} />
+          <StatCard status={statusForCount(enrolled.children)} label="Children enrolled" value={fmt(enrolled.children)} sub={`${fmt(enrolled.families)} families`} accent />
+          <StatCard status={statusForCount(service.meal_equivalents_delivered)} label="Meal-equivalents delivered" value={fmt(service.meal_equivalents_delivered)} />
+          <StatCard status={statusForCount(service.deliveries_completed)} label="Deliveries completed" value={fmt(service.deliveries_completed)} />
         </div>
       ) : (
         <div style={{ ...card, marginBottom: 14, borderLeft: `4px solid ${BRAND.orange}` }}>
@@ -58,12 +60,16 @@ export default function OrgSection({ org, homeCountyNeed }: { org: OrgSnapshot |
           <p style={{ margin: "4px 0 0", fontSize: 16, fontWeight: 700, color: BRAND.dark }}>
             Preparing to launch: the 5 Loaves pilot begins in 2027.
           </p>
+          <p style={{ margin: "6px 0 0", fontSize: 13, color: BRAND.muted, lineHeight: 1.5 }}>
+            No meals have been delivered yet. Children served and meals delivered are <strong>not yet measured</strong>; they will appear
+            here from verified delivery records once the pilot begins.
+          </p>
         </div>
       )}
 
       <div style={{ ...grid(280), marginBottom: 14 }}>
         <div style={card}>
-          <div style={label}>Demand</div>
+          <div style={{ display: "flex", justifyContent: "space-between", gap: 8 }}><div style={label}>Demand</div><StatusBadge status="actual" /></div>
           {applications.families > 0 ? (
             <>
               <p style={{ margin: "6px 0 10px", fontSize: 15, lineHeight: 1.5, color: BRAND.dark }}>
@@ -88,14 +94,14 @@ export default function OrgSection({ org, homeCountyNeed }: { org: OrgSnapshot |
         </div>
 
         <div style={card}>
-          <div style={label}>Funding</div>
+          <div style={{ display: "flex", justifyContent: "space-between", gap: 8 }}><div style={label}>Funding</div><StatusBadge status="actual" /></div>
           {campaigns.map((c) => {
             const raised = c.raised_cash + c.in_kind;
             const p = pct(raised, c.goal);
             return (
               <div key={c.slug} style={{ marginTop: 10 }}>
                 <div style={{ display: "flex", justifyContent: "space-between", gap: 8, fontSize: 14, marginBottom: 4 }}>
-                  <a href={`/campaigns/${c.slug}`} style={{ color: BRAND.green, fontWeight: 700 }}>{c.title}</a>
+                  <Link href={`/campaigns/${c.slug}`} style={{ color: BRAND.green, fontWeight: 700 }}>{c.title}</Link>
                   <span style={{ fontFamily: "monospace", color: BRAND.dark }}>{usd(raised)} of {usd(c.goal)}</span>
                 </div>
                 <ProgressBar value={raised} max={c.goal} labelText={`${c.title}: ${usd(raised)} raised of ${usd(c.goal)} goal`} />
@@ -114,7 +120,7 @@ export default function OrgSection({ org, homeCountyNeed }: { org: OrgSnapshot |
 
       {pilotShare !== null && homeCountyNeed !== null && (
         <p style={{ ...card, margin: "0 0 10px", fontSize: 15, lineHeight: 1.6, color: BRAND.dark }}>
-          Our pilot reaches <strong>{fmtPct(pilotShare)}</strong> of {HOME_COUNTY} County&apos;s{" "}
+          <StatusBadge status="projected" />{" "}Our pilot is designed to reach <strong>{fmtPct(pilotShare)}</strong> of {HOME_COUNTY} County&apos;s{" "}
           {homeCountyNeed.toLocaleString("en-US")} food-insecure children. Here&apos;s what it takes to reach the rest.
         </p>
       )}

@@ -3,13 +3,26 @@
  * data layer and the client components. No I/O here.
  *
  * The modeling standard is year-round, full coverage: every food-insecure
- * child gets 10 meal-equivalents a week, 52 weeks a year, at $5 each. That is
- * the cost of ending childhood food insecurity, not the cost of the 5 Loaves
- * pilot (15 weekends). Keep the two separate in copy.
+ * child gets 10 meal-equivalents a week, 52 weeks a year, at a $5 FOOD cost
+ * each. That is the food cost of ending childhood food insecurity, not the
+ * cost of the 5 Loaves pilot (15 weekends), and not the full cost of running
+ * a program. Keep both distinctions in copy.
  */
+
+export type MetricStatus = "projected" | "estimated" | "actual" | "pending" | "not_measured";
+
+/** An operational count is Actual only once a record exists; before that it is Not yet measured, never 0. */
+export function statusForCount(count: number | null | undefined): MetricStatus {
+  return typeof count === "number" && count > 0 ? "actual" : "not_measured";
+}
 
 export const WEEKS_PER_YEAR = 52;
 export const MEAL_EQUIVALENTS_PER_CHILD_WEEK = 10;
+/**
+ * FOOD cost per meal-equivalent. Program operations & distribution (trays,
+ * carriers, packaging, kitchen, fuel) and organizational costs are NOT
+ * included and must never be described as "fully loaded".
+ */
 export const DEFAULT_COST_PER_MEAL_EQUIVALENT = 5;
 
 /** Weekend kit weight assumption carried over from v1 (12 lbs per 10-meal kit). */

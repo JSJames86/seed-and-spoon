@@ -62,21 +62,23 @@ export default function NeedSection({ need, selectedCounty }: { need: NeedData; 
       <div style={{ ...grid(240), marginBottom: 16 }}>
         {state && (
           <StatCard
+            status="estimated"
             label="New Jersey"
             value={state.count !== null ? fmt(state.count) : fmtRate(state.rate)}
-            sub={`${fmtRate(state.rate)} of children are food insecure${state.count !== null ? ` · ${fmtDollar(state.count * perChild)}/yr full coverage` : ""}`}
+            sub={`${fmtRate(state.rate)} of children are food insecure${state.count !== null ? ` · ${fmtDollar(state.count * perChild)}/yr food cost, full coverage` : ""}`}
           />
         )}
         {home && (
           <StatCard
             accent
+            status="estimated"
             label={`${home.name} County`}
             value={home.count !== null ? fmt(home.count) : fmtRate(home.rate)}
-            sub={`${fmtRate(home.rate)} · #${rankByRate.get(home.name)} of ${counties.length} counties by rate${home.count !== null ? ` · ${fmtDollar(home.count * perChild)}/yr` : ""}`}
+            sub={`${fmtRate(home.rate)} · #${rankByRate.get(home.name)} of ${counties.length} counties by rate${home.count !== null ? ` · ${fmtDollar(home.count * perChild)}/yr food cost` : ""}`}
           />
         )}
         {nation && (
-          <StatCard label="United States (benchmark)" value={fmtRate(nation.rate)} sub="of children are food insecure" />
+          <StatCard status="estimated" label="United States (benchmark)" value={fmtRate(nation.rate)} sub="of children are food insecure" />
         )}
       </div>
 
@@ -101,7 +103,7 @@ export default function NeedSection({ need, selectedCounty }: { need: NeedData; 
           </div>
         </div>
         <p style={{ margin: "0 0 12px", fontSize: 13, color: BRAND.muted, lineHeight: 1.5 }}>
-          A high rate and a high number of children aren&apos;t the same thing. Smaller counties can have high rates and
+          All figures in this section are <strong>estimates</strong> (Map the Meal Gap modeled rates). A high rate and a high number of children aren&apos;t the same thing. Smaller counties can have high rates and
           fewer children; larger counties can have moderate rates and many more children. Switch views to see both.
         </p>
 
@@ -146,7 +148,7 @@ export default function NeedSection({ need, selectedCounty }: { need: NeedData; 
                 <th scope="col" style={{ padding: "6px 8px" }}>Change since {priorYear ?? "prior"}</th>
                 <th scope="col" style={{ padding: "6px 8px" }}>Gap vs. NJ</th>
                 <th scope="col" style={{ padding: "6px 8px" }}>Children</th>
-                <th scope="col" style={{ padding: "6px 8px" }}>Full coverage / yr</th>
+                <th scope="col" style={{ padding: "6px 8px" }}>Food cost, full coverage / yr</th>
               </tr>
             </thead>
             <tbody>
@@ -203,8 +205,10 @@ export default function NeedSection({ need, selectedCounty }: { need: NeedData; 
           <li>Rates are modeled estimates without published confidence intervals. Small differences between counties are not precise rankings.</li>
           <li>The source table&apos;s title says 2019, while its columns say 2020; we follow the column labels. The published 2020 statewide rate also doesn&apos;t fully reconcile with the 2020 county rates.</li>
           <li>
-            <strong>Full coverage</strong> uses Seed &amp; Spoon&apos;s prepared-meal standard: 10 meal-equivalents a week, year-round,
-            at $5 each ({fmtDollar(perChild)} per child per year). It is not comparable to Feeding America&apos;s food-budget-shortfall estimate.
+            <strong>Food cost of full coverage</strong> uses Seed &amp; Spoon&apos;s planning standard: 10 meal-equivalents a week, year-round,
+            at a $5 food cost each ({fmtDollar(perChild)} per child per year). It covers food only. Program operations &amp; distribution
+            (trays, carriers, packaging, kitchen, delivery) and organizational costs are not included. It is not comparable to Feeding
+            America&apos;s food-budget-shortfall estimate.
           </li>
         </ul>
       </details>
