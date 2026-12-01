@@ -269,6 +269,7 @@ export default function FamilyIntakeForm({ onSuccess, onScrollToMap }) {
           className="mb-6"
         />
         <div className="text-center">
+          <p className="text-gray-600 dark:text-gray-400 mb-4">{INTAKE_COPY.cohortCutoff}</p>
           <p className="text-gray-600 dark:text-gray-400 mb-6">{INTAKE_COPY.lottery}</p>
           {onScrollToMap && (
             <button
@@ -288,6 +289,7 @@ export default function FamilyIntakeForm({ onSuccess, onScrollToMap }) {
       <div className="rounded-xl bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 p-5 text-sm text-gray-700 dark:text-gray-300 space-y-2">
         <p><strong>What you’ll need:</strong> about 10 minutes, your children’s names, ages, and allergies, where you’d like meals dropped off, and a referral (a SNAP or WIC letter, or a letter from a school, parent advocate, or faith leader).</p>
         <p>{INTAKE_COPY.noIncome}</p>
+        <p><strong>Dates:</strong> {INTAKE_COPY.cohortCutoff}</p>
       </div>
 
       <div id="intake-status">
