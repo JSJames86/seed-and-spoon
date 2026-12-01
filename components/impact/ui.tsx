@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
+import type { MetricStatus } from "@/lib/impactEngine/model";
 
 export const BRAND = {
   green: "#2d5a27",
@@ -36,7 +37,27 @@ export function SectionHeader({ eyebrow, title, intro, id }: { eyebrow: string; 
   );
 }
 
-export function StatCard({ label: l, value, sub, accent }: { label: string; value: string; sub?: string; accent?: boolean }) {
+const STATUS_STYLE: Record<MetricStatus, { text: string; bg: string; fg: string }> = {
+  projected: { text: "Projected", bg: "#eef2ff", fg: "#3730a3" },
+  estimated: { text: "Estimated", bg: "#fef3c7", fg: "#7c4a03" },
+  actual: { text: "Actual", bg: "#dcfce7", fg: "#14532d" },
+  pending: { text: "Pending verification", bg: "#ffedd5", fg: "#7c2d12" },
+  not_measured: { text: "Not yet measured", bg: "#f3f4f6", fg: "#374151" },
+};
+
+/** Status label required on every reported number. */
+export function StatusBadge({ status }: { status: MetricStatus }) {
+  const st = STATUS_STYLE[status];
+  return (
+    <span style={{
+      display: "inline-block", fontSize: 10, fontWeight: 700, fontFamily: "monospace", letterSpacing: "0.04em",
+      textTransform: "uppercase", background: st.bg, color: st.fg, borderRadius: 999, padding: "2px 8px", whiteSpace: "nowrap",
+    }}>{st.text}</span>
+  );
+}
+
+export function StatCard({ label: l, value, sub, accent, status }: { label: string; value: string; sub?: string; accent?: boolean; status: MetricStatus }) {
+  const notMeasured = status === "not_measured";
   return (
     <div style={{
       background: "#fff",
@@ -48,8 +69,13 @@ export function StatCard({ label: l, value, sub, accent }: { label: string; valu
       flexDirection: "column",
       gap: 4,
     }}>
-      <span style={label}>{l}</span>
-      <span style={{ fontSize: 24, fontWeight: 800, color: accent ? BRAND.orangeDark : BRAND.green, lineHeight: 1.1 }}>{value}</span>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 8 }}>
+        <span style={label}>{l}</span>
+        <StatusBadge status={status} />
+      </div>
+      <span style={{ fontSize: notMeasured ? 16 : 24, fontWeight: 800, color: notMeasured ? BRAND.muted : accent ? BRAND.orangeDark : BRAND.green, lineHeight: 1.1 }}>
+        {notMeasured ? "Not yet measured" : value}
+      </span>
       {sub && <span style={{ fontSize: 12, color: BRAND.muted, fontFamily: "monospace" }}>{sub}</span>}
     </div>
   );

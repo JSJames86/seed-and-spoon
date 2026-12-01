@@ -28,12 +28,16 @@ import {
   pct,
   PILOT_CAPACITY_CHILDREN,
   VOLUNTEER_HOURS_PER_FAMILY_WEEK,
+  type MetricStatus,
   type NeedData,
   type OrgSnapshot,
 } from "@/lib/impactEngine/model";
 import NeedSection from "./impact/NeedSection";
 import OrgSection from "./impact/OrgSection";
-import { BRAND, card, grid, label, ProgressBar, SectionHeader, StatCard } from "./impact/ui";
+import { BRAND, card, grid, label, ProgressBar, SectionHeader, StatCard, StatusBadge } from "./impact/ui";
+import GiftAllocation from "./impact/GiftAllocation";
+import DataDictionary from "./impact/DataDictionary";
+import { ALLOCATION_CATEGORIES } from "@/data/giftAllocationPolicy";
 
 type Selection =
   | { kind: "ours"; id: 1 | 2 | 3 }
@@ -95,7 +99,12 @@ export default function ImpactEngine({ need, org }: { need: NeedData | null; org
 
   const ourPhase = OUR_PHASES.find((p) => p.id === ourPhaseId)!;
   const fiveLoaves = org?.campaigns.find((c) => c.slug === "five-loaves");
-  const raisedTowardPath = (fiveLoaves ? fiveLoaves.raised_cash + fiveLoaves.in_kind : 0) + (org?.giving.unrestricted_total ?? 0);
+  // Food funds: gifts restricted to 5 Loaves (its goal is a food budget) plus the
+  // policy's food share of unrestricted gifts. Restricted gifts are never pooled
+  // into the unrestricted allocation.
+  const foodPercent = ALLOCATION_CATEGORIES.find((c) => c.key === "food")?.percent ?? 0;
+  const foodFundsRaised =
+    (fiveLoaves ? fiveLoaves.raised_cash + fiveLoaves.in_kind : 0) + (org?.giving.unrestricted_total ?? 0) * (foodPercent / 100);
 
   const grantRows = useMemo(
     () => [10_000, 50_000, 100_000, 500_000, 1_000_000].map((funding) => {
@@ -134,7 +143,7 @@ export default function ImpactEngine({ need, org }: { need: NeedData | null; org
             <p style={{ ...card, margin: "0 0 16px", fontSize: 15, lineHeight: 1.6, borderLeft: `4px solid ${BRAND.green}` }}>
               <strong>Today:</strong> {org ? `${org.applications.children.toLocaleString("en-US")} children applied for ${PILOT_CAPACITY_CHILDREN} pilot spots. ` : ""}
               <strong>{county} County:</strong> {countyNeed!.toLocaleString("en-US")} food-insecure children.{" "}
-              <strong>Reaching all of them together:</strong> {fmtDollar(countyNeed! * out.perChild)}/year.
+              <strong>Food cost of reaching all of them, together:</strong> {fmtDollar(countyNeed! * out.perChild)}/year <StatusBadge status="projected" />
             </p>
           )}
           {!need && (
@@ -159,19 +168,19 @@ export default function ImpactEngine({ need, org }: { need: NeedData | null; org
               </div>
             )}
             <div style={card}>
-              <label htmlFor="cost-per-meal" style={{ ...label, display: "block", marginBottom: 6 }}>Cost per meal-equivalent</label>
+              <label htmlFor="cost-per-meal" style={{ ...label, display: "block", marginBottom: 6 }}>Food cost per meal-equivalent</label>
               <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
                 <input
                   id="cost-per-meal"
                   type="range" min={3} max={12} step={0.25} value={costPerMeal}
                   onChange={(e) => setCostPerMeal(Number(e.target.value))}
-                  aria-valuetext={`$${costPerMeal.toFixed(2)} per meal-equivalent`}
+                  aria-valuetext={`$${costPerMeal.toFixed(2)} food cost per meal-equivalent`}
                   style={{ flex: 1, accentColor: BRAND.green }}
                 />
                 <span style={{ fontSize: 22, fontWeight: 800, color: BRAND.green, minWidth: 64 }}>${costPerMeal.toFixed(2)}</span>
               </div>
               <p style={{ margin: "6px 0 0", fontSize: 12, color: BRAND.muted }}>
-                $5 is Seed &amp; Spoon&apos;s standard. {MEAL_EQUIVALENTS_PER_CHILD_WEEK} meal-equivalents per child per week, year-round = {fmtDollar(out.perChild)} per child per year.
+                $5 is Seed &amp; Spoon&apos;s food-cost standard. {MEAL_EQUIVALENTS_PER_CHILD_WEEK} meal-equivalents per child per week, year-round = {fmtDollar(out.perChild)} in food per child per year. Program operations &amp; distribution and organizational costs are not included in these figures.
               </p>
             </div>
           </div>
@@ -197,7 +206,7 @@ export default function ImpactEngine({ need, org }: { need: NeedData | null; org
                   <div style={{ fontSize: 18, fontWeight: 800, color: active ? "#fff" : BRAND.dark }}>{p.name}</div>
                   <div style={{ fontSize: 22, fontWeight: 800, color: active ? "#c8f0bd" : BRAND.green, marginTop: 4 }}>{fmt(p.children)} <span style={{ fontSize: 12, fontWeight: 500 }}>children</span></div>
                   <div style={{ fontSize: 12, fontFamily: "monospace", color: active ? "rgba(255,255,255,0.8)" : BRAND.muted, marginTop: 4 }}>
-                    {p.families ? `up to ${p.families}` : `~${fmt(o.families)}`} families · {fmtDollar(o.annualCost)}/yr
+                    {p.families ? `up to ${p.families}` : `~${fmt(o.families)}`} families · {fmtDollar(o.annualCost)}/yr food
                     {homeRow?.count ? ` · ${fmtPct(pct(p.children, homeRow.count))} of ${HOME_COUNTY}` : ""}
                   </div>
                 </button>
@@ -223,7 +232,7 @@ export default function ImpactEngine({ need, org }: { need: NeedData | null; org
                       <div style={{ fontSize: 16, fontWeight: 800, color: active ? "#fff" : BRAND.dark, lineHeight: 1.3 }}>{g.name}</div>
                       <div style={{ fontSize: 22, fontWeight: 800, color: active ? "#c8f0bd" : BRAND.green, marginTop: 4 }}>{fmt(g.children)} <span style={{ fontSize: 12, fontWeight: 500 }}>children</span></div>
                       <div style={{ fontSize: 12, fontFamily: "monospace", color: active ? "rgba(255,255,255,0.8)" : BRAND.muted, marginTop: 4 }}>
-                        ~{fmt(o.families)} families · {fmtDollar(o.annualCost)}/yr combined
+                        ~{fmt(o.families)} families · {fmtDollar(o.annualCost)}/yr food, combined
                       </div>
                     </button>
                   );
@@ -249,7 +258,7 @@ export default function ImpactEngine({ need, org }: { need: NeedData | null; org
                 />
                 <p style={{ margin: "6px 0 0", fontSize: 13, color: BRAND.muted, lineHeight: 1.5 }}>
                   Run a pantry, a school, a congregation, or a council office? Enter how many children you could reach and see your share.
-                  {yourPart ? ` That's ${fmtDollar(yourPart * out.perChild)} a year at full coverage.` : ""} Nothing you enter is saved or sent anywhere.
+                  {yourPart ? ` That's ${fmtDollar(yourPart * out.perChild)} a year in food at full coverage.` : ""} Nothing you enter is saved or sent anywhere.
                 </p>
               </div>
             </>
@@ -282,21 +291,22 @@ export default function ImpactEngine({ need, org }: { need: NeedData | null; org
           {/* Funding progress: our path only */}
           {selection.kind === "ours" && org && (
             <div style={{ ...card, marginBottom: 20, borderLeft: `4px solid ${BRAND.orange}` }}>
-              <div style={label}>Funding the {ourPhase.name.toLowerCase()} phase · year-round</div>
+              <div style={{ display: "flex", justifyContent: "space-between", gap: 8 }}><div style={label}>Food funding for the {ourPhase.name.toLowerCase()} phase · year-round</div><StatusBadge status="projected" /></div>
               <div style={{ ...grid(160), marginTop: 8 }}>
-                <div><div style={{ fontSize: 20, fontWeight: 800, color: BRAND.green }}>{fmtDollar(out.annualCost)}</div><div style={{ fontSize: 12, color: BRAND.muted }}>annual cost</div></div>
-                <div><div style={{ fontSize: 20, fontWeight: 800, color: BRAND.green }}>{fmtDollar(raisedTowardPath)}</div><div style={{ fontSize: 12, color: BRAND.muted }}>raised so far</div></div>
-                <div><div style={{ fontSize: 20, fontWeight: 800, color: BRAND.orangeDark }}>{fmtDollar(Math.max(0, out.annualCost - raisedTowardPath))}</div><div style={{ fontSize: 12, color: BRAND.muted }}>still needed</div></div>
+                <div><div style={{ fontSize: 20, fontWeight: 800, color: BRAND.green }}>{fmtDollar(out.annualCost)}</div><div style={{ fontSize: 12, color: BRAND.muted }}>annual food cost (projected)</div></div>
+                <div><div style={{ fontSize: 20, fontWeight: 800, color: BRAND.green }}>{fmtDollar(foodFundsRaised)}</div><div style={{ fontSize: 12, color: BRAND.muted }}>raised for food so far (actual + policy share)</div></div>
+                <div><div style={{ fontSize: 20, fontWeight: 800, color: BRAND.orangeDark }}>{fmtDollar(Math.max(0, out.annualCost - foodFundsRaised))}</div><div style={{ fontSize: 12, color: BRAND.muted }}>still needed</div></div>
               </div>
               {out.weeklyCost > 0 && (
                 <p style={{ margin: "10px 0 0", fontSize: 14, color: BRAND.dark }}>
-                  What&apos;s raised so far covers{" "}
-                  <strong>{(raisedTowardPath / out.weeklyCost).toFixed(raisedTowardPath / out.weeklyCost < 1 ? 2 : 1)} weeks</strong>{" "}
-                  for every child in this phase. Every gift adds days.
+                  Food funds raised so far would cover{" "}
+                  <strong>{(foodFundsRaised / out.weeklyCost).toFixed(foodFundsRaised / out.weeklyCost < 1 ? 2 : 1)} weeks</strong>{" "}
+                  of food for every child in this phase. Every gift adds days.
                 </p>
               )}
               <p style={{ margin: "8px 0 0", fontSize: 12, color: BRAND.muted }}>
-                The 2027 pilot itself runs 15 weekends; its campaign goal is on the 5 Loaves page. This view models year-round coverage.
+                Food funds = gifts to the 5 Loaves campaign (actual) plus the {foodPercent}% food share of unrestricted gifts under the board-approved
+                allocation policy. The 2027 pilot itself runs 15 weekends; its campaign goal is on the 5 Loaves page. This view models year-round food coverage only.
               </p>
             </div>
           )}
@@ -324,26 +334,26 @@ export default function ImpactEngine({ need, org }: { need: NeedData | null; org
           {tab === "outputs" && (
             <div role="tabpanel">
               <div style={{ ...grid(200), marginBottom: 14 }}>
-                <StatCard label="Children" value={fmt(out.children)} sub={selectedOurPhase?.families ? `up to ${selectedOurPhase.families} families (pilot plan)` : `~${fmt(out.families)} families (based on 5 Loaves applicants)`} accent />
-                <StatCard label="Meal-equivalents / year" value={fmt(out.mealEqPerYear)} sub={`${MEAL_EQUIVALENTS_PER_CHILD_WEEK} per child per week`} />
-                <StatCard label="Lbs food / year" value={fmt(out.lbsPerYear)} sub="est. 1.2 lbs per meal-equivalent" />
-                <StatCard label="Grocery trips avoided" value={fmt(out.tripsAvoided)} sub="per year, est." />
-                <StatCard label={`Share of ${county} need`} value={fmtPct(countyShare)} sub={countyNeed ? `of ${countyNeed.toLocaleString("en-US")} children` : "need data unavailable"} accent />
-                <StatCard label="Share of NJ need" value={fmtPct(stateShare)} sub={stateNeed ? `of ${stateNeed.toLocaleString("en-US")} children` : "need data unavailable"} />
+                <StatCard status="projected" label="Children" value={fmt(out.children)} sub={selectedOurPhase?.families ? `up to ${selectedOurPhase.families} families (pilot plan)` : `~${fmt(out.families)} families (based on 5 Loaves applicants)`} accent />
+                <StatCard status="projected" label="Meal-equivalents / year" value={fmt(out.mealEqPerYear)} sub={`${MEAL_EQUIVALENTS_PER_CHILD_WEEK} per child per week`} />
+                <StatCard status="estimated" label="Lbs food / year" value={fmt(out.lbsPerYear)} sub="assumes 1.2 lbs per meal-equivalent" />
+                <StatCard status="estimated" label="Grocery trips avoided" value={fmt(out.tripsAvoided)} sub="per year; assumption, to be checked by survey" />
+                <StatCard status="projected" label={`Share of ${county} need`} value={fmtPct(countyShare)} sub={countyNeed ? `of ${countyNeed.toLocaleString("en-US")} children` : "need data unavailable"} accent />
+                <StatCard status="projected" label="Share of NJ need" value={fmtPct(stateShare)} sub={stateNeed ? `of ${stateNeed.toLocaleString("en-US")} children` : "need data unavailable"} />
               </div>
               <div style={{ ...grid(200), marginBottom: 14 }}>
-                <StatCard label="Annual cost" value={fmtDollar(out.annualCost)} sub="year-round, full coverage" />
-                <StatCard label="Cost per meal-equivalent" value={`$${costPerMeal.toFixed(2)}`} sub="fully loaded" />
-                <StatCard label="Cost per child / year" value={fmtDollar(out.perChild)} />
-                <StatCard label="Children per $100K" value={fmt(out.childrenPer100k)} sub="covered year-round" />
+                <StatCard status="projected" label="Annual food cost" value={fmtDollar(out.annualCost)} sub="year-round; food only" />
+                <StatCard status="projected" label="Food cost per meal-equivalent" value={`$${costPerMeal.toFixed(2)}`} sub="planning standard; excludes operations" />
+                <StatCard status="projected" label="Food cost per child / year" value={fmtDollar(out.perChild)} />
+                <StatCard status="projected" label="Children per $100K of food" value={fmt(out.childrenPer100k)} sub="covered year-round" />
               </div>
               <div style={{ background: BRAND.green, borderRadius: 10, padding: "20px 24px" }}>
-                <div style={{ fontSize: 11, fontFamily: "monospace", color: "rgba(255,255,255,0.8)", textTransform: "uppercase", marginBottom: 10 }}>📋 Grant statement</div>
+                <div style={{ fontSize: 11, fontFamily: "monospace", color: "rgba(255,255,255,0.8)", textTransform: "uppercase", marginBottom: 10 }}>📋 Grant statement · projection</div>
                 <p style={{ margin: 0, color: "#fff", fontSize: 14, lineHeight: 1.7, fontStyle: "italic" }}>
                   {isTogether ? (
-                    <>&ldquo;Reaching all {selectedChildren.toLocaleString("en-US")} food-insecure children in {togetherGoals.find((g) => g.id === (selection as { id: string }).id)?.ofLabel} would take approximately <strong>{fmt(out.mealEqPerYear)} meal-equivalents</strong> a year, at a combined full-coverage, year-round cost of <strong>{fmtDollar(out.annualCost)}</strong> (${costPerMeal.toFixed(2)} per meal-equivalent). No single organization will meet this alone; Seed &amp; Spoon&apos;s Impact Engine helps schools, community groups, and policymakers see their share.&rdquo;</>
+                    <>&ldquo;Projection: reaching all {selectedChildren.toLocaleString("en-US")} food-insecure children in {togetherGoals.find((g) => g.id === (selection as { id: string }).id)?.ofLabel} would take approximately <strong>{fmt(out.mealEqPerYear)} meal-equivalents</strong> a year, at a combined, year-round food cost of <strong>{fmtDollar(out.annualCost)}</strong> (${costPerMeal.toFixed(2)} per meal-equivalent; program operations &amp; distribution not included). No single organization will meet this alone; Seed &amp; Spoon&apos;s Impact Engine helps schools, community groups, and policymakers see their share.&rdquo;</>
                   ) : (
-                    <>&ldquo;At {selectedChildren.toLocaleString("en-US")} children, Seed &amp; Spoon&apos;s operating model projects approximately <strong>{fmt(out.mealEqPerYear)} meal-equivalents</strong> a year, at a full-coverage, year-round cost of <strong>{fmtDollar(out.annualCost)}</strong> (${costPerMeal.toFixed(2)} per meal-equivalent, {fmtDollar(out.perChild)} per child).{countyNeed ? <> This represents <strong>{fmtPct(countyShare)}</strong> of the estimated {countyNeed.toLocaleString("en-US")} food-insecure children in {county} County.</> : null}&rdquo;</>
+                    <>&ldquo;Projection: at {selectedChildren.toLocaleString("en-US")} children, Seed &amp; Spoon&apos;s operating model would provide approximately <strong>{fmt(out.mealEqPerYear)} meal-equivalents</strong> a year, at a year-round food cost of <strong>{fmtDollar(out.annualCost)}</strong> (${costPerMeal.toFixed(2)} per meal-equivalent, {fmtDollar(out.perChild)} per child; program operations &amp; distribution not included).{countyNeed ? <> This would represent <strong>{fmtPct(countyShare)}</strong> of the estimated {countyNeed.toLocaleString("en-US")} food-insecure children in {county} County.</> : null}&rdquo;</>
                   )}
                 </p>
               </div>
@@ -414,31 +424,31 @@ export default function ImpactEngine({ need, org }: { need: NeedData | null; org
                 {
                   category: "Operational KPIs", color: BRAND.green,
                   items: [
-                    { kpi: "Meal kits delivered / week", target: fmt(out.children), unit: "kits (1 per child)" },
-                    { kpi: "Meal-equivalents / week", target: fmt(out.children * MEAL_EQUIVALENTS_PER_CHILD_WEEK), unit: "meal-eq." },
-                    { kpi: "Lbs food distributed / week", target: fmt(Math.round(out.lbsPerYear / 52)), unit: "lbs" },
-                    { kpi: "On-time delivery rate", target: "≥ 95%", unit: "target" },
-                    { kpi: "Volunteer hours / week", target: fmt(Math.ceil(out.families * VOLUNTEER_HOURS_PER_FAMILY_WEEK)), unit: "hrs est." },
+                    { kpi: "Meal kits / week", target: fmt(out.children), unit: "kits (1 per child)", status: "projected" },
+                    { kpi: "Meal-equivalents / week", target: fmt(out.children * MEAL_EQUIVALENTS_PER_CHILD_WEEK), unit: "meal-eq.", status: "projected" },
+                    { kpi: "Lbs food / week", target: fmt(Math.round(out.lbsPerYear / 52)), unit: "lbs", status: "estimated" },
+                    { kpi: "On-time delivery rate", target: "≥ 95%", unit: "target", status: "not_measured" },
+                    { kpi: "Volunteer hours / week", target: fmt(Math.ceil(out.families * VOLUNTEER_HOURS_PER_FAMILY_WEEK)), unit: "hrs", status: "estimated" },
                   ],
                 },
                 {
                   category: "Impact KPIs", color: BRAND.orangeDark,
                   items: [
-                    { kpi: "Children reached", target: fmt(out.children), unit: "children" },
-                    { kpi: "Families reached", target: fmt(out.families), unit: "est." },
-                    { kpi: `Share of ${county} need`, target: fmtPct(countyShare), unit: "children" },
-                    { kpi: "Grocery trips avoided / yr", target: fmt(out.tripsAvoided), unit: "trips" },
-                    { kpi: "Family retention rate", target: "≥ 80%", unit: "target" },
+                    { kpi: "Children reached", target: fmt(out.children), unit: "children", status: "projected" },
+                    { kpi: "Families reached", target: fmt(out.families), unit: "families", status: "estimated" },
+                    { kpi: `Share of ${county} need`, target: fmtPct(countyShare), unit: "children", status: "projected" },
+                    { kpi: "Grocery trips avoided / yr", target: fmt(out.tripsAvoided), unit: "trips", status: "estimated" },
+                    { kpi: "Family retention rate", target: "≥ 80%", unit: "target", status: "not_measured" },
                   ],
                 },
                 {
                   category: "Financial KPIs", color: "#4f46e5",
                   items: [
-                    { kpi: "Annual cost", target: fmtDollar(out.annualCost), unit: "projected" },
-                    { kpi: "Cost per meal-equivalent", target: `$${costPerMeal.toFixed(2)}`, unit: "fully loaded" },
-                    { kpi: "Cost per child / year", target: fmtDollar(out.perChild), unit: "year-round" },
-                    { kpi: "Children per $100K", target: fmt(out.childrenPer100k), unit: "annually" },
-                    { kpi: "Children per $1M", target: fmt(out.childrenPerMillion), unit: "annually" },
+                    { kpi: "Annual food cost", target: fmtDollar(out.annualCost), unit: "food only", status: "projected" },
+                    { kpi: "Food cost per meal-equivalent", target: `$${costPerMeal.toFixed(2)}`, unit: "excludes operations", status: "projected" },
+                    { kpi: "Food cost per child / year", target: fmtDollar(out.perChild), unit: "year-round", status: "projected" },
+                    { kpi: "Children per $100K of food", target: fmt(out.childrenPer100k), unit: "annually", status: "projected" },
+                    { kpi: "Children per $1M of food", target: fmt(out.childrenPerMillion), unit: "annually", status: "projected" },
                   ],
                 },
               ].map((section) => (
@@ -446,9 +456,9 @@ export default function ImpactEngine({ need, org }: { need: NeedData | null; org
                   <div style={{ fontSize: 11, fontFamily: "monospace", color: section.color, textTransform: "uppercase", marginBottom: 8, fontWeight: 700 }}>{section.category}</div>
                   {section.items.map((item) => (
                     <div key={item.kpi} style={{ ...card, padding: "10px 16px", display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 6 }}>
-                      <span style={{ fontSize: 13, color: BRAND.dark }}>{item.kpi}</span>
+                      <span style={{ fontSize: 13, color: BRAND.dark }}>{item.kpi} <StatusBadge status={item.status as MetricStatus} /></span>
                       <div style={{ textAlign: "right" }}>
-                        <span style={{ fontSize: 15, fontWeight: 800, color: section.color }}>{item.target}</span>
+                        <span style={{ fontSize: 15, fontWeight: 800, color: item.status === "not_measured" ? BRAND.muted : section.color }}>{item.status === "not_measured" ? `${item.target} goal` : item.target}</span>
                         <span style={{ fontSize: 11, fontFamily: "monospace", color: BRAND.muted, marginLeft: 6 }}>{item.unit}</span>
                       </div>
                     </div>
@@ -459,10 +469,13 @@ export default function ImpactEngine({ need, org }: { need: NeedData | null; org
           )}
         </section>
 
+        <GiftAllocation />
+        <DataDictionary />
+
         <div style={{ marginTop: 32, paddingTop: 16, borderTop: `1px solid ${BRAND.border}`, textAlign: "center" }}>
           <p style={{ margin: 0, fontSize: 12, fontFamily: "monospace", color: BRAND.muted, lineHeight: 1.6 }}>
             Seed &amp; Spoon, Inc. · Newark, NJ · Impact Engine v2.0<br />
-            Service Capacity Projections based on standardized operating assumptions. Need figures: Map the Meal Gap estimates via NJ OFSA; see Methods &amp; sources above.
+            Projections are planning figures, not results; every number carries a status label. Need figures: Map the Meal Gap estimates via NJ OFSA; see Methods &amp; sources above.
           </p>
         </div>
       </div>
@@ -501,7 +514,7 @@ function SharedBar({ goal, ours, oursLabel, yourPart, perChild }: {
   ];
   return (
     <div style={{ ...card, marginBottom: 12 }}>
-      <div style={{ ...label, marginBottom: 8 }}>{goal.ofLabel}: {total.toLocaleString("en-US")} children, shared</div>
+      <div style={{ ...label, marginBottom: 8 }}>{goal.ofLabel}: {total.toLocaleString("en-US")} children, shared · food cost per year</div>
       <div aria-hidden="true" style={{ display: "flex", height: 18, borderRadius: 6, overflow: "hidden", background: "#eef0f2" }}>
         {segs.map((g) => (
           <div key={g.key} style={{ width: `${(g.value / total) * 100}%`, minWidth: g.value > 0 ? 4 : 0, background: g.color }} />
@@ -513,7 +526,7 @@ function SharedBar({ goal, ours, oursLabel, yourPart, perChild }: {
             <span aria-hidden="true" style={{ width: 12, height: 12, borderRadius: 3, background: g.color, flex: "none" }} />
             <span style={{ flex: 1 }}>{g.label}</span>
             <span style={{ fontFamily: "monospace" }}>
-              {g.value.toLocaleString("en-US")} · {fmtPct(pct(g.value, total))} · {fmtDollar(g.value * perChild)}/yr
+              {g.value.toLocaleString("en-US")} · {fmtPct(pct(g.value, total))} · {fmtDollar(g.value * perChild)}/yr food
             </span>
           </li>
         ))}

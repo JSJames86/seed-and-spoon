@@ -10,7 +10,8 @@
     "postbuild": "next-sitemap",
     "import:resources": "node scripts/import-resources.js",
     "import:spoonassist-recipes": "node scripts/import-spoonassist-recipes.js",
-    "indexnow:submit-sitemap": "node scripts/indexnow-submit-sitemap.mjs"
+    "indexnow:submit-sitemap": "node scripts/indexnow-submit-sitemap.mjs",
+    "test:impact": "node --test \"__tests__/impactEngine/*.test.mjs\""
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.110.0",

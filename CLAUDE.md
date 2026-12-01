@@ -142,6 +142,21 @@ Supplemental weekend infant formula for 5 to 10 babies over the same 15 weekends
 
 **Shared campaign parts:** `components/campaigns/{CampaignProgress,CampaignGiftOptions,CampaignPrivacy,CampaignFooter}.jsx`, `data/campaignShared.js`. Campaign pages enter the sitemap (`next-sitemap.config.js`) only while their row is `active`.
 
+### 7. Impact Engine (`/impact`)
+
+Three layers, all live: where New Jersey is (need), where Seed & Spoon is (org totals), where we can go (projections: "Our path" vs. "What it takes, together"), plus the unrestricted-gift calculator and a data dictionary.
+
+| Layer | Path |
+|-------|------|
+| Page | `app/impact/page.tsx` (server, hourly ISR) → `components/ImpactEngine.tsx` |
+| Sections | `components/impact/{NeedSection,OrgSection,GiftAllocation,DataDictionary,ui}.tsx` |
+| Model + data | `lib/impactEngine/{model,allocation,data}.ts` |
+| Policy + dictionary | `data/giftAllocationPolicy.js` (30/60/10, board-approved), `data/impactEngineDictionary.js` (every metric: definition, source, status) |
+| Database | `need_estimates` (public read), `impact_org_snapshot()` (SECURITY DEFINER, aggregates only), `donations.is_test` |
+| Tests | `npm run test:impact` (Node 22+ built-in test runner) |
+
+**Rules:** every number carries one of five statuses (Projected, Estimated, Actual, Pending verification, Not yet measured). Missing data shows "Not yet measured", never 0. $5 per meal-equivalent is a **food** cost; never call it "fully loaded". Restricted (campaign) gifts are never pooled into the 30/60/10 allocation. Public pages read aggregates only.
+
 ---
 
 ## Operational documents
