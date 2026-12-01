@@ -1,10 +1,16 @@
 import ImpactEngine from "@/components/ImpactEngine";
+import { getNeedData, getOrgSnapshot } from "@/lib/impactEngine/data";
 
 export const metadata = {
   title: "Impact Engine | Seed & Spoon",
-  description: "Forward-looking community outcome projections for Essex County families.",
+  description:
+    "Where New Jersey stands on childhood food insecurity, county by county; where Seed & Spoon is today; and what it would take, together, to reach every child.",
 };
 
-export default function ImpactPage() {
-  return <ImpactEngine />;
+// Need data changes once a year; org totals change daily. Refresh hourly.
+export const revalidate = 3600;
+
+export default async function ImpactPage() {
+  const [need, org] = await Promise.all([getNeedData(), getOrgSnapshot()]);
+  return <ImpactEngine need={need} org={org} />;
 }
