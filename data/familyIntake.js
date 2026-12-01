@@ -156,6 +156,8 @@ export const INTAKE_COPY = {
   socialReshare:
     'If I post about Seed & Spoon on social media, Seed & Spoon may reshare or quote my public post to promote the program. Seed & Spoon will not add any of my information beyond what I posted.',
   socialReshareNote: 'Optional. Your answer never affects your place in the program.',
+  cohortCutoff:
+    'Applications received on or before December 1, 2026 will be considered for our current cohort. Applications received after December 1 will be placed in our next cohort selection, beginning Spring/Summer 2027. We’ll reach out if a spot opens sooner.',
   lottery:
     'Submitting this form does not guarantee a spot. When more families apply than we can serve, we choose by random lottery among eligible families, and everyone hears back.',
 };
