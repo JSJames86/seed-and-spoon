@@ -120,7 +120,7 @@ const CONTENT = {
       'Our research, cost models, and operational playbooks are published openly, so other communities can replicate what works instead of starting from zero.',
     ],
     links: [
-      { text: 'Explore the Impact Engine', url: '/impact' },
+      { text: 'Explore Mycelium, our impact engine', url: '/impact' },
       { text: 'Read the White Paper', url: '/resources/reports' },
     ],
   },
