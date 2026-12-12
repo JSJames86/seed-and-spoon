@@ -31,16 +31,21 @@ Build: `npm run build` · Dev: `npm run dev` · No test suite yet (SpoonAssist h
 
 ### 1. Participant Survey (5 Loaves pilot)
 
-Tracks food security, dietary diversity, and program satisfaction across three phases (baseline → weekly check-in → endline) with Likert scales and conditional branching.
+Family-facing survey in English, Spanish, and French, opened from a signed link texted to each family. Three phases: baseline (before first kit) → weekly check-in (each of 15 weekends) → endline. Tracks the two funder outcome measures — **Hunger Vital Sign** (2-item food-insecurity screener, 30-day look-back, baseline + endline) and **meals eaten** (0–10 of each child's 10 meal-equivalents, weekly) — plus the original friction metrics (trips, miles, delivery fees, hours) and kit condition. Every question is optional.
 
 | Layer | Path |
 |-------|------|
-| Migration | `supabase/migrations/20260617100001_create_five_loaves_survey.sql` |
-| API | `app/api/surveys/route.js` |
-| Page | `app/survey/page.jsx` |
-| Components | `components/survey/{SurveyPage,BaselineSurvey,WeeklyCheckin,EndlineSurvey}.jsx` |
+| Migrations | `supabase/migrations/20260617100001_create_five_loaves_survey.sql`, `supabase/migrations/20261212100001_survey_hvs_consumption_i18n.sql` |
+| API | `app/api/surveys/route.js` — household code comes only from the signed token |
+| Page | `app/survey/page.jsx` — `/survey?t=<token>&p=<phase>&w=<week>&lang=<en\|es\|fr>` |
+| Component | `components/survey/SurveyPage.jsx` (data-driven) |
+| Questions + all translations + SMS text | `data/fiveLoavesSurvey.js` |
+| Link signing | `lib/surveyLinks.js` (HMAC, needs `SURVEY_LINK_SECRET`) |
+| Link generator | `node scripts/survey-links.mjs weekly 3 HH-01 HH-02:es HH-07:fr` |
 
-**Tables:** `survey_responses` · **Views:** `survey_metrics` (computed baseline→endline deltas)
+**Tables:** `survey_responses` · **Views:** `survey_metrics` (per-household baseline→endline deltas, HVS positive flags, avg meals eaten), `survey_outcomes_summary` (pilot totals for funder reports)
+
+**HVS scoring:** a household screens positive if either item is "often" or "sometimes" true (`public.hvs_positive()`). With ~25 households and no comparison group, report results as observed change, not causal effect.
 
 ---
 
