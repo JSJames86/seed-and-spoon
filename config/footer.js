@@ -34,7 +34,7 @@ export const columns = [
       { label: "Community Pantry Partners", href: "/causes/pantry-partners" },
       { label: "Prepared Meals", href: "/causes/prepared-meals" },
       { label: "Education & Workshops", href: "/causes/workshops" },
-      { label: "Impact Dashboard", href: "/impact" },
+      { label: "Impact", href: "/impact" },
     ],
   },
   {

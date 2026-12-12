@@ -2,7 +2,7 @@ import ImpactEngine from "@/components/ImpactEngine";
 import { getNeedData, getOrgSnapshot } from "@/lib/impactEngine/data";
 
 export const metadata = {
-  title: "Impact Engine | Seed & Spoon",
+  title: "Mycelium: Our Impact Engine | Seed & Spoon",
   description:
     "Where New Jersey stands on childhood food insecurity, county by county; where Seed & Spoon is today; and what it would take, together, to reach every child.",
 };

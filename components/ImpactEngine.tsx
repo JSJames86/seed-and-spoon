@@ -33,6 +33,7 @@ import {
 } from "@/lib/impactEngine/model";
 import NeedSection from "./impact/NeedSection";
 import OrgSection from "./impact/OrgSection";
+import WhyMycelium from "./impact/WhyMycelium";
 import { BRAND, card, grid, label, ProgressBar, SectionHeader, StatCard } from "./impact/ui";
 
 type Selection =
@@ -116,13 +117,16 @@ export default function ImpactEngine({ need, org }: { need: NeedData | null; org
     <div style={{ fontFamily: "sans-serif", background: BRAND.cream, minHeight: "100vh", padding: "0 0 60px" }}>
       <div style={{ background: BRAND.green, padding: "28px 32px 24px" }}>
         <div style={{ fontSize: 13, fontFamily: "monospace", color: "rgba(255,255,255,0.8)", letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: 6 }}>🌱 Seed &amp; Spoon</div>
-        <h1 style={{ margin: 0, fontSize: 28, color: "#fff", fontWeight: 900 }}>Impact Engine</h1>
+        <h1 style={{ margin: 0, fontSize: 32, color: "#fff", fontWeight: 900 }}>Mycelium</h1>
+        <div style={{ margin: "2px 0 0", fontSize: 15, color: "rgba(255,255,255,0.9)", fontStyle: "italic" }}>Seed &amp; Spoon&apos;s impact engine</div>
+        <p style={{ margin: "12px 0 0", fontSize: 18, color: "#fff", fontWeight: 700 }}>Where data, people, and nourishment connect.</p>
         <p style={{ margin: "8px 0 0", fontSize: 14, color: "rgba(255,255,255,0.85)", maxWidth: 640, lineHeight: 1.5 }}>
           Where New Jersey is, where Seed &amp; Spoon is, and what it would take, together, to make sure no child goes without the nutrition they need.
         </p>
       </div>
 
       <div style={{ padding: "24px 20px", maxWidth: 960, margin: "0 auto" }}>
+        <WhyMycelium />
         {need && <NeedSection need={need} selectedCounty={county} />}
         <OrgSection org={org} homeCountyNeed={homeRow?.count ?? null} />
 
@@ -341,7 +345,7 @@ export default function ImpactEngine({ need, org }: { need: NeedData | null; org
                 <div style={{ fontSize: 11, fontFamily: "monospace", color: "rgba(255,255,255,0.8)", textTransform: "uppercase", marginBottom: 10 }}>📋 Grant statement</div>
                 <p style={{ margin: 0, color: "#fff", fontSize: 14, lineHeight: 1.7, fontStyle: "italic" }}>
                   {isTogether ? (
-                    <>&ldquo;Reaching all {selectedChildren.toLocaleString("en-US")} food-insecure children in {togetherGoals.find((g) => g.id === (selection as { id: string }).id)?.ofLabel} would take approximately <strong>{fmt(out.mealEqPerYear)} meal-equivalents</strong> a year, at a combined full-coverage, year-round cost of <strong>{fmtDollar(out.annualCost)}</strong> (${costPerMeal.toFixed(2)} per meal-equivalent). No single organization will meet this alone; Seed &amp; Spoon&apos;s Impact Engine helps schools, community groups, and policymakers see their share.&rdquo;</>
+                    <>&ldquo;Reaching all {selectedChildren.toLocaleString("en-US")} food-insecure children in {togetherGoals.find((g) => g.id === (selection as { id: string }).id)?.ofLabel} would take approximately <strong>{fmt(out.mealEqPerYear)} meal-equivalents</strong> a year, at a combined full-coverage, year-round cost of <strong>{fmtDollar(out.annualCost)}</strong> (${costPerMeal.toFixed(2)} per meal-equivalent). No single organization will meet this alone; Mycelium, Seed &amp; Spoon&apos;s impact engine, helps schools, community groups, and policymakers see their share.&rdquo;</>
                   ) : (
                     <>&ldquo;At {selectedChildren.toLocaleString("en-US")} children, Seed &amp; Spoon&apos;s operating model projects approximately <strong>{fmt(out.mealEqPerYear)} meal-equivalents</strong> a year, at a full-coverage, year-round cost of <strong>{fmtDollar(out.annualCost)}</strong> (${costPerMeal.toFixed(2)} per meal-equivalent, {fmtDollar(out.perChild)} per child).{countyNeed ? <> This represents <strong>{fmtPct(countyShare)}</strong> of the estimated {countyNeed.toLocaleString("en-US")} food-insecure children in {county} County.</> : null}&rdquo;</>
                   )}
@@ -459,9 +463,13 @@ export default function ImpactEngine({ need, org }: { need: NeedData | null; org
           )}
         </section>
 
+        <p style={{ margin: "40px 0 0", textAlign: "center", fontSize: 20, fontWeight: 800, fontStyle: "italic", color: BRAND.green }}>
+          Built to connect, not to stand alone.
+        </p>
+
         <div style={{ marginTop: 32, paddingTop: 16, borderTop: `1px solid ${BRAND.border}`, textAlign: "center" }}>
           <p style={{ margin: 0, fontSize: 12, fontFamily: "monospace", color: BRAND.muted, lineHeight: 1.6 }}>
-            Seed &amp; Spoon, Inc. · Newark, NJ · Impact Engine v2.0<br />
+            Seed &amp; Spoon, Inc. · Newark, NJ · Mycelium (Impact Engine) v2.0<br />
             Service Capacity Projections based on standardized operating assumptions. Need figures: Map the Meal Gap estimates via NJ OFSA; see Methods &amp; sources above.
           </p>
         </div>
