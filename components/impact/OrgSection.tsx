@@ -10,8 +10,10 @@ import {
   HOME_COUNTY,
   pct,
   PILOT_CAPACITY_CHILDREN,
+  type GiftLedgerRow,
   type OrgSnapshot,
 } from "@/lib/impactEngine/model";
+import GiftLedger from "./GiftLedger";
 import { BRAND, card, grid, label, ProgressBar, SectionHeader, StatCard } from "./ui";
 
 const usd = (n: number) => "$" + Math.round(n).toLocaleString("en-US");
@@ -27,7 +29,7 @@ function asOf(iso: string) {
   }
 }
 
-export default function OrgSection({ org, homeCountyNeed }: { org: OrgSnapshot | null; homeCountyNeed: number | null }) {
+export default function OrgSection({ org, homeCountyNeed, ledger = null }: { org: OrgSnapshot | null; homeCountyNeed: number | null; ledger?: GiftLedgerRow[] | null }) {
   if (!org) {
     return (
       <section aria-labelledby="where-we-are" style={{ marginBottom: 36 }}>
@@ -111,6 +113,8 @@ export default function OrgSection({ org, homeCountyNeed }: { org: OrgSnapshot |
           </p>
         </div>
       </div>
+
+      <GiftLedger rows={ledger} />
 
       {pilotShare !== null && homeCountyNeed !== null && (
         <p style={{ ...card, margin: "0 0 10px", fontSize: 15, lineHeight: 1.6, color: BRAND.dark }}>

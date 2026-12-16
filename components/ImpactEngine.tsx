@@ -28,6 +28,7 @@ import {
   pct,
   PILOT_CAPACITY_CHILDREN,
   VOLUNTEER_HOURS_PER_FAMILY_WEEK,
+  type GiftLedgerRow,
   type NeedData,
   type OrgSnapshot,
 } from "@/lib/impactEngine/model";
@@ -41,7 +42,7 @@ type Selection =
   | { kind: "together"; id: "county" | "state" }
   | { kind: "custom" };
 
-export default function ImpactEngine({ need, org }: { need: NeedData | null; org: OrgSnapshot | null }) {
+export default function ImpactEngine({ need, org, ledger = null }: { need: NeedData | null; org: OrgSnapshot | null; ledger?: GiftLedgerRow[] | null }) {
   const counties = need?.counties ?? [];
   const [county, setCounty] = useState<string>(HOME_COUNTY);
   const [costPerMeal, setCostPerMeal] = useState(DEFAULT_COST_PER_MEAL_EQUIVALENT);
@@ -128,7 +129,7 @@ export default function ImpactEngine({ need, org }: { need: NeedData | null; org
       <div style={{ padding: "24px 20px", maxWidth: 960, margin: "0 auto" }}>
         <WhyMycelium />
         {need && <NeedSection need={need} selectedCounty={county} />}
-        <OrgSection org={org} homeCountyNeed={homeRow?.count ?? null} />
+        <OrgSection org={org} homeCountyNeed={homeRow?.count ?? null} ledger={ledger} />
 
         {/* ───────────── 3. Where we can go ───────────── */}
         <section aria-labelledby="where-we-can-go">

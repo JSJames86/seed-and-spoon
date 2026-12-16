@@ -1,5 +1,5 @@
 import ImpactEngine from "@/components/ImpactEngine";
-import { getNeedData, getOrgSnapshot } from "@/lib/impactEngine/data";
+import { getGiftLedger, getNeedData, getOrgSnapshot } from "@/lib/impactEngine/data";
 
 export const metadata = {
   title: "Mycelium: Our Impact Engine | Seed & Spoon",
@@ -11,6 +11,6 @@ export const metadata = {
 export const revalidate = 3600;
 
 export default async function ImpactPage() {
-  const [need, org] = await Promise.all([getNeedData(), getOrgSnapshot()]);
-  return <ImpactEngine need={need} org={org} />;
+  const [need, org, ledger] = await Promise.all([getNeedData(), getOrgSnapshot(), getGiftLedger()]);
+  return <ImpactEngine need={need} org={org} ledger={ledger} />;
 }

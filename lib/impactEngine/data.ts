@@ -12,7 +12,7 @@
  */
 // Server-only by convention: imported from app/impact/page.tsx (a server component).
 import { supabase } from "@/lib/supabase";
-import type { NeedData, NeedRow, OrgSnapshot } from "./model";
+import type { GiftLedgerRow, NeedData, NeedRow, OrgSnapshot } from "./model";
 
 type RawNeedRow = {
   geography_type: "nation" | "state" | "county" | "municipality";
@@ -113,6 +113,24 @@ export async function getOrgSnapshot(): Promise<OrgSnapshot | null> {
     return s;
   } catch (err) {
     console.error("[impactEngine] impact_org_snapshot unavailable:", (err as Error)?.message || err);
+    return null;
+  }
+}
+
+export async function getGiftLedger(): Promise<GiftLedgerRow[] | null> {
+  try {
+    const { data, error } = await supabase.rpc("impact_gift_ledger");
+    if (error) throw error;
+    if (!Array.isArray(data)) return null;
+    return (data as GiftLedgerRow[]).map((r) => ({
+      date: String(r.date),
+      amount: Number(r.amount ?? 0),
+      designation: String(r.designation ?? "Unrestricted"),
+      campaign_slug: r.campaign_slug ?? null,
+      type: r.type === "monthly" || r.type === "in_kind" ? r.type : "one_time",
+    }));
+  } catch (err) {
+    console.error("[impactEngine] impact_gift_ledger unavailable:", (err as Error)?.message || err);
     return null;
   }
 }
