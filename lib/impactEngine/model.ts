@@ -66,6 +66,15 @@ export type NeedData = {
   nation: NeedRow | null;
 };
 
+/** One anonymous line from impact_gift_ledger(). */
+export type GiftLedgerRow = {
+  date: string; // YYYY-MM-DD, Eastern
+  amount: number;
+  designation: string; // campaign title or "Unrestricted"
+  campaign_slug: string | null;
+  type: "one_time" | "monthly" | "in_kind";
+};
+
 export type OrgCampaign = {
   slug: string;
   title: string;
