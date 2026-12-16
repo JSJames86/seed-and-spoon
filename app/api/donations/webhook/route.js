@@ -43,7 +43,7 @@ async function resolveCampaignId(supabase, slug) {
 // payment_intent.succeeded for the same payment intent — dedup on that (or the
 // transaction id, for events where no payment intent is available yet) so we never
 // insert a second donation row or send a second receipt for the same payment.
-async function recordDonation({ donorEmail, donorName, amountCents, isMonthly, transactionId, stripePaymentIntentId, campaignSlug }) {
+async function recordDonation({ donorEmail, donorName, amountCents, isMonthly, transactionId, stripePaymentIntentId, stripeSessionId, campaignSlug }) {
   const supabase = getServiceSupabase();
   if (!supabase) {
     console.warn('[Stripe Webhook] Skipping DB record — service role key not configured');
@@ -55,10 +55,29 @@ async function recordDonation({ donorEmail, donorName, amountCents, isMonthly, t
     if (dedupValue) {
       const { data: existing } = await supabase
         .from('donations')
-        .select('id, receipt_id, receipt_email_sent_at')
+        .select('id, receipt_id, receipt_email_sent_at, donor_name, donor_email, stripe_session_id, campaign_id')
         .eq(dedupColumn, dedupValue)
         .maybeSingle();
-      if (existing) return existing;
+      if (existing) {
+        // The two events can arrive in either order. payment_intent.succeeded
+        // carries no donor name/email, so if it landed first the row says
+        // "Friend" with no email — fill in whatever the later event knows.
+        const patch = {};
+        if (donorEmail && !existing.donor_email) patch.donor_email = donorEmail;
+        if (donorName && donorName !== 'Friend' && (!existing.donor_name || existing.donor_name === 'Friend')) {
+          patch.donor_name = donorName;
+        }
+        if (stripeSessionId && !existing.stripe_session_id) patch.stripe_session_id = stripeSessionId;
+        if (!existing.campaign_id && campaignSlug) {
+          const campaignId = await resolveCampaignId(supabase, campaignSlug);
+          if (campaignId) patch.campaign_id = campaignId;
+        }
+        if (Object.keys(patch).length) {
+          const { error: patchError } = await supabase.from('donations').update(patch).eq('id', existing.id);
+          if (patchError) console.error('[Stripe Webhook] Donor backfill failed (non-fatal):', patchError);
+        }
+        return existing;
+      }
     }
 
     const campaignId = await resolveCampaignId(supabase, campaignSlug);
@@ -72,6 +91,7 @@ async function recordDonation({ donorEmail, donorName, amountCents, isMonthly, t
         donation_type: isMonthly ? 'monthly' : 'one_time',
         transaction_id: transactionId,
         stripe_payment_intent_id: stripePaymentIntentId || null,
+        stripe_session_id: stripeSessionId || null,
         payment_method: 'stripe',
         status: 'completed',
         ...(campaignId ? { campaign_id: campaignId } : {}),
@@ -211,6 +231,7 @@ export async function POST(request) {
           isMonthly,
           transactionId: session.id,
           stripePaymentIntentId: session.payment_intent || null,
+          stripeSessionId: session.id,
           campaignSlug: session.metadata?.campaign,
         });
 
