@@ -8,8 +8,12 @@
  *
  * Grants do NOT flow through our Stripe checkout and DAF Direct gives us no
  * grant tracking, so the "Let us know you gave" link is how we learn who to
- * thank. Fidelity grants arrive via Fidelity's Stripe EFT enrollment.
+ * thank. Fidelity grants arrive via Fidelity's Stripe EFT enrollment. Grants
+ * from sponsors in Chariot's network (Daffy, Charityvest, Endaoment, and others)
+ * arrive in our Chariot Deposit Account, approved Dec 22, 2026.
  */
+
+import { ORG_EIN } from '@/lib/org';
 
 export const DAF_DESIGNATION = 'Unrestricted: Planting seeds, filling spoons, feeding children';
 
@@ -29,6 +33,16 @@ export const DAF_DIRECT_LINK =
 export const DAF_DIRECT_WIDGET = null;
 
 export const DAF_SPONSORS_SUPPORTED = ['Fidelity Charitable', 'DAFgiving360', 'BNY Mellon Charitable Gift Fund'];
+
+/**
+ * Examples of sponsors outside the DAF Direct tool, named in the "Have a DAF
+ * Somewhere Else?" section. These are places a donor may hold a fund, not
+ * partners of Seed & Spoon, so do not describe them as partners.
+ */
+export const DAF_OTHER_SPONSORS = ['Daffy', 'Charityvest', 'Endaoment', 'Vanguard Charitable'];
+
+/** How the IRS lists us, and so how most DAF and workplace giving searches show us. */
+export const IRS_LISTED_NAME = 'Seed and Spoon Incorporated';
 
 export const DAF_NOTIFY_EMAIL = 'donors@seedandspoon.org';
 
@@ -68,7 +82,11 @@ export const dafCopy = {
     },
     {
       q: 'My DAF sponsor is not listed in the tool. Can I still give?',
-      a: 'Yes. Log in to your DAF account, search for Seed & Spoon by name or EIN, and recommend a grant. Use the organization details on this page.',
+      a: 'Yes. Log in to your DAF account, search for us by EIN, and recommend a grant. Use the organization details on this page.',
+    },
+    {
+      q: 'Can I give or get a match through my employer?',
+      a: `Many employers offer workplace giving or match employee gifts. Seed & Spoon is registered with Benevity, which many companies use. Search your company's giving portal for ${IRS_LISTED_NAME} or our EIN, ${ORG_EIN}. Each company decides which organizations and gifts qualify.`,
     },
     {
       q: 'Can I support a specific program?',
