@@ -1,5 +1,5 @@
 import DafDirectGive from '@/components/donate/DafDirectGive';
-import { dafCopy, DAF_NOTIFY_EMAIL } from '@/data/dafGiving';
+import { dafCopy, DAF_NOTIFY_EMAIL, DAF_OTHER_SPONSORS, IRS_LISTED_NAME } from '@/data/dafGiving';
 import { ORG_LEGAL_NAME, ORG_EIN, ORG_TAX_STATUS_LINE } from '@/lib/org';
 
 export const metadata = {
@@ -78,12 +78,15 @@ export default function DafGivingPage() {
               Have a DAF Somewhere Else?
             </h2>
             <p className="text-lg text-gray-700 mb-8 leading-relaxed text-center">
-              Vanguard Charitable, a community foundation, or another sponsor? Log in to your
-              DAF account, search for us, and recommend a grant using these details:
+              Give through {DAF_OTHER_SPONSORS.join(', ')}, a community foundation, or any other
+              sponsor. Log in to your DAF account, search for us by EIN, and recommend a grant
+              using these details:
             </p>
             <dl className="bg-gray-50 border-2 border-gray-200 rounded-2xl p-6 grid sm:grid-cols-[auto,1fr] gap-x-6 gap-y-3">
               <dt className="font-semibold text-gray-900">Legal name</dt>
               <dd className="text-gray-700">{ORG_LEGAL_NAME}</dd>
+              <dt className="font-semibold text-gray-900">May appear as</dt>
+              <dd className="text-gray-700">{IRS_LISTED_NAME}</dd>
               <dt className="font-semibold text-gray-900">EIN</dt>
               <dd className="text-gray-700 font-mono">{ORG_EIN}</dd>
               <dt className="font-semibold text-gray-900">Designation</dt>
