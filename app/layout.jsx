@@ -54,7 +54,7 @@ export const metadata = {
     template: "%s | Seed & Spoon",
   },
   description:
-    "Seed & Spoon is a Newark-based nonprofit serving Essex County with community meal donations, monthly meal boxes, and youth gardening programs.",
+    "Seed & Spoon is a Newark nonprofit working to understand and solve childhood food insecurity. We're raising funds to launch 5 Loaves, weekend meals for children in Essex County.",
   metadataBase: new URL("https://seedandspoon.org"),
   openGraph: {
     siteName: "Seed & Spoon",
@@ -63,9 +63,9 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Seed & Spoon NJ | Neighbors Feeding Neighbors",
+    title: "Seed & Spoon | Every child is a seed. We're the spoon.",
     description:
-      "Fighting food waste, feeding families, and teaching long-term food stability across Essex County.",
+      "Seed & Spoon is a Newark nonprofit working to understand and solve childhood food insecurity. We're raising funds to launch 5 Loaves, weekend meals for children in Essex County.",
     images: ["/og-image.jpg"],
   },
   robots: {
@@ -97,7 +97,7 @@ const organizationSchema = {
   url: "https://seedandspoon.org",
   logo: "https://seedandspoon.org/logo.png",
   description:
-    "A Newark-based nonprofit serving Essex County — reducing youth hunger through community meal donations, monthly meal box subscriptions, and youth gardening programs.",
+    "A Newark nonprofit working to understand and solve childhood food insecurity, raising funds to launch 5 Loaves, weekend meals for children in Essex County.",
   areaServed: "Essex County, NJ",
   address: {
     "@type": "PostalAddress",

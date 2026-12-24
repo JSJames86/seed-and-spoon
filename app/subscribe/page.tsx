@@ -18,8 +18,8 @@ export default function SubscribePage() {
           Stay connected to our mission
         </h1>
         <p className="text-green-200 text-lg max-w-xl mx-auto">
-          Join thousands of supporters getting monthly updates on our work
-          fighting food insecurity in Newark, NJ.
+          Get monthly updates on our work to understand and solve childhood
+          food insecurity in Newark, NJ.
         </p>
       </section>
 
@@ -40,9 +40,9 @@ export default function SubscribePage() {
           </h2>
           <div className="grid sm:grid-cols-3 gap-6 text-center">
             {[
-              { emoji: '📊', title: 'Impact Reports', desc: 'Real numbers — families served, pounds of food distributed, volunteers active.' },
-              { emoji: '📣', title: 'Events & Shifts', desc: 'Upcoming distributions, volunteer opportunities, and community events.' },
-              { emoji: '💛', title: 'Community Stories', desc: 'First-hand accounts from the families and volunteers we serve alongside.' },
+              { emoji: '📊', title: 'Progress & Research', desc: 'Where we are on the road to launching 5 Loaves, and what our research is finding.' },
+              { emoji: '📣', title: 'Ways to Help', desc: 'Volunteer opportunities, community events, and ways to pitch in.' },
+              { emoji: '💛', title: 'Community Stories', desc: 'The people, partners, and ideas behind the work, shared with permission.' },
             ].map(({ emoji, title, desc }) => (
               <div key={title} className="flex flex-col items-center gap-2">
                 <span className="text-3xl">{emoji}</span>
