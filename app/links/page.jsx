@@ -5,12 +5,14 @@ import Image from 'next/image';
 import { captureEvent } from '@/analytics/posthog';
 import { EVENTS } from '@/analytics/events';
 import { SOCIAL_LINKS } from '@/data/socialLinks';
+import { SubscribeForm } from '@/components/email/SubscribeForm';
 
 const UTM_SOURCE = 'seedandspoon';
 const UTM_MEDIUM = 'links_page';
 
 const LINKS = [
   { emoji: '💚', label: 'Donate', destination: '/give', external: false },
+  { emoji: '🧡', label: 'Get Help', destination: '/get-help', external: false },
   { emoji: '🤝', label: 'Volunteer', destination: '/volunteer', external: false },
   {
     emoji: '📄',
@@ -90,7 +92,7 @@ export default function LinksPage() {
           priority
         />
         <p className="text-center text-[var(--dark-forest)] body-sm font-medium mb-8">
-          Neighbors feeding neighbors in Essex County, NJ
+          Every child is a seed. We&apos;re the spoon.
         </p>
 
         <div className="w-full flex flex-col gap-4">
@@ -105,6 +107,19 @@ export default function LinksPage() {
             </button>
           ))}
         </div>
+
+        <section
+          aria-labelledby="links-newsletter"
+          className="w-full mt-8 rounded-4xl bg-[var(--white)] shadow-card px-6 py-6 text-center"
+        >
+          <h2 id="links-newsletter" className="text-[var(--dark-forest)] font-semibold text-lg mb-1">
+            Get our newsletter
+          </h2>
+          <p className="text-[var(--dark-forest)] body-sm mb-4">
+            Monthly updates on our work to understand and solve childhood food insecurity.
+          </p>
+          <SubscribeForm source="links-page" compact />
+        </section>
 
         <div className="w-full flex justify-center gap-3 mt-8">
           {SOCIAL_LINKS.map((social) => (

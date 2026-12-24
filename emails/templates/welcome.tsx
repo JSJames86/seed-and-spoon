@@ -31,12 +31,12 @@ export function WelcomeEmail({ firstName }: WelcomeEmailProps) {
   return (
     <Html lang="en">
       <Head />
-      <Preview>Welcome to Seed &amp; Spoon — together we fight food insecurity in Newark, NJ.</Preview>
+      <Preview>Welcome to Seed &amp; Spoon — thank you for growing with us.</Preview>
       <Body style={body}>
         <Section style={header}>
           <Container style={headerInner}>
             <Text style={logoText}>🌱 Seed &amp; Spoon</Text>
-            <Text style={tagline}>Nourishing Newark, One Family at a Time</Text>
+            <Text style={tagline}>Every child is a seed. We&rsquo;re the spoon.</Text>
           </Container>
         </Section>
 
@@ -46,9 +46,9 @@ export function WelcomeEmail({ firstName }: WelcomeEmailProps) {
           <Text style={paragraph}>{greeting}</Text>
 
           <Text style={paragraph}>
-            Thank you for joining Seed &amp; Spoon. We&rsquo;re a nonprofit based in Newark, NJ,
-            working every day to connect families experiencing food insecurity with fresh food,
-            resources, and community support.
+            Thank you for joining Seed &amp; Spoon. We&rsquo;re a Newark nonprofit
+            working to understand and solve childhood food insecurity. Right now we&rsquo;re raising
+            funds to launch 5 Loaves, weekend meals for children in Essex County.
           </Text>
 
           <Text style={paragraph}>
@@ -56,10 +56,10 @@ export function WelcomeEmail({ firstName }: WelcomeEmailProps) {
           </Text>
 
           <Section style={bulletSection}>
-            <Text style={bullet}>🥦 &nbsp;Food distribution events and pop-up pantries</Text>
+            <Text style={bullet}>🌱 &nbsp;Our progress toward launching 5 Loaves</Text>
             <Text style={bullet}>📣 &nbsp;Ways to volunteer and give back</Text>
-            <Text style={bullet}>📊 &nbsp;Impact reports — see exactly how your support helps</Text>
-            <Text style={bullet}>💛 &nbsp;Stories from the families we serve</Text>
+            <Text style={bullet}>📊 &nbsp;What our research is finding</Text>
+            <Text style={bullet}>💛 &nbsp;The people and partners behind the work</Text>
           </Section>
 
           <Section style={ctaSection}>
@@ -71,8 +71,8 @@ export function WelcomeEmail({ firstName }: WelcomeEmailProps) {
           <Hr style={divider} />
 
           <Text style={paragraph}>
-            Newark deserves better access to nutritious food — and with your help, we&rsquo;re
-            making that a reality. Thank you for standing with us.
+            Every child deserves good nutrition, offered with dignity and care. Thank you for
+            helping us build toward that.
           </Text>
 
           <Text style={signature}>
