@@ -3,7 +3,7 @@
 export const metadata = {
   title: "Sitemap | Seed & Spoon NJ - Complete Site Navigation",
   description:
-    "Explore all pages on Seed & Spoon NJ's website. Find resources for getting help, volunteering, donating, and learning about our food rescue mission.",
+    "Explore all pages on Seed & Spoon NJ's website. Find resources for getting help, volunteering, donating, and learning about our work on childhood food insecurity.",
   openGraph: {
     title: "Sitemap | Seed & Spoon NJ",
     description:
@@ -16,7 +16,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "Sitemap | Seed & Spoon NJ",
     description:
-      "Complete site navigation for Seed & Spoon NJ - food rescue, hunger relief, and community empowerment.",
+      "Complete site navigation for Seed & Spoon NJ - help for families, giving, volunteering, and research.",
     images: ["/og-image.jpg"],
   },
 };

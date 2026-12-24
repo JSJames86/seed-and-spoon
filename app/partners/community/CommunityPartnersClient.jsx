@@ -64,7 +64,7 @@ function WhoWePartnerWith() {
         <header className="text-center mb-14">
           <h2 className="text-3xl font-bold text-gray-900 mb-4">Who We Partner With</h2>
           <p className="text-gray-500 max-w-2xl mx-auto">
-            We don&apos;t just feed people, we see them — and that starts with the community
+            Every child is a seed. We&apos;re the spoon. And that work starts with the community
             organizations already rooted in their neighborhoods.
           </p>
         </header>

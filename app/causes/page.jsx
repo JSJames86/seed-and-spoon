@@ -1,11 +1,11 @@
 export const metadata = {
   title: "Our Causes | Seed & Spoon NJ - Feeding Families, Growing Community",
   description:
-    "Explore Seed & Spoon NJ’s core causes: surplus food rescue, community pantry partners, prepared meals & family food boxes, and hands-on education & workshops that empower New Jersey families.",
+    "Explore Seed & Spoon NJ’s causes: the prepared meals we’re raising funds to launch, plus our plans for surplus food rescue, pantry partnerships, and workshops.",
   openGraph: {
     title: "Our Causes | Seed & Spoon NJ",
     description:
-      "Learn about Seed & Spoon NJ’s essential programs: food rescue, pantry partnerships, meal distributions, and community education.",
+      "What Seed & Spoon NJ is launching first, and what we plan to add: food rescue, pantry partnerships, and community education.",
     url: "https://seedandspoon.org/causes",
     images: ["/og-causes.jpg"],
     type: "website",
@@ -14,7 +14,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "Our Causes | Seed & Spoon NJ",
     description:
-      "Discover how Seed & Spoon NJ feeds families, reduces food waste, and strengthens community resilience.",
+      "What Seed & Spoon NJ is launching first, and what we plan to add next.",
     images: ["/og-causes.jpg"],
   },
 };
@@ -43,20 +43,21 @@ export const revalidate = 300;
 const causesData = [
   {
     id: "surplus-rescue",
+    planned: true,
     title: "Surplus Rescue",
     href: "/causes/surplus-rescue",
     image: "/images/causes/surplus-rescue/surplus-rescue-volunteers.png",
     imageAlt:
-      "Seed & Spoon volunteers sorting surplus food from a grocery partner",
+      "A volunteer loading crates of fresh produce from a Seed & Spoon van",
     description: [
-      "Every week, good food is thrown away while families go without. Our Surplus Rescue program bridges that gap by safely recovering excess food from grocery stores, restaurants, caterers, and local partners.",
-      "We sort, portion, and route these ingredients into prepared meals and grocery boxes—so perfectly good food ends up on dinner tables, not in landfills.",
+      "Every week, good food is thrown away while families go without. As grocery stores, restaurants, caterers, and local partners offer us surplus, we plan to recover it safely.",
+      "The goal is simple: perfectly good food on dinner tables, not in landfills.",
     ],
     impact: [
-      "Rescues surplus from local grocers, restaurants, and food vendors",
-      "Prioritizes fresh produce, proteins, and prepared foods that can be quickly used",
-      "Reduces food waste while increasing access for families across New Jersey",
-      "Builds consistent, reliable pickup routes with partner sites",
+      "Rescue surplus from local grocers, restaurants, and food vendors",
+      "Prioritize fresh produce, proteins, and prepared foods that can be quickly used",
+      "Reduce food waste while increasing access for families across New Jersey",
+      "Build consistent, reliable pickup routes with partner sites",
     ],
     volunteerRoles: [
       "Help with surplus pickups and drop-offs",
@@ -67,19 +68,20 @@ const causesData = [
   },
   {
     id: "pantry-partners",
+    planned: true,
     title: "Community Pantry Partners",
     href: "/causes/pantry-partners",
     image: "/images/causes/pantry-partners/pantry-partners-hero.png",
     imageAlt: "Local pantry shelves stocked with fresh and shelf-stable food",
     description: [
-      "We don’t believe in doing this work alone. Through our Community Pantry Partners network, we supply local schools, churches, and neighborhood organizations with fresh food, boxes, and support.",
-      "Each partner site becomes a trusted, familiar place where families can access food with dignity—often in the same spaces where they already learn, worship, or gather.",
+      "We don’t believe in doing this work alone. We’re open to partnering with local schools, churches, pantries, and neighborhood organizations to expand access to fresh food.",
+      "Each partner site could become a trusted, familiar place where families can access food with dignity—often in the same spaces where they already learn, worship, or gather.",
     ],
     impact: [
-      "Supports pantries in schools, churches, and community centers",
-      "Shares rescued and purchased food across multiple neighborhoods",
-      "Centers dignity, choice, and culturally relevant foods at partner sites",
-      "Expands reach without building duplicate infrastructure",
+      "Support pantries in schools, churches, and community centers",
+      "Share rescued and purchased food across multiple neighborhoods",
+      "Center dignity, choice, and culturally relevant foods at partner sites",
+      "Expand reach without building duplicate infrastructure",
     ],
     volunteerRoles: [
       "Support stocking and set-up at partner pantries",
@@ -113,14 +115,15 @@ const causesData = [
   },
   {
     id: "workshops",
+    planned: true,
     title: "Education & Workshops (Including Youth Agriculture)",
     href: "/causes/workshops",
     image: "/images/causes/workshops/workshops-hero.png",
     imageAlt:
-      "Instructor leading a Seed & Spoon budgeting and food skills workshop",
+      "Instructor leading a budgeting and food skills workshop",
     description: [
-      "Food security is more than a single meal. Our Education & Workshops cause covers budgeting, credit basics, smart grocery shopping, cooking, food preservation, and youth agriculture.",
-      "From classroom sessions to garden days, we give families and young people real-world tools to stretch every dollar, every ingredient, and every harvest.",
+      "Food security is more than a single meal. We plan to offer workshops on budgeting, credit basics, smart grocery shopping, cooking, food preservation, and youth agriculture.",
+      "From classroom sessions to garden days, we want to give families and young people real-world tools to stretch every dollar, every ingredient, and every harvest.",
     ],
     impact: [
       "Free or low-barrier workshops on budgeting, cooking, and grocery skills",
@@ -173,13 +176,11 @@ export default async function CausesPage() {
             Our Causes
           </h1>
           <p className="text-xl md:text-2xl max-w-3xl mx-auto leading-relaxed opacity-95">
-            Every surplus tray recovered, every pantry stocked, every meal
-            prepared, and every skill taught—these are the ways we build a
-            stronger, more food-secure New Jersey.
+            We&apos;re starting with weekend meals for children. Surplus rescue, pantry
+            partnerships, and workshops are part of our plan as we grow.
           </p>
           <p className="mt-4 text-sm md:text-base opacity-90">
-            Explore each cause below to see how Seed & Spoon turns compassion
-            into action—and where you can plug in.
+            Explore each cause below to see where we&apos;re headed and where you can plug in.
           </p>
         </div>
       </section>
@@ -288,7 +289,7 @@ export default async function CausesPage() {
                       </h2>
                     </Link>
                     <p className="text-sm uppercase tracking-[0.16em] text-[#0B88C2]/80 font-semibold">
-                      Seed & Spoon NJ Cause
+                      {cause.planned ? "Part of our plan, not running yet" : "Seed & Spoon NJ Cause"}
                     </p>
                   </div>
 
@@ -306,7 +307,7 @@ export default async function CausesPage() {
                   {/* Impact Highlights */}
                   <div className="bg-white/80 rounded-xl p-6 shadow-lg border-l-4 border-[#77A462]">
                     <h3 className="text-xl font-bold text-[#02538A] mb-4">
-                      What This Cause Does
+                      {cause.planned ? "What We Plan to Do" : "What This Cause Does"}
                     </h3>
                     <ul className="space-y-2">
                       {cause.impact.map((item, i) => (
@@ -323,7 +324,7 @@ export default async function CausesPage() {
                   {/* Volunteer Roles */}
                   <div className="bg-gradient-to-br from-[#EA802F]/10 to-[#EA802F]/5 rounded-xl p-6 border border-[#EA802F]/20">
                     <h3 className="text-xl font-bold text-[#02538A] mb-4">
-                      Ways to Help
+                      {cause.planned ? "Ways to Help When We Begin" : "Ways to Help"}
                     </h3>
                     <ul className="space-y-2 mb-6">
                       {cause.volunteerRoles.map((role, i) => (

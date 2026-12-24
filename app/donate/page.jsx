@@ -1,11 +1,11 @@
 export const metadata = {
   title: "Donate to Seed & Spoon NJ | Support Hunger Relief & Food Justice",
   description:
-    "Your donation helps Seed & Spoon NJ rescue surplus food, prepare fresh meals, and empower families across New Jersey. Every dollar fights hunger and reduces waste.",
+    "Your donation helps Seed & Spoon launch 5 Loaves, weekend meals for children in Essex County, NJ. $5 covers one meal-equivalent.",
   openGraph: {
     title: "Donate | Seed & Spoon NJ - Every Dollar Feeds Families",
     description:
-      "Support community-powered hunger relief in New Jersey. Your tax-deductible donation rescues food, feeds families, and builds a more sustainable food system.",
+      "Your tax-deductible donation helps launch weekend meals for children in Essex County, NJ.",
     url: "https://seedandspoon.org/donate",
     images: ["/og-image.jpg"],
     type: "website",
@@ -14,7 +14,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "Donate | Seed & Spoon NJ - Every Dollar Feeds Families",
     description:
-      "Help us turn surplus into sustenance. Donate to fight hunger and food waste in New Jersey.",
+      "Help us launch weekend meals for children in Essex County, NJ.",
     images: ["/og-image.jpg"],
   },
 };

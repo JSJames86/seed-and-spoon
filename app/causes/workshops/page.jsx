@@ -1,11 +1,11 @@
 export const metadata = {
   title: "Workshops & Education | Seed & Spoon NJ – Cooking, Budgeting & Urban Agriculture",
   description:
-    "Seed & Spoon NJ offers free community workshops in cooking, nutrition, budgeting, and youth agriculture—empowering families with life skills that support long-term food security.",
+    "Workshops are part of Seed & Spoon NJ's plan: free community sessions in cooking, nutrition, budgeting, and youth agriculture that support long-term food security.",
   openGraph: {
     title: "Workshops & Education | Seed & Spoon NJ",
     description:
-      "Learn how Seed & Spoon NJ teaches cooking, budgeting, nutrition, and youth agriculture to strengthen food security and build community resilience.",
+      "The cooking, budgeting, nutrition, and youth agriculture workshops Seed & Spoon NJ plans to offer, and how to host one.",
     url: "https://seedandspoon.org/causes/workshops",
     images: ["/og-workshops.jpg"], // optional upload later
     type: "article",
@@ -14,12 +14,13 @@ export const metadata = {
     card: "summary_large_image",
     title: "Workshops & Education | Seed & Spoon NJ",
     description:
-      "Free community classes that teach cooking skills, budgeting, gardening, and nutrition—helping families become more food secure.",
+      "Our plan for free community classes in cooking, budgeting, gardening, and nutrition.",
     images: ["/og-workshops.jpg"],
   },
 };
 import Image from "next/image";
 import Link from "next/link";
+import PlannedNotice from "@/components/causes/PlannedNotice";
 export default function WorkshopsPage() {
   return (
     <div className="min-h-screen bg-[#F9EED4] pt-16 md:pt-20 lg:pt-24">
@@ -33,8 +34,8 @@ export default function WorkshopsPage() {
               Education, Skills & Youth Agriculture
             </h1>
             <p className="text-lg md:text-xl max-w-2xl mx-auto lg:mx-0 leading-relaxed opacity-95">
-              Food security isn’t just about tonight’s meal. Our workshops help
-              families and young people build the money, kitchen, and growing
+              Food security isn’t just about tonight’s meal. We
+              plan to offer workshops that help families and young people build the money, kitchen, and growing
               skills that make food stability possible for the long run.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
@@ -42,7 +43,7 @@ export default function WorkshopsPage() {
                 href="/contact"
                 className="inline-flex items-center justify-center px-8 py-3 bg-white text-[#0B88C2] font-semibold rounded-lg shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all"
               >
-                Host a Workshop
+                Interested in Hosting?
               </Link>
               <Link
                 href="/volunteer"
@@ -73,6 +74,10 @@ export default function WorkshopsPage() {
         </div>
       </section>
 
+      <PlannedNotice>
+        We aren&apos;t holding workshops yet. This is what we want to offer.
+      </PlannedNotice>
+
       {/* Intro */}
       <section className="max-w-7xl mx-auto px-4 py-14 md:py-16">
         <div className="grid gap-10 lg:grid-cols-[3fr,2fr] items-center">
@@ -84,10 +89,10 @@ export default function WorkshopsPage() {
               When money is tight, the smallest skills make the biggest
               difference: reading price tags, planning meals, freezing leftovers
               the right way, or knowing what to do with an unfamiliar ingredient.
-              Our workshops are built for real life, not perfection.
+              We&apos;re planning workshops built for real life, not perfection.
             </p>
             <p className="text-lg text-gray-800 leading-relaxed">
-              We create judgement-free spaces where families, youth, and
+              We want to create judgement-free spaces where families, youth, and
               community members can ask questions, practice hands-on, and leave
               with tools they can use the same day—whether that’s a new recipe,
               a budget template, or a tray of seedlings they grew themselves.
@@ -98,7 +103,7 @@ export default function WorkshopsPage() {
             <div className="relative h-40 sm:h-44 rounded-2xl overflow-hidden shadow-lg bg-white">
               <Image
                 src="/images/causes/workshops/workshops-family-class.png"
-                alt="Families learning together in a Seed & Spoon workshop"
+                alt="Families learning together in a workshop"
                 fill
                 className="object-cover"
                 sizes="(min-width: 1024px) 500px, 50vw"
@@ -121,10 +126,10 @@ export default function WorkshopsPage() {
       <section className="max-w-7xl mx-auto px-4 pb-10 md:pb-14">
         <div className="mb-8 text-center space-y-3">
           <h2 className="text-3xl md:text-4xl font-bold text-[#02538A]">
-            What We Teach
+            What We Plan to Teach
           </h2>
           <p className="text-lg text-gray-800 max-w-3xl mx-auto leading-relaxed">
-            Our workshops are designed with and for the community—practical,
+            We&apos;re designing these with and for the community: practical,
             culturally responsive, and focused on what actually shows up in
             fridges, pantries, and paychecks.
           </p>
@@ -194,7 +199,7 @@ export default function WorkshopsPage() {
               </h3>
             </div>
             <p className="text-sm text-gray-800 leading-relaxed mb-4">
-              We walk through store aisles, circulars, and home pantries—either
+              We&apos;ll walk through store aisles, circulars, and home pantries—either
               literally or virtually—to build systems that make food stretch and
               shopping less stressful.
             </p>
@@ -219,16 +224,15 @@ export default function WorkshopsPage() {
               Youth Agriculture: Growing Food, Growing Futures
             </h2>
             <p className="text-lg text-gray-800 leading-relaxed">
-              Youth Agriculture is one of the most powerful “workshops” we
+              Youth agriculture is one of the most powerful things we hope to
               offer. When young people learn how to plant, tend, and harvest
               food, they see themselves as part of the solution—not just as
               recipients of help.
             </p>
             <p className="text-lg text-gray-800 leading-relaxed">
               Through school-based gardens, pop-up plots, and farm visits, youth
-              learn the basics of soil care, seeds, watering, and harvest. Many
-              of the herbs and produce they grow help supply Seed & Spoon meals
-              and grocery boxes—closing the loop from seed to spoon.
+              would learn the basics of soil care, seeds, watering, and harvest. Over
+              time, what they grow could go into Seed & Spoon meals, closing the loop from seed to spoon.
             </p>
             <ul className="text-base text-gray-800 space-y-2">
               <li>• Garden days at schools and community sites</li>
@@ -264,9 +268,9 @@ export default function WorkshopsPage() {
             Bring a Seed & Spoon Workshop to Your Community
           </h2>
           <p className="text-lg md:text-xl leading-relaxed opacity-95">
-            Schools, churches, housing communities, and local groups can partner
-            with Seed & Spoon to host budgeting sessions, cooking classes,
-            smart grocery workshops, or youth agriculture days. We’ll work with
+            Schools, churches, housing communities, and local groups: tell us if
+            you&apos;d like to host budgeting sessions, cooking classes,
+            smart grocery workshops, or youth agriculture days once we begin. We’ll work with
             you to design something that fits your people and your space.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
@@ -280,7 +284,7 @@ export default function WorkshopsPage() {
               href="/volunteer"
               className="inline-flex items-center justify-center px-10 py-4 bg-[#EA802F] hover:bg-[#d6722a] text-white font-bold rounded-lg transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 text-lg"
             >
-              Help Lead Workshops
+              Offer to Lead One
             </Link>
           </div>
         </div>

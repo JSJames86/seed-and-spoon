@@ -5,11 +5,11 @@ import BelowFold from "@/components/BelowFold";
 export const metadata = {
   title: "Seed & Spoon NJ | Fighting Youth Hunger in Newark, NJ",
   description:
-    "Seed & Spoon is a Newark-based restorative care network serving Essex County — connecting families, volunteers, and local kitchens to deliver meals, food boxes, and support with dignity.",
+    "Seed & Spoon is a Newark nonprofit working to understand and solve childhood food insecurity. We're raising funds to launch 5 Loaves, weekend meals for children in Essex County.",
   openGraph: {
     title: "Seed & Spoon NJ | Fighting Youth Hunger in Newark, NJ",
     description:
-      "Seed & Spoon is a Newark-based restorative care network serving Essex County — connecting families, volunteers, and local kitchens to deliver meals, food boxes, and support with dignity.",
+      "Seed & Spoon is a Newark nonprofit working to understand and solve childhood food insecurity. We're raising funds to launch 5 Loaves, weekend meals for children in Essex County.",
     url: "https://seedandspoon.org",
     images: ["/media/hero/hero-bg.jpg"],
     type: "website",
@@ -18,7 +18,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "Seed & Spoon NJ | Fighting Youth Hunger in Newark, NJ",
     description:
-      "A Newark-based restorative care network serving Essex County — delivering meals, food boxes, and support with dignity.",
+      "Seed & Spoon is a Newark nonprofit working to understand and solve childhood food insecurity. We're raising funds to launch 5 Loaves, weekend meals for children in Essex County.",
     images: ["/media/hero/hero-bg.jpg"],
   },
 };

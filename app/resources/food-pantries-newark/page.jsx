@@ -3,11 +3,11 @@ import Link from "next/link";
 export const metadata = {
   title: "Food Pantries Near Newark, NJ | Seed & Spoon",
   description:
-    "Find food pantries near Newark, NJ. Seed & Spoon connects Newark families with pantry partners, grocery boxes, and prepared meals — plus how to search our live directory of local food resources.",
+    "Find food pantries near Newark, NJ. Search Seed & Spoon's live directory of local food resources, call 2-1-1, and learn about the weekend meal program we're raising funds to launch.",
   openGraph: {
     title: "Food Pantries Near Newark, NJ | Seed & Spoon",
     description:
-      "How to find food pantries near Newark, NJ, and how Seed & Spoon's pantry partner network and grocery box deliveries help fill the gaps.",
+      "How to find food pantries near Newark, NJ today, using our live directory and 2-1-1.",
     url: "https://seedandspoon.org/resources/food-pantries-newark",
     images: ["/og-image.jpg"],
     type: "article",
@@ -29,10 +29,8 @@ export default function FoodPantriesNewarkPage() {
         </h1>
 
         <p className="text-base text-black/70 leading-relaxed mb-4">
-          Looking for a food pantry near Newark, NJ? Seed & Spoon is a Newark-based nonprofit that
-          both runs its own food distribution and partners with schools, churches, and community
-          pantries across Newark and Essex County so families can pick up food where they already
-          go.
+          Looking for a food pantry near Newark, NJ? Seed & Spoon doesn&apos;t run a pantry, but
+          we keep a directory of local ones so families can find food today.
         </p>
 
         <section>
@@ -56,29 +54,27 @@ export default function FoodPantriesNewarkPage() {
 
         <section>
           <h2 className="text-2xl font-semibold text-black mt-10 mb-4">
-            Our Pantry Partner Network
+            How Seed & Spoon Fits In
           </h2>
           <p className="text-base text-black/70 leading-relaxed mb-4">
-            Through our{" "}
+            We&apos;re raising funds to launch{" "}
+            <Link href="/campaigns/five-loaves" className="text-green-700 underline underline-offset-2">
+              5 Loaves
+            </Link>
+            , weekend meals for children in Essex County. Working with community pantries is part of
+            our plan too. If your organization sees families struggling with food access,{" "}
             <Link href="/causes/pantry-partners" className="text-green-700 underline underline-offset-2">
-              Pantry Partners
-            </Link>{" "}
-            program, Seed & Spoon delivers fresh groceries and prepared meals directly to schools,
-            faith-based sites, housing communities, and micro-pantries across Newark on a
-            recurring schedule. If your organization already sees families struggling with food
-            access, you can{" "}
-            <Link href="/causes/pantry-partners" className="text-green-700 underline underline-offset-2">
-              become a partner site
-            </Link>.
+              we&apos;d like to hear from you
+            </Link>
+            .
           </p>
           <p className="text-base text-black/70 leading-relaxed mb-4">
-            If you don&apos;t have a partner pantry nearby, you can apply directly for household
-            enrollment through{" "}
+            Families can apply for 5 Loaves now through{" "}
             <Link href="/get-help" className="text-green-700 underline underline-offset-2">
               Get Help
             </Link>{" "}
-            and we&apos;ll connect you with grocery boxes or prepared meals — no proof of income
-            required.
+            for when it begins. We never ask for proof of income. If you need food now, please use
+            the directory or call 2-1-1.
           </p>
         </section>
 
@@ -105,9 +101,9 @@ export default function FoodPantriesNewarkPage() {
           <p className="text-base text-black/70 leading-relaxed">
             Seed & Spoon runs on volunteers and donations. Visit{" "}
             <Link href="/volunteer" className="text-green-700 underline underline-offset-2">Volunteer</Link>{" "}
-            to help pack or deliver boxes, or{" "}
+            to sign up, or{" "}
             <Link href="/donate" className="text-green-700 underline underline-offset-2">Donate</Link>{" "}
-            to help stock Newark-area pantries.
+            to help us launch weekend meals for children.
           </p>
         </section>
       </div>

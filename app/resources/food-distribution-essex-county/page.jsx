@@ -3,11 +3,11 @@ import Link from "next/link";
 export const metadata = {
   title: "Food Distribution Services in Essex County, NJ | Seed & Spoon",
   description:
-    "Food distribution services in Essex County, NJ: how Seed & Spoon's meal boxes, prepared meals, and pantry partnerships work, who's eligible, and how to find other local food distribution options.",
+    "How to find food distribution services in Essex County, NJ today, plus the weekend meal program Seed & Spoon is raising funds to launch and who will be eligible.",
   openGraph: {
     title: "Food Distribution Services in Essex County, NJ | Seed & Spoon",
     description:
-      "How Seed & Spoon distributes food across Essex County, NJ — meal boxes, prepared meals, pantry partnerships, eligibility, and how to get help.",
+      "How to find food in Essex County, NJ today, and what Seed & Spoon is working to launch.",
     url: "https://seedandspoon.org/resources/food-distribution-essex-county",
     images: ["/og-image.jpg"],
     type: "article",
@@ -16,7 +16,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "Food Distribution Services in Essex County, NJ | Seed & Spoon",
     description:
-      "Meal boxes, prepared meals, and pantry partnerships across Essex County, NJ.",
+      "How to find food in Essex County, NJ today.",
     images: ["/og-image.jpg"],
   },
 };
@@ -30,15 +30,18 @@ export default function FoodDistributionEssexCountyPage() {
         </h1>
 
         <p className="text-base text-black/70 leading-relaxed mb-4">
-          Seed & Spoon is a Newark-based nonprofit distributing food across Essex County, New
-          Jersey — including Newark, East Orange, Orange, West Orange, Irvington, Bloomfield,
-          Belleville, and surrounding communities. We run three food distribution programs, and we
-          also help connect families to other distribution services in the county.
+          Looking for food in Essex County today? Our{" "}
+          <Link href="/get-help" className="text-green-700 underline underline-offset-2">
+            Get Help
+          </Link>{" "}
+          page lists local pantries and meal sites, and you can call 2-1-1 any time. Seed & Spoon
+          is a Newark nonprofit raising funds to launch its own weekend meal program for
+          children. We are not distributing food yet.
         </p>
 
         <section>
           <h2 className="text-2xl font-semibold text-black mt-10 mb-4">
-            Our Food Distribution Programs
+            What We&apos;re Working Toward
           </h2>
           <ul className="list-disc pl-6 text-base text-black/70 leading-relaxed mb-4 space-y-3">
             <li>
@@ -47,17 +50,17 @@ export default function FoodDistributionEssexCountyPage() {
                   Surplus Rescue
                 </Link>
               </strong>{" "}
-              — we collect surplus food from grocery stores, farms, bakeries, and community
-              partners and redistribute it as grocery boxes before it goes to waste.
+              — part of our plan. As stores, farms, and bakeries offer us surplus food, we plan to get
+              it to families before it goes to waste.
             </li>
             <li>
               <strong>
-                <Link href="/causes/prepared-meals" className="text-green-700 underline underline-offset-2">
-                  Prepared Meals
+                <Link href="/campaigns/five-loaves" className="text-green-700 underline underline-offset-2">
+                  5 Loaves
                 </Link>
               </strong>{" "}
-              — volunteer-prepared, home-style meals for families, seniors, and veterans made from
-              rescued and donated ingredients.
+              — launching first. Freshly prepared weekend meals, 10 meal-equivalents per child, for
+              children in Essex County.
             </li>
             <li>
               <strong>
@@ -65,9 +68,8 @@ export default function FoodDistributionEssexCountyPage() {
                   Pantry Partners
                 </Link>
               </strong>{" "}
-              — we supply schools, churches, housing communities, and micro-pantries across the
-              county with recurring deliveries, so families can pick up food where they already
-              gather.
+              — part of our plan. We&apos;re open to working with schools, churches, and pantries so
+              families can pick up food where they already gather.
             </li>
           </ul>
         </section>
@@ -77,11 +79,11 @@ export default function FoodDistributionEssexCountyPage() {
             Who&apos;s Eligible
           </h2>
           <p className="text-base text-black/70 leading-relaxed mb-4">
-            Seed & Spoon does not require proof of income to receive food assistance. During
-            enrollment we ask about household size and any dietary, allergen, or medical needs so
+            We never ask for proof of income. Families applying to 5 Loaves attach a SNAP or WIC
+            award letter, or a referral from a school administrator, parent advocate, or local
+            church official. During enrollment we ask about household size and any dietary, allergen, or medical needs so
             we can pack food that actually fits your family — not to determine whether you
-            qualify. If you already receive SNAP or WIC, you&apos;re welcome here too; our programs are
-            not tied to those benefits.
+            qualify.
           </p>
         </section>
 
@@ -90,8 +92,8 @@ export default function FoodDistributionEssexCountyPage() {
             How to Get Food
           </h2>
           <p className="text-base text-black/70 leading-relaxed mb-4">
-            Apply for household enrollment or browse our live directory of food resources across
-            Essex County — including partner pantries and meal sites we don&apos;t run ourselves — on
+            Apply for 5 Loaves or browse our live directory of food resources across
+            Essex County — all run by other organizations — on
             our{" "}
             <Link href="/get-help" className="text-green-700 underline underline-offset-2">
               Get Help
@@ -131,9 +133,9 @@ export default function FoodDistributionEssexCountyPage() {
           <p className="text-base text-black/70 leading-relaxed">
             Seed & Spoon runs on volunteers and donations. Visit{" "}
             <Link href="/volunteer" className="text-green-700 underline underline-offset-2">Volunteer</Link>{" "}
-            to join a distribution shift, or{" "}
+            to sign up, or{" "}
             <Link href="/donate" className="text-green-700 underline underline-offset-2">Donate</Link>{" "}
-            to help us reach more Essex County families.
+            to help us launch.
           </p>
         </section>
       </div>
