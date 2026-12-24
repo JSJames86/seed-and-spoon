@@ -14,7 +14,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "Volunteer | Seed & Spoon NJ - Make a Difference",
     description:
-      "Be part of the solution. Volunteer to rescue food, cook meals, and empower communities across New Jersey.",
+      "Be part of the solution. Volunteer with Seed & Spoon and help us launch weekend meals for children in Essex County.",
     images: ["/og-image.jpg"],
   },
 };

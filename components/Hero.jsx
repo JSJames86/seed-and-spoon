@@ -27,14 +27,14 @@ export default function Hero() {
       <div className="relative z-10 max-w-5xl mx-auto px-4 md:px-6 py-16 md:py-24 text-center space-y-4">
         {/* Main Heading */}
         <h1 className="heading-hero hero-text-shadow text-white text-3xl sm:text-4xl md:text-5xl mb-6">
-          At Seed &amp; Spoon, we don&apos;t just feed people.
+          Every child is a seed.
           <br />
-          We see them — and respond with compassion and care.
+          We&apos;re the spoon.
         </h1>
 
         {/* Subtext */}
         <p className="hero-text-shadow body-lg text-white/90 mt-4 mb-10">
-          We&apos;re building a restorative care network in Essex County — meals, resources, and real support delivered with dignity across our community.
+          We&apos;re a Newark nonprofit working to understand and solve childhood food insecurity. We&apos;re raising funds to launch 5 Loaves, weekend meals for children in Essex County.
         </p>
 
         {/* Call to Action Buttons */}

@@ -77,6 +77,49 @@ function StatCard({ label, mainStat, percentage, description, delay = 0 }) {
   );
 }
 
+// Keep these two lists honest: move an item from PLANNED to DOING_NOW
+// only once the work has actually started.
+const DOING_NOW = [
+  {
+    title: "Launching 5 Loaves",
+    href: "/campaigns/five-loaves",
+    text: "We're raising funds to send children home with 10 meal-equivalents each weekend.",
+  },
+  {
+    title: "Measuring the need",
+    href: "/impact",
+    text: "Mycelium, our impact engine, shows what it would take to close the childhood food gap.",
+  },
+  {
+    title: "Publishing research",
+    href: "/resources/reports",
+    text: "We study why children go without, and share what we learn.",
+  },
+  {
+    title: "Pointing families to food",
+    href: "/get-help",
+    text: "Our directory lists local pantries families can turn to today.",
+  },
+];
+
+const PLANNED = [
+  {
+    title: "Surplus rescue",
+    href: "/causes/surplus-rescue",
+    text: "As surplus food is offered to us, we plan to rescue it and get it to families.",
+  },
+  {
+    title: "Pantry partnerships",
+    href: "/causes/pantry-partners",
+    text: "We're open to working with community pantries across Essex County.",
+  },
+  {
+    title: "Workshops",
+    href: "/causes/workshops",
+    text: "We plan to offer sessions on food skills, budgeting, and growing food.",
+  },
+];
+
 export default function WhyThisMatters() {
   const wishlistRef = useRef(null);
 
@@ -131,111 +174,55 @@ export default function WhyThisMatters() {
           ))}
         </div>
 
-        {/* How Seed & Spoon Responds */}
-        <div className="mt-10 bg-[var(--cream)] rounded-2xl p-8 md:p-10">
-          <h3 className="heading-h3 text-[var(--charcoal)] mb-6 text-center md:text-left">
-            How Seed &amp; Spoon responds
-          </h3>
-          <ul className="space-y-4">
-            <li className="flex items-start gap-3">
-              <svg
-                className="w-6 h-6 text-[var(--green-primary)] flex-shrink-0 mt-0.5"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M5 13l4 4L19 7"
-                />
-              </svg>
-              <p className="body-md text-slate-700">
-                <strong className="font-bold text-[var(--charcoal)]">
-                  Rescue surplus food
-                </strong>{" "}
-                before it goes to waste and redirect it to families who need it
-                most.
-              </p>
-            </li>
-            <li className="flex items-start gap-3">
-              <svg
-                className="w-6 h-6 text-[var(--green-primary)] flex-shrink-0 mt-0.5"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M5 13l4 4L19 7"
-                />
-              </svg>
-              <p className="body-md text-slate-700">
-                <strong className="font-bold text-[var(--charcoal)]">
-                  Partner with community pantries
-                </strong>{" "}
-                to expand access to fresh, nutritious food across Essex County.
-              </p>
-            </li>
-            <li className="flex items-start gap-3">
-              <svg
-                className="w-6 h-6 text-[var(--green-primary)] flex-shrink-0 mt-0.5"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M5 13l4 4L19 7"
-                />
-              </svg>
-              <p className="body-md text-slate-700">
-                <strong className="font-bold text-[var(--charcoal)]">
-                  Cook prepared meals
-                </strong>{" "}
-                with dignity and care, ensuring everyone has access to hot,
-                home-style food.
-              </p>
-            </li>
-            <li className="flex items-start gap-3">
-              <svg
-                className="w-6 h-6 text-[var(--green-primary)] flex-shrink-0 mt-0.5"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M5 13l4 4L19 7"
-                />
-              </svg>
-              <p className="body-md text-slate-700">
-                <strong className="font-bold text-[var(--charcoal)]">
-                  Lead education workshops
-                </strong>{" "}
-                on food skills and financial literacy to build long-term
-                stability.
-              </p>
-            </li>
-          </ul>
+        {/* How Seed & Spoon Responds: what is real today, then what is planned */}
+        <div className="mt-10 grid gap-6 md:grid-cols-2">
+          <div className="bg-[var(--cream)] rounded-2xl p-8">
+            <h3 className="heading-h3 text-[var(--charcoal)] mb-6">
+              What we&apos;re doing now
+            </h3>
+            <ul className="space-y-4">
+              {DOING_NOW.map((item) => (
+                <li key={item.href} className="body-md text-slate-700">
+                  <Link
+                    href={item.href}
+                    className="font-bold text-[var(--charcoal)] underline underline-offset-4"
+                  >
+                    {item.title}
+                  </Link>
+                  <span className="block mt-1">{item.text}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="rounded-2xl border-2 border-dashed border-[var(--leaf-mid)] p-8">
+            <h3 className="heading-h3 text-[var(--charcoal)] mb-6">
+              Part of our plan
+            </h3>
+            <ul className="space-y-4">
+              {PLANNED.map((item) => (
+                <li key={item.href} className="body-md text-slate-700">
+                  <Link
+                    href={item.href}
+                    className="font-bold text-[var(--charcoal)] underline underline-offset-4"
+                  >
+                    {item.title}
+                  </Link>
+                  <span className="block mt-1">{item.text}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
 
         {/* Amazon Wishlist CTA - Soft highlight */}
         <div ref={wishlistRef} className="mt-10 rounded-2xl bg-[var(--leaf-light)]/25 border border-[var(--leaf-light)]/40 px-6 py-6 md:px-8 md:py-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div className="flex-1">
             <h3 className="heading-h3 text-[var(--charcoal)] mb-2">
-              Help us stock our pantry
+              Help us get ready to launch
             </h3>
             <p className="body-md text-slate-700">
-              Can't donate money right now? You can still make a huge impact by
-              purchasing items from our Amazon Wishlist and having them shipped
+              Can't donate money right now? You can still help by
+              choosing something from our Amazon Wishlist and having it shipped
               directly to us.
             </p>
           </div>

@@ -24,7 +24,7 @@ const storyPanels = [
     image: "/media/story/serving-meal.jpg",
     alt: "Ladle serving warm food",
     heading: "The spoon that serves.",
-    subtext: "Warm, home-style meals offered with dignity, not pity.",
+    subtext: "Freshly prepared meals, planned with dignity at the center.",
   },
   {
     id: 3,
@@ -32,7 +32,7 @@ const storyPanels = [
     alt: "Child's hopeful face",
     heading: "The voice that's heard.",
     subtext:
-      "Kids, elders, veterans, and disabled neighbors who deserve more than the noise — they deserve to be seen and listened to.",
+      "Children who can't always speak up for themselves deserve to be seen and heard.",
   },
   {
     id: 4,
@@ -183,8 +183,8 @@ export default function StoryScroll() {
       <section className="w-full bg-gradient-to-r from-[#FF7A3D] via-[#FF9A52] to-[#FFB278] py-16 md:py-24">
         <div ref={manifestoRef} className="max-w-5xl mx-auto px-4 md:px-6 text-center">
           <p className="font-libre font-bold text-white text-2xl md:text-4xl leading-snug tracking-tight">
-            At Seed &amp; Spoon, we don&apos;t just feed people.<br />
-            We see them — and respond with compassion and care.
+            Every child is a seed.<br />
+            We&apos;re the spoon.
           </p>
         </div>
       </section>

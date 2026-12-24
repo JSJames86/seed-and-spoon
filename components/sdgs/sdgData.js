@@ -5,7 +5,7 @@ export const SDG_GOALS = [
     name: "Zero Hunger",
     color: "#DDA63A",
     description:
-      "Helping reduce childhood hunger through community meal initiatives and food rescue programs.",
+      "Working to reduce childhood food insecurity, starting with weekend meals, with food rescue planned as we grow.",
     tier: "primary",
     url: "https://sdgs.un.org/goals/goal2",
   },

@@ -1,7 +1,7 @@
 export const metadata = {
   title: "Thank You | Seed & Spoon NJ - Your Donation Makes a Difference",
   description:
-    "Thank you for supporting Seed & Spoon NJ! Your generous donation helps rescue food, feed families, and build a more sustainable and equitable New Jersey.",
+    "Thank you for supporting Seed & Spoon NJ! Your donation helps us launch weekend meals for children in Essex County.",
   openGraph: {
     title: "Thank You | Seed & Spoon NJ",
     description:

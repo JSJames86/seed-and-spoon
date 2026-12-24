@@ -1,11 +1,11 @@
 export const metadata = {
   title: "Surplus Rescue | Seed & Spoon NJ – Fighting Food Waste, Feeding Families",
   description:
-    "Seed & Spoon NJ rescues surplus food from grocery stores, farms, bakeries, and community partners—turning perfectly good food into meals and grocery boxes for New Jersey families.",
+    "Surplus rescue is part of Seed & Spoon NJ's plan. As stores, farms, and bakeries offer surplus food, we plan to get it to New Jersey families instead of letting it go to waste.",
   openGraph: {
     title: "Surplus Rescue | Seed & Spoon NJ",
     description:
-      "Learn how Seed & Spoon NJ rescues surplus food and redistributes it to families, reducing waste and feeding communities across New Jersey.",
+      "How Seed & Spoon NJ plans to rescue surplus food and get it to families, and how your business can be part of it.",
     url: "https://seedandspoon.org/causes/surplus-rescue",
     images: ["/og-surplus-rescue.jpg"], // optional for later
     type: "article",
@@ -14,12 +14,13 @@ export const metadata = {
     card: "summary_large_image",
     title: "Surplus Rescue | Seed & Spoon NJ",
     description:
-      "Rescuing surplus food. Reducing waste. Feeding New Jersey families with dignity.",
+      "Our plan to rescue surplus food, reduce waste, and feed New Jersey families with dignity.",
     images: ["/og-surplus-rescue.jpg"],
   },
 };
 
 import Link from "next/link";
+import PlannedNotice from "@/components/causes/PlannedNotice";
 
 
 export default function SurplusRescuePage() {
@@ -39,9 +40,9 @@ export default function SurplusRescuePage() {
           </p>
           <p className="text-sm sm:text-base text-neutral-700 max-w-2xl mb-8">
             Every day, perfectly good food gets tossed—not because it&apos;s unsafe, but because it&apos;s
-            extra. Seed &amp; Spoon NJ&apos;s Surplus Rescue Program steps in before that happens.
-            We collect surplus from grocery stores, bakeries, food banks, and local partners, then
-            transform it into fresh meals, grocery boxes, and community dinners for families in need.
+            extra. We plan to step in before that
+            happens: collecting surplus from grocery stores, bakeries, and local partners as they
+            offer it, and getting it to families.
           </p>
 
           <div className="flex flex-wrap gap-3 mb-8">
@@ -55,7 +56,7 @@ export default function SurplusRescuePage() {
               href="/donate"
               className="inline-flex items-center justify-center px-5 py-2.5 rounded-full border border-neutral-200 bg-white text-sm font-medium text-neutral-800 hover:border-neutral-900 hover:text-neutral-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
             >
-              Donate to Fuel Rescues
+              Donate
             </Link>
           </div>
 
@@ -63,12 +64,17 @@ export default function SurplusRescuePage() {
           <div className="overflow-hidden rounded-2xl border border-neutral-100">
             <img
               src="/images/causes/surplus-rescue/surplus-rescue-volunteers.png"
-              alt="Seed & Spoon volunteers rescuing surplus food and preparing it for community distribution"
+              alt="A volunteer loading crates of fresh produce from a Seed & Spoon van"
               className="w-full h-[260px] sm:h-[320px] object-cover"
             />
           </div>
+          <p className="mt-2 text-sm text-neutral-700">A picture of what we&apos;re working toward.</p>
         </div>
       </section>
+
+      <PlannedNotice>
+        We haven&apos;t started rescuing surplus food. We&apos;ll begin as partners offer it to us.
+      </PlannedNotice>
 
       {/* What is Surplus Rescue */}
       <section className="bg-white border-b border-neutral-100">
@@ -77,15 +83,14 @@ export default function SurplusRescuePage() {
             What is Surplus Rescue?
           </h2>
           <p className="text-sm sm:text-base text-neutral-700 mb-3">
-            Instead of letting good food go to waste, we redirect it back into our community.
+            Instead of letting good food go to waste, we want to redirect it back into our community.
           </p>
           <p className="text-sm sm:text-base text-neutral-700 mb-3">
-            Seed &amp; Spoon NJ partners with businesses that have unsold, safe food—produce, bread,
-            pantry items, prepared items, and more. Our team picks it up, sorts it, and distributes it
-            through our meal program, grocery boxes, and community events.
+            We plan to partner with businesses that have unsold, safe food: produce, bread, pantry
+            items, and more. Our team will pick it up, sort it, and share it with families.
           </p>
           <p className="text-sm sm:text-base text-neutral-700">
-            Surplus Rescue lets us feed more families while reducing food waste and environmental harm.
+            Surplus rescue will let us feed more families while reducing food waste and environmental harm.
           </p>
         </div>
       </section>
@@ -99,15 +104,15 @@ export default function SurplusRescuePage() {
                 From Back Room to Family Table
               </h2>
               <p className="text-sm sm:text-base text-neutral-700 mb-3">
-                Once surplus arrives at Seed &amp; Spoon, it doesn&apos;t sit. Volunteers move quickly to
-                sort, label, and pack it into family-sized boxes and ingredients for cooked meals.
+                Once surplus reaches us, it shouldn&apos;t sit. Volunteers will move quickly to sort,
+                label, and pack it.
               </p>
               <p className="text-sm sm:text-base text-neutral-700 mb-3">
-                Boxes are built with care—balancing fresh produce, pantry staples, and proteins so
+                The goal is boxes built with care, balancing fresh produce, pantry staples, and proteins so
                 families can stretch what they receive into several days of meals.
               </p>
               <p className="text-sm sm:text-base text-neutral-700">
-                Every box is more than food. It&apos;s proof that what others were ready to throw away
+                Every box can be more than food. It can be proof that what others were ready to throw away
                 can become stability, dignity, and relief for a neighbor.
               </p>
             </div>
@@ -115,7 +120,7 @@ export default function SurplusRescuePage() {
             <div className="overflow-hidden rounded-2xl border border-neutral-100">
               <img
                 src="/images/causes/surplus-rescue/surplus-rescue-food-boxes.jpg"
-                alt="Surplus food rescued by Seed & Spoon organized into boxes ready for distribution to families"
+                alt="Boxes of fresh and shelf-stable food"
                 className="w-full h-[220px] sm:h-[260px] object-cover"
               />
             </div>
@@ -127,11 +132,11 @@ export default function SurplusRescuePage() {
       <section className="bg-white border-b border-neutral-100">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
           <h2 className="text-xl sm:text-2xl font-semibold text-neutral-900 mb-4">
-            Where the Food Comes From
+            Where the Food Could Come From
           </h2>
           <p className="text-sm sm:text-base text-neutral-700 mb-4">
-            We work with local partners across New Jersey who care about reducing waste and feeding
-            their neighbors:
+            We hope to hear from local partners who care about reducing waste and feeding their
+            neighbors:
           </p>
           <ul className="list-disc pl-5 space-y-1.5 text-sm sm:text-base text-neutral-700">
             <li>Grocery stores and supermarkets</li>
@@ -147,14 +152,14 @@ export default function SurplusRescuePage() {
       <section className="bg-neutral-50 border-b border-neutral-100">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
           <h2 className="text-xl sm:text-2xl font-semibold text-neutral-900 mb-6">
-            How the Surplus Rescue Program Works
+            How Surplus Rescue Will Work
           </h2>
 
           <ol className="space-y-5">
             <li>
               <h3 className="text-sm font-semibold text-neutral-900 mb-1">1. Partners notify us</h3>
               <p className="text-sm sm:text-base text-neutral-700">
-                Stores or organizations contact us when they have safe, unsold food approaching its
+                Stores or organizations will contact us when they have safe, unsold food approaching its
                 sell-by date or left over from service.
               </p>
             </li>
@@ -162,7 +167,7 @@ export default function SurplusRescuePage() {
             <li>
               <h3 className="text-sm font-semibold text-neutral-900 mb-1">2. Pickup &amp; safe transport</h3>
               <p className="text-sm sm:text-base text-neutral-700">
-                Our trained volunteers pick up surplus items using food-safe handling, proper storage,
+                Trained volunteers will pick up surplus items using food-safe handling, proper storage,
                 and temperature control from door to door.
               </p>
             </li>
@@ -172,18 +177,18 @@ export default function SurplusRescuePage() {
                 3. Sorting &amp; quality checks
               </h3>
               <p className="text-sm sm:text-base text-neutral-700">
-                Everything is inspected, sorted, and labeled by type and date. Items that don&apos;t
-                meet our standards are composted whenever possible instead of landfilled.
+                Everything will be inspected, sorted, and labeled by type and date. Items that don&apos;t
+                meet our standards will be composted whenever possible instead of landfilled.
               </p>
             </li>
 
             <li>
               <h3 className="text-sm font-semibold text-neutral-900 mb-1">
-                4. Distributed to families
+                4. Shared with families
               </h3>
               <p className="text-sm sm:text-base text-neutral-700">
-                Surplus fuels our weekly meal program, monthly grocery boxes, and community dinners—
-                reaching families referred by schools, social workers, and community partners.
+                Safe surplus will go to families in Essex County, starting with those referred by schools
+                and community partners.
               </p>
             </li>
           </ol>
@@ -228,10 +233,10 @@ export default function SurplusRescuePage() {
       <section className="bg-neutral-50">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
           <h2 className="text-xl sm:text-2xl font-semibold text-neutral-900 mb-3">
-            Join the Surplus Rescue Network
+            Help Us Start Surplus Rescue
           </h2>
           <p className="text-sm sm:text-base text-neutral-700 mb-6 max-w-2xl">
-            Whether you donate food, time, or resources, you&apos;re helping Seed &amp; Spoon NJ
+            Whether you donate food, time, or resources, you can help Seed &amp; Spoon NJ
             transform surplus into nourishment—and waste into hope.
           </p>
 
@@ -240,14 +245,14 @@ export default function SurplusRescuePage() {
               href="/donate"
               className="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-emerald-600 text-white text-sm font-medium hover:bg-emerald-700"
             >
-              Donate to Support Surplus Rescue
+              Donate
             </Link>
 
             <Link
               href="/volunteer"
               className="inline-flex items-center justify-center px-5 py-2.5 rounded-full border border-neutral-200 bg-white text-sm font-medium text-neutral-800 hover:border-neutral-900 hover:text-neutral-900"
             >
-              Volunteer on the Rescue Team
+              Sign Up to Volunteer
             </Link>
 
             <Link
