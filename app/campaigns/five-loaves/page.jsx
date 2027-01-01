@@ -2,9 +2,8 @@ import Link from 'next/link';
 import {
   fiveLoaves as c,
   FIVE_LOAVES_SLUG,
-  KIT_COST,
-  TOTAL_KITS,
-  PHASE_1_GOAL,
+  CAMPAIGN_GOAL,
+  START_AMOUNT,
   START_THRESHOLD,
   LAUNCH,
   SCHOOL,
@@ -44,17 +43,16 @@ export const metadata = {
 
 const usd = (n) => '$' + Math.round(n).toLocaleString('en-US');
 
-function KitProgress({ raised }) {
-  const kitsFunded = Math.min(Math.floor(raised / KIT_COST), TOTAL_KITS);
+function GoalProgress({ raised }) {
   return (
     <CampaignProgress
-      headline={`${kitsFunded.toLocaleString('en-US')} of ${TOTAL_KITS} weekend kits funded`}
-      subline={`${usd(raised)} raised toward the ${usd(PHASE_1_GOAL)} Phase 1 food goal`}
-      ariaLabel="Weekend kits funded"
-      valueNow={kitsFunded}
-      valueMax={TOTAL_KITS}
-      pct={(raised / PHASE_1_GOAL) * 100}
-      pctLabel="of Phase 1"
+      headline={`${usd(raised)} raised of ${usd(CAMPAIGN_GOAL)}`}
+      subline={`The pilot begins at ${usd(START_AMOUNT)} (${START_THRESHOLD * 100}%)`}
+      ariaLabel="Campaign funds raised"
+      valueNow={Math.min(Math.round(raised), CAMPAIGN_GOAL)}
+      valueMax={CAMPAIGN_GOAL}
+      pct={(raised / CAMPAIGN_GOAL) * 100}
+      pctLabel="of goal"
       marker={{ pct: START_THRESHOLD * 100, label: c.gift.thresholdMarkerLabel }}
     />
   );
@@ -113,7 +111,7 @@ export default async function FiveLoavesCampaignPage() {
 
       <div className="max-w-5xl mx-auto px-4 py-16 space-y-16">
         {/* Progress */}
-        <KitProgress raised={raised} />
+        <GoalProgress raised={raised} />
 
         {/* The pilot */}
         <section className="space-y-5">
@@ -146,18 +144,22 @@ export default async function FiveLoavesCampaignPage() {
           <p className="text-sm text-gray-600">{c.gift.giftUse}</p>
 
           <div className="bg-white/80 rounded-xl p-6 shadow-lg space-y-4">
-            <h3 className="text-2xl font-bold text-[#02538A]">{c.gift.phasesHeading}</h3>
-            <ul className="space-y-2">
-              {c.gift.phases.map((ph) => (
-                <li key={ph.name} className="flex flex-wrap items-baseline gap-x-2 text-gray-800">
-                  <span className="font-bold">{ph.name}{ph.goal ? `: ${ph.goal}` : ':'}</span>
-                  <span className={ph.live ? 'text-[#77A462] font-semibold' : 'text-gray-600'}>({ph.note})</span>
-                </li>
+            <h3 className="text-2xl font-bold text-[#02538A]">{c.gift.budgetHeading}</h3>
+            <dl className="divide-y divide-gray-200">
+              {c.gift.budget.map((b) => (
+                <div key={b.item} className="flex items-baseline justify-between gap-4 py-2 text-gray-800">
+                  <dt>{b.item}</dt>
+                  <dd className="font-bold tabular-nums">{usd(b.amount)}</dd>
+                </div>
               ))}
-            </ul>
-            <p className="text-gray-800 leading-relaxed">
-              <strong>{c.gift.thresholdLead}</strong> {c.gift.thresholdBody}
-            </p>
+            </dl>
+          </div>
+
+          <div className="bg-white/80 rounded-xl p-6 shadow-lg space-y-4">
+            <h3 className="text-2xl font-bold text-[#02538A]">{c.gift.thresholdHeading}</h3>
+            {c.gift.thresholdParagraphs.map((t) => (
+              <p key={t} className="text-gray-800 leading-relaxed">{t}</p>
+            ))}
           </div>
         </section>
 

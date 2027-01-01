@@ -12,9 +12,11 @@ export const FIVE_LOAVES_SLUG = 'five-loaves';
 /** $ of food per weekend kit (8 meals + 5 snacks, budgeted at $5 per meal equivalent). */
 export const KIT_COST = 50;
 export const TOTAL_KITS = 375; // 25 children x 15 weekends
-export const PHASE_1_GOAL = KIT_COST * TOTAL_KITS; // $18,750
+/** Full pilot budget approved by the board Dec 26, 2026, including contingency and processing fees. */
+export const CAMPAIGN_GOAL = 34323;
 /** The pilot starts once this share of the goal is raised. */
 export const START_THRESHOLD = 0.75;
+export const START_AMOUNT = Math.round(CAMPAIGN_GOAL * START_THRESHOLD); // $25,742
 
 /**
  * Launch gates. These track the "Before launch" checklist in the copy doc.
@@ -94,7 +96,7 @@ export const fiveLoaves = {
     heading: 'How your gift works',
     lead: '$50 covers the food in one child’s weekend kit: eight prepared meals and five snacks.',
     body:
-      'We budget each kit at $5 per meal equivalent. At full capacity, the pilot’s 375 kits come to an estimated $18,750 in food costs. Our full campaign goal will add kitchen time, packaging, and delivery once those estimates are final.',
+      'We budget each kit at $5 per meal equivalent. At full capacity, the pilot’s 375 kits come to an estimated $18,750 in food. The rest of our $34,323 goal covers what it takes to cook, pack, and deliver those meals safely.',
     options: [
       { amount: 5, label: 'Feeds one child one meal' },
       { amount: 50, label: 'Covers the food in one child’s weekend kit' },
@@ -106,19 +108,21 @@ export const fiveLoaves = {
       label: '$50 a month sponsors one child’s weekend, every month.',
       href: donate(50, { monthly: true }),
     },
-    phasesHeading: 'Campaign goal, in phases',
-    phases: [
-      { name: 'Phase 1 – Food', goal: '$18,750', note: 'live now', live: true },
-      {
-        name: 'Phase 2 – Kitchen, packaging, and delivery',
-        goal: null,
-        note: 'goal added when the full pilot budget is final',
-        live: false,
-      },
+    budgetHeading: 'Where the $34,323 goes',
+    /** Board-approved pilot budget, rounded to the dollar. Must add up to CAMPAIGN_GOAL. */
+    budget: [
+      { item: 'Food', amount: 18750 },
+      { item: 'Packaging, labels, totes, utensils, and printing', amount: 6451 },
+      { item: 'Kitchen', amount: 4290 },
+      { item: 'Contingency', amount: 3027 },
+      { item: 'Processing fees', amount: 1030 },
+      { item: 'Delivery and insurance', amount: 775 },
     ],
-    thresholdLead: 'We begin when we reach 75% of our goal.',
-    thresholdBody:
-      'We’ll keep raising the rest while kits go out. If we don’t reach the full goal, we’ll size the cohort so every enrolled child is covered for all 15 weekends.',
+    thresholdHeading: 'When the pilot begins',
+    thresholdParagraphs: [
+      'We haven’t started serving meals yet. We’re holding all donations until we raise $25,742, 75% of our goal. Then the pilot begins, and we’ll keep raising the rest while kits go out.',
+      'If we don’t reach the full goal, we’ll size the cohort so every enrolled child is covered for all 15 weekends.',
+    ],
     thresholdMarkerLabel: 'Pilot starts here',
     giftUse:
       'Gifts to this campaign support Full Spoons. Funds raised beyond the pilot’s needs will support future Full Spoons cohorts and related Seed & Spoon youth hunger programs.',
@@ -133,7 +137,7 @@ export const fiveLoaves = {
       { what: 'On-time delivery', how: 'Share of kits at the drop-off site by Friday dismissal' },
       { what: 'Pickup rate', how: 'Share of enrolled children picking up each week' },
       { what: 'Family feedback', how: 'Short check-ins at weeks 1, 8, and 15' },
-      { what: 'Food security', how: 'USDA six-item screener at enrollment and at the end' },
+      { what: 'Food security', how: 'Hunger Vital Sign, a two-question screener, before the first kit and at the end' },
       { what: 'Food waste', how: 'What families report going uneaten' },
     ],
     liveHeading: 'Live progress (updates weekly)',
@@ -144,7 +148,7 @@ export const fiveLoaves = {
   causesCard: {
     title: 'Full Spoons Weekend Meal Kit Program',
     body:
-      '300+ Newark children were referred to us. Help us send the first 25 home each Friday with a weekend of meals, for 15 weeks.',
+      'Families of more than 300 children reached out to us for food support. Help us send the first 25 children home each Friday with a weekend of meals, for 15 weeks.',
     cta: 'Give now',
   },
 };
