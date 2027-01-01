@@ -27,7 +27,7 @@ export const metadata = {
 const CHILDREN = 25;
 const WEEKENDS = TOTAL_KITS / CHILDREN;
 
-// Sponsorship menu, priced from the 5 Loaves kit cost so it stays in step with the campaign.
+// Sponsorship menu, priced from the Full Spoons kit cost so it stays in step with the campaign.
 const SPONSOR_LEVELS = [
   { amount: KIT_COST, label: 'One child’s weekend', note: 'Eight prepared meals and five snacks' },
   { amount: KIT_COST * 5, label: 'One child for five weekends', note: 'A third of the pilot for one child' },
@@ -92,9 +92,9 @@ export default function CorporatePartnersPage() {
       <section id="sponsor" className="py-20 bg-white scroll-mt-24">
         <div className="container mx-auto px-6 max-w-5xl">
           <header className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">Sponsor the 5 Loaves pilot</h2>
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">Sponsor the Full Spoons pilot</h2>
             <p className="text-gray-600 max-w-2xl mx-auto">
-              Every level funds food for real weekend meal kits. Gifts go to the 5 Loaves campaign and are
+              Every level funds food for real weekend meal kits. Gifts go to the Full Spoons campaign and are
               tax-deductible as allowed by law.
             </p>
           </header>

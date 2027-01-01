@@ -90,7 +90,7 @@ export const dafCopy = {
     },
     {
       q: 'Can I support a specific program?',
-      a: `Our default designation is unrestricted, which gives us the most flexibility. If you would like to support a specific program, such as 5 Loaves, email ${DAF_NOTIFY_EMAIL} and we will talk it through with you.`,
+      a: `Our default designation is unrestricted, which gives us the most flexibility. If you would like to support a specific program, such as Full Spoons, email ${DAF_NOTIFY_EMAIL} and we will talk it through with you.`,
     },
     {
       q: 'How will I know my grant arrived?',

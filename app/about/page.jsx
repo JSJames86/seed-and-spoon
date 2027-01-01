@@ -28,14 +28,14 @@ const CONTENT = {
   meta: {
     title: 'Our Story',
     description:
-      'Seed & Spoon is a Newark-based nonprofit building the infrastructure to end weekend and out-of-school hunger for children in Essex County, starting with 5 Loaves, our weekend meal program launching its first pilot.',
+      'Seed & Spoon is a Newark-based nonprofit building the infrastructure to end weekend and out-of-school hunger for children in Essex County, starting with Full Spoons, our weekend meal program launching its first pilot.',
     ogImage: '/og-image.jpg',
   },
 
   hero: {
     title: 'Built in Newark. Built for the hours school can’t reach.',
     subtitle:
-      'Seed & Spoon is a Newark-based nonprofit building the infrastructure to end weekend and out-of-school hunger for children in Essex County — starting with 5 Loaves, our weekend meal program launching its first pilot.',
+      'Seed & Spoon is a Newark-based nonprofit building the infrastructure to end weekend and out-of-school hunger for children in Essex County — starting with Full Spoons, our weekend meal program launching its first pilot.',
     ctas: [
       { text: 'Sponsor a Child’s Weekend', url: '/give', isPrimary: true },
       { text: 'See Our Theory of Change', url: '#planted-with-purpose', isPrimary: false },
@@ -73,7 +73,7 @@ const CONTENT = {
     programs: [
       {
         number: '1',
-        title: '5 Loaves — weekend meal coverage',
+        title: 'Full Spoons — weekend meal coverage',
         intro: 'Our inaugural program delivers complete weekend meal boxes to enrolled children:',
         points: [
           'Prepared in a licensed commercial kitchen under a formal HACCP food safety plan, with documented critical control points at cook, cool, and freeze',
@@ -91,7 +91,7 @@ const CONTENT = {
           'Food access isn’t only about supply — it’s about stretching what families already have. SpoonAssist, our meal planning and grocery intelligence platform, helps households turn one grocery trip into a full week of meals by surfacing how ingredients overlap across recipes, so nothing is wasted and every dollar covers more plates.',
         points: [],
         status:
-          'The same rails that will move meals through 5 Loaves are being built to put planning power directly in families’ hands — at a scale no delivery route can reach.',
+          'The same rails that will move meals through Full Spoons are being built to put planning power directly in families’ hands — at a scale no delivery route can reach.',
       },
     ],
   },
@@ -133,7 +133,7 @@ const CONTENT = {
       { done: true, text: `IRS 501(c)(3) determination received (September 2026), effective ${IRS_EXEMPTION_EFFECTIVE_DATE}`, bold: true },
       { done: true, text: `NJ charity registration approved (Reg. No. ${NJ_CHARITY_REG_NO})` },
       { done: true, text: 'Food safety plan, SOPs, and cost model complete' },
-      { done: false, text: '5 Loaves pilot: launching as funding is secured' },
+      { done: false, text: 'Full Spoons pilot: launching as funding is secured' },
       // ⚠️ Left as-is until Janelle confirms on kitchen selection.
       { done: false, text: 'Commercial kitchen partnership: in final selection' },
     ],
@@ -181,12 +181,12 @@ const CONTENT = {
       {
         question: 'Who can receive food from Seed & Spoon?',
         answer:
-          'Our 5 Loaves pilot will enroll 15–25 Newark-area families with school-age children, with allergen-gated intake for every child. Enrollment opens when the pilot launches — join our mailing list or visit our Get Help page to be notified. Our long-term commitment is dignity-first access: enrollment based on need, never on paperwork burdens or stigma.',
+          'Our Full Spoons pilot will enroll 15–25 Newark-area families with school-age children, with allergen-gated intake for every child. Enrollment opens when the pilot launches — join our mailing list or visit our Get Help page to be notified. Our long-term commitment is dignity-first access: enrollment based on need, never on paperwork burdens or stigma.',
       },
       {
         question: 'How do you ensure food safety?',
         answer:
-          'Food safety is designed in before the first meal ships. All 5 Loaves meals will be prepared in a licensed commercial kitchen under our formal HACCP plan, with documented critical control points, allergen protocols with per-child verification, tamper-evident seals applied at packing, and cold-chain handling to the doorstep. Our batch documentation means every bag is traceable from kitchen to family.',
+          'Food safety is designed in before the first meal ships. All Full Spoons meals will be prepared in a licensed commercial kitchen under our formal HACCP plan, with documented critical control points, allergen protocols with per-child verification, tamper-evident seals applied at packing, and cold-chain handling to the doorstep. Our batch documentation means every bag is traceable from kitchen to family.',
       },
       {
         question: 'How can schools or organizations partner with you?',

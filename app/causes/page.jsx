@@ -185,7 +185,7 @@ export default async function CausesPage() {
         </div>
       </section>
 
-      {/* Featured campaign: 5 Loaves (hidden until LAUNCH.launched) */}
+      {/* Featured campaign: Full Spoons (hidden until LAUNCH.launched) */}
       {LAUNCH.launched && (
         <section className="max-w-7xl mx-auto px-4 pt-16">
           <div className="rounded-2xl bg-white shadow-xl border-l-8 border-[#EA802F] p-8 md:p-10 flex flex-col md:flex-row md:items-center gap-6">

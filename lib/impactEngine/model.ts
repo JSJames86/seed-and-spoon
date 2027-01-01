@@ -4,7 +4,7 @@
  *
  * The modeling standard is year-round, full coverage: every food-insecure
  * child gets 10 meal-equivalents a week, 52 weeks a year, at $5 each. That is
- * the cost of ending childhood food insecurity, not the cost of the 5 Loaves
+ * the cost of ending childhood food insecurity, not the cost of the Full Spoons
  * pilot (15 weekends). Keep the two separate in copy.
  */
 

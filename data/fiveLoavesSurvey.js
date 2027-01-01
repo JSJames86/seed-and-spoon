@@ -1,5 +1,5 @@
 /**
- * 5 Loaves family survey — questions, sections, and all text in
+ * Full Spoons family survey — questions, sections, and all text in
  * English, Spanish, and French.
  *
  * Phases: baseline (before first kit) → weekly (each of 15 weekends) → endline.
@@ -177,9 +177,9 @@ export const FIELDS = {
   recommend_score: {
     type: 'scale', min: 0, max: 10,
     label: {
-      en: 'How likely are you to recommend 5 Loaves to a family you know?',
-      es: '¿Qué tan probable es que recomiende 5 Loaves a una familia que conoce?',
-      fr: 'Quelle est la probabilité que vous recommandiez 5 Loaves à une famille que vous connaissez ?',
+      en: 'How likely are you to recommend Full Spoons to a family you know?',
+      es: '¿Qué tan probable es que recomiende Full Spoons a una familia que conoce?',
+      fr: 'Quelle est la probabilité que vous recommandiez Full Spoons à une famille que vous connaissez ?',
     },
     help: {
       en: '0 = not at all likely, 10 = very likely',
@@ -293,7 +293,7 @@ export const PHASES = {
 
 export const UI = {
   en: {
-    title: '5 Loaves Family Survey',
+    title: 'Full Spoons Family Survey',
     language: 'Language',
     consent:
       'Taking this survey is completely voluntary. Your answers will not affect whether your family receives meals — that never changes. We use a code, not your name, and your answers are kept private. You can skip any question or stop at any time. We ask only so we can show funders the program works and keep it running.',
@@ -301,7 +301,7 @@ export const UI = {
     submit: 'Send my answers',
     submitting: 'Sending…',
     thanksTitle: 'Thank you!',
-    thanksBody: 'Your answers were received. They help us keep 5 Loaves going for your family and others.',
+    thanksBody: 'Your answers were received. They help us keep Full Spoons going for your family and others.',
     alreadyDone: 'We already have your answers for this survey. Thank you!',
     errorGeneric: 'Something went wrong. Please try again.',
     errorEmpty: 'Please answer at least one question.',
@@ -311,7 +311,7 @@ export const UI = {
     questions: 'Questions?',
   },
   es: {
-    title: 'Encuesta para familias de 5 Loaves',
+    title: 'Encuesta para familias de Full Spoons',
     language: 'Idioma',
     consent:
       'Esta encuesta es completamente voluntaria. Sus respuestas no afectarán si su familia recibe comidas; eso nunca cambia. Usamos un código, no su nombre, y sus respuestas se mantienen privadas. Puede saltar cualquier pregunta o detenerse en cualquier momento. Preguntamos solo para mostrar a quienes nos financian que el programa funciona y poder mantenerlo.',
@@ -319,7 +319,7 @@ export const UI = {
     submit: 'Enviar mis respuestas',
     submitting: 'Enviando…',
     thanksTitle: '¡Gracias!',
-    thanksBody: 'Recibimos sus respuestas. Nos ayudan a mantener 5 Loaves para su familia y otras.',
+    thanksBody: 'Recibimos sus respuestas. Nos ayudan a mantener Full Spoons para su familia y otras.',
     alreadyDone: 'Ya tenemos sus respuestas para esta encuesta. ¡Gracias!',
     errorGeneric: 'Algo salió mal. Por favor, inténtelo de nuevo.',
     errorEmpty: 'Por favor, responda al menos una pregunta.',
@@ -329,7 +329,7 @@ export const UI = {
     questions: '¿Preguntas?',
   },
   fr: {
-    title: 'Questionnaire des familles 5 Loaves',
+    title: 'Questionnaire des familles Full Spoons',
     language: 'Langue',
     consent:
       "Ce questionnaire est entièrement facultatif. Vos réponses n'auront aucun effet sur les repas que reçoit votre famille ; cela ne change jamais. Nous utilisons un code, pas votre nom, et vos réponses restent confidentielles. Vous pouvez sauter n'importe quelle question ou arrêter à tout moment. Nous posons ces questions uniquement pour montrer à nos donateurs que le programme fonctionne et pouvoir le maintenir.",
@@ -337,7 +337,7 @@ export const UI = {
     submit: 'Envoyer mes réponses',
     submitting: 'Envoi…',
     thanksTitle: 'Merci !',
-    thanksBody: 'Nous avons bien reçu vos réponses. Elles nous aident à maintenir 5 Loaves pour votre famille et d\'autres.',
+    thanksBody: 'Nous avons bien reçu vos réponses. Elles nous aident à maintenir Full Spoons pour votre famille et d\'autres.',
     alreadyDone: 'Nous avons déjà vos réponses pour ce questionnaire. Merci !',
     errorGeneric: "Une erreur s'est produite. Veuillez réessayer.",
     errorEmpty: 'Veuillez répondre à au moins une question.',
@@ -351,19 +351,19 @@ export const UI = {
 /** Text messages that carry each link. {url} and {w} are filled in. */
 export const SMS = {
   baseline: {
-    en: "Seed & Spoon: Before your first 5 Loaves kit, please take our short survey (about 3 min). It's optional and won't affect your meals. {url}",
-    es: 'Seed & Spoon: Antes de su primer kit de 5 Loaves, por favor responda nuestra breve encuesta (unos 3 min). Es opcional y no afecta sus comidas. {url}',
-    fr: 'Seed & Spoon : Avant votre premier kit 5 Loaves, merci de répondre à notre court questionnaire (environ 3 min). C\'est facultatif et cela n\'a aucun effet sur vos repas. {url}',
+    en: "Seed & Spoon: Before your first Full Spoons kit, please take our short survey (about 3 min). It's optional and won't affect your meals. {url}",
+    es: 'Seed & Spoon: Antes de su primer kit de Full Spoons, por favor responda nuestra breve encuesta (unos 3 min). Es opcional y no afecta sus comidas. {url}',
+    fr: 'Seed & Spoon : Avant votre premier kit Full Spoons, merci de répondre à notre court questionnaire (environ 3 min). C\'est facultatif et cela n\'a aucun effet sur vos repas. {url}',
   },
   weekly: {
-    en: 'Seed & Spoon: Quick 5 Loaves check-in for weekend {w} (under 1 min). How many of the 10 meals were eaten? {url}',
-    es: 'Seed & Spoon: Revisión rápida de 5 Loaves del fin de semana {w} (menos de 1 min). ¿Cuántas de las 10 comidas se comieron? {url}',
-    fr: "Seed & Spoon : Petit point 5 Loaves pour le week-end {w} (moins d'1 min). Combien des 10 repas ont été mangés ? {url}",
+    en: 'Seed & Spoon: Quick Full Spoons check-in for weekend {w} (under 1 min). How many of the 10 meals were eaten? {url}',
+    es: 'Seed & Spoon: Revisión rápida de Full Spoons del fin de semana {w} (menos de 1 min). ¿Cuántas de las 10 comidas se comieron? {url}',
+    fr: "Seed & Spoon : Petit point Full Spoons pour le week-end {w} (moins d'1 min). Combien des 10 repas ont été mangés ? {url}",
   },
   endline: {
-    en: 'Seed & Spoon: Thank you for being part of 5 Loaves! Please tell us how it went (about 3 min, optional). {url}',
-    es: 'Seed & Spoon: ¡Gracias por ser parte de 5 Loaves! Cuéntenos cómo le fue (unos 3 min, opcional). {url}',
-    fr: "Seed & Spoon : Merci d'avoir participé à 5 Loaves ! Dites-nous comment ça s'est passé (environ 3 min, facultatif). {url}",
+    en: 'Seed & Spoon: Thank you for being part of Full Spoons! Please tell us how it went (about 3 min, optional). {url}',
+    es: 'Seed & Spoon: ¡Gracias por ser parte de Full Spoons! Cuéntenos cómo le fue (unos 3 min, opcional). {url}',
+    fr: "Seed & Spoon : Merci d'avoir participé à Full Spoons ! Dites-nous comment ça s'est passé (environ 3 min, facultatif). {url}",
   },
 };
 

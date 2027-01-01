@@ -21,7 +21,7 @@ export const columns = [
     title: "Get Help",
     links: [
       { label: "Community Pantry Directory", href: "/get-help#resources" },
-      { label: "Apply for 5 Loaves", href: "/get-help#client-form" },
+      { label: "Apply for Full Spoons", href: "/get-help#client-form" },
       { label: "Drop-off Days & Times", href: "/get-help/hours" },
       { label: "Recipes", href: "/recipes" },
       { label: "FAQs", href: "/help" },

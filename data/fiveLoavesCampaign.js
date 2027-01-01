@@ -1,5 +1,5 @@
 /**
- * 5 Loaves Weekend Meals — pilot campaign page copy and configuration.
+ * Full Spoons Weekend Meal Kit Program — pilot campaign page copy and configuration.
  *
  * Source of truth: docs/campaigns/five-loaves-pilot-page-copy.md (final copy, Janelle).
  * Copy changes go in that doc first; then update the strings here to match.
@@ -37,7 +37,7 @@ const donate = (amountDollars, { monthly = false } = {}) =>
   `/donate?campaign=${FIVE_LOAVES_SLUG}&amount=${amountDollars * 100}${monthly ? '&interval=month' : ''}&source=five_loaves`;
 
 export const fiveLoaves = {
-  title: '5 Loaves Weekend Meals',
+  title: 'Full Spoons Weekend Meal Kit Program',
   metaDescription:
     'Help Seed & Spoon bring weekend meals to 25 Newark children. $50 covers the food in one child’s weekend kit: eight prepared meals and five snacks.',
 
@@ -74,7 +74,7 @@ export const fiveLoaves = {
   pilot: {
     heading: 'The pilot',
     paragraphs: [
-      'We started with a plan to serve five families over eight weeks. The redesigned 5 Loaves pilot is built to serve up to 25 children across about 15 Newark families over 15 weekends.',
+      'We started with a plan to serve five families over eight weeks. The redesigned Full Spoons pilot is built to serve up to 25 children across about 15 Newark families over 15 weekends.',
       'Each enrolled child receives a kit with eight prepared meals and five snacks: seven meals covering Friday dinner through Sunday dinner, plus one extra meal for whenever the family needs it.',
     ],
     /** {school} is replaced with the school name, or the generic name until approved. */
@@ -121,7 +121,7 @@ export const fiveLoaves = {
       'We’ll keep raising the rest while kits go out. If we don’t reach the full goal, we’ll size the cohort so every enrolled child is covered for all 15 weekends.',
     thresholdMarkerLabel: 'Pilot starts here',
     giftUse:
-      'Gifts to this campaign support 5 Loaves. Funds raised beyond the pilot’s needs will support future 5 Loaves cohorts and related Seed & Spoon youth hunger programs.',
+      'Gifts to this campaign support Full Spoons. Funds raised beyond the pilot’s needs will support future Full Spoons cohorts and related Seed & Spoon youth hunger programs.',
   },
 
   measure: {
@@ -142,7 +142,7 @@ export const fiveLoaves = {
   },
 
   causesCard: {
-    title: '5 Loaves Weekend Meals',
+    title: 'Full Spoons Weekend Meal Kit Program',
     body:
       '300+ Newark children were referred to us. Help us send the first 25 home each Friday with a weekend of meals, for 15 weeks.',
     cta: 'Give now',

@@ -1,14 +1,14 @@
 import Link from "next/link";
 
 export const metadata = {
-  title: "Drop-off Days & Times | 5 Loaves | Seed & Spoon NJ",
+  title: "Drop-off Days & Times | Full Spoons | Seed & Spoon NJ",
   description:
-    "When and where 5 Loaves weekend meals are dropped off: Fridays at partner schools, homes, and community locations in Essex County.",
+    "When and where Full Spoons weekend meals are dropped off: Fridays at partner schools, homes, and community locations in Essex County.",
   alternates: { canonical: "https://seedandspoon.org/get-help/hours" },
   openGraph: {
-    title: "Drop-off Days & Times | 5 Loaves",
+    title: "Drop-off Days & Times | Full Spoons",
     description:
-      "5 Loaves weekend meals are dropped off on Fridays at partner schools, homes, and community locations.",
+      "Full Spoons weekend meals are dropped off on Fridays at partner schools, homes, and community locations.",
     url: "https://seedandspoon.org/get-help/hours",
     images: ["/og-image.jpg"],
     type: "website",
@@ -26,7 +26,7 @@ export default function DropoffHoursPage() {
         </h1>
 
         <p className="text-base text-black/70 leading-relaxed mb-4">
-          5 Loaves is a weekend meal program. We don&rsquo;t run a walk-in pantry. Instead, enrolled
+          Full Spoons is a weekend meal program. We don&rsquo;t run a walk-in pantry. Instead, enrolled
           families get a weekend of freshly prepared meals, sealed and dropped off every Friday.
         </p>
 
@@ -79,7 +79,7 @@ export default function DropoffHoursPage() {
             href="/get-help#client-form"
             className="inline-block rounded-lg bg-green-800 px-5 py-3 font-semibold text-white hover:bg-green-900"
           >
-            Apply for 5 Loaves
+            Apply for Full Spoons
           </Link>
           <Link
             href="/contact"

@@ -1,6 +1,6 @@
 export const metadata = {
-  title: '5 Loaves Intake & Enrollment | Seed & Spoon',
-  description: 'Family intake and enrollment for the 5 Loaves Summer Pilot. Captures allergen, dietary, and delivery information required before a household receives kits.',
+  title: 'Full Spoons Intake & Enrollment | Seed & Spoon',
+  description: 'Family intake and enrollment for the Full Spoons pilot. Captures allergen, dietary, and delivery information required before a household receives kits.',
   robots: { index: false, follow: false },
 };
 

@@ -42,15 +42,15 @@ export interface NewsletterProps {
 
 // Fallback content so `bun run email dev` renders something.
 const defaults: NewsletterProps = {
-  previewText: "This month at Seed & Spoon: the 5 Loaves pilot, and how to help.",
+  previewText: "This month at Seed & Spoon: the Full Spoons pilot, and how to help.",
   headline: "Seed & Spoon — Field Notes",
   intro:
     "A quick update on where things stand, what's moving, and one way you can pitch in this month.",
   stories: [
     {
-      title: "The 5 Loaves pilot",
+      title: "The Full Spoons pilot",
       body: "Weekend meals for kids who'd otherwise go without. We're lining up the kitchen and the funding to open the doors.",
-      href: "https://seedandspoon.org/5-loaves",
+      href: "https://seedandspoon.org/campaigns/five-loaves",
     },
     {
       title: "Send us the receipts",

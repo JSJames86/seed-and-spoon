@@ -59,7 +59,7 @@ export default function FoodPantriesNewarkPage() {
           <p className="text-base text-black/70 leading-relaxed mb-4">
             We&apos;re raising funds to launch{" "}
             <Link href="/campaigns/five-loaves" className="text-green-700 underline underline-offset-2">
-              5 Loaves
+              Full Spoons
             </Link>
             , weekend meals for children in Essex County. Working with community pantries is part of
             our plan too. If your organization sees families struggling with food access,{" "}
@@ -69,7 +69,7 @@ export default function FoodPantriesNewarkPage() {
             .
           </p>
           <p className="text-base text-black/70 leading-relaxed mb-4">
-            Families can apply for 5 Loaves now through{" "}
+            Families can apply for Full Spoons now through{" "}
             <Link href="/get-help" className="text-green-700 underline underline-offset-2">
               Get Help
             </Link>{" "}

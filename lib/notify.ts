@@ -54,7 +54,7 @@ const FORMATTERS: Record<string, (record: Record_) => { subject: string; text: s
     const name = fullName || str(r.email, 'Someone new')
     const kids = Array.isArray(r.children) ? r.children.length : null
     return {
-      subject: `New 5 Loaves intake: ${name}`,
+      subject: `New Full Spoons intake: ${name}`,
       text: [
         `${name} just submitted the Get Help intake form.`,
         '',

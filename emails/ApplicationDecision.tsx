@@ -2,7 +2,7 @@ import { Section, Heading, Text, Button, Hr } from "@react-email/components";
 import Layout, { s } from "./components/Layout";
 
 /**
- * 5 Loaves application decision.
+ * Full Spoons application decision.
  *
  * These go to families who asked for help feeding their kids. Tone is the whole
  * job here: warm, plain, and dignified. The two declines are NOT rejections of
@@ -59,7 +59,7 @@ function Signoff({ name, email }: { name?: string; email?: string }) {
     <Text style={s.p}>
       Take care,
       <br />
-      {name ?? "The 5 Loaves team"} · Seed &amp; Spoon
+      {name ?? "The Full Spoons team"} · Seed &amp; Spoon
       {email ? (
         <>
           <br />
@@ -84,12 +84,12 @@ export default function ApplicationDecision(props: DecisionProps) {
   /* ---------------- Accepted ---------------- */
   if (props.status === "accepted") {
     return (
-      <Layout preview="Good news about your 5 Loaves application.">
-        <Heading style={s.h1}>Your family has a spot in 5 Loaves</Heading>
+      <Layout preview="Good news about your Full Spoons application.">
+        <Heading style={s.h1}>Your family has a spot in Full Spoons</Heading>
         <Text style={s.p}>{hi}</Text>
         <Text style={s.p}>
           We&rsquo;re glad to let you know your family has been accepted into the
-          5 Loaves weekend meal program. We&rsquo;re looking forward to serving you.
+          Full Spoons weekend meal program (formerly 5 Loaves). We&rsquo;re looking forward to serving you.
         </Text>
 
         <Section style={s.card}>
@@ -122,11 +122,11 @@ export default function ApplicationDecision(props: DecisionProps) {
   /* ---------------- Declined: safety / medical ---------------- */
   if (props.status === "declined_medical") {
     return (
-      <Layout preview="About your 5 Loaves application.">
-        <Heading style={s.h1}>About your 5 Loaves application</Heading>
+      <Layout preview="About your Full Spoons application.">
+        <Heading style={s.h1}>About your Full Spoons application</Heading>
         <Text style={s.p}>{hi}</Text>
         <Text style={s.p}>
-          Thank you for applying to 5 Loaves, and for trusting us with your
+          Thank you for applying to Full Spoons (formerly 5 Loaves), and for trusting us with your
           family&rsquo;s needs. After reviewing your application, we&rsquo;re not able to
           safely serve your family through this program right now.
         </Text>
@@ -154,11 +154,11 @@ export default function ApplicationDecision(props: DecisionProps) {
   /* ---------------- Declined: capacity ---------------- */
   if (props.status === "declined_capacity") {
     return (
-      <Layout preview="About your 5 Loaves application.">
-        <Heading style={s.h1}>About your 5 Loaves application</Heading>
+      <Layout preview="About your Full Spoons application.">
+        <Heading style={s.h1}>About your Full Spoons application</Heading>
         <Text style={s.p}>{hi}</Text>
         <Text style={s.p}>
-          Thank you for applying to 5 Loaves. Right now our program is full, and
+          Thank you for applying to Full Spoons (formerly 5 Loaves). Right now our program is full, and
           we&rsquo;re not able to take on new families this cycle without shortchanging
           the ones we already serve. We know that&rsquo;s hard to hear when you&rsquo;ve
           reached out for help, and we&rsquo;re sorry we can&rsquo;t say yes today.
@@ -178,11 +178,11 @@ export default function ApplicationDecision(props: DecisionProps) {
 
   /* ---------------- Waitlist ---------------- */
   return (
-    <Layout preview="An update on your 5 Loaves application.">
-      <Heading style={s.h1}>You&rsquo;re on the 5 Loaves waitlist</Heading>
+    <Layout preview="An update on your Full Spoons application.">
+      <Heading style={s.h1}>You&rsquo;re on the Full Spoons waitlist</Heading>
       <Text style={s.p}>{hi}</Text>
       <Text style={s.p}>
-        Thank you for applying to 5 Loaves. We&rsquo;ve added your family to our
+        Thank you for applying to Full Spoons (formerly 5 Loaves). We&rsquo;ve added your family to our
         waitlist, and we&rsquo;ll reach out as soon as a spot opens. You don&rsquo;t need to
         do anything else for now — we&rsquo;ll come to you.
       </Text>

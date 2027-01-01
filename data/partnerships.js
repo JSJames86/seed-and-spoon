@@ -6,7 +6,7 @@
  * The API validates submitted values against ORGANIZATION_TYPES and PARTNERSHIP_ROLES,
  * so change options here, not in the components.
  *
- * Roles marked `status: 'now'` are open during the 5 Loaves pilot. `'growing'` roles are
+ * Roles marked `status: 'now'` are open during the Full Spoons pilot. `'growing'` roles are
  * listed so partners can say they're interested, without promising an arrangement yet.
  */
 

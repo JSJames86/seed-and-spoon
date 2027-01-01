@@ -33,9 +33,9 @@ function authorized(req: NextRequest): boolean {
 }
 
 function subjectFor(decision: Decision): string {
-  if (decision === "accepted") return "Your family has a spot in 5 Loaves";
-  if (decision === "waitlist") return "You're on the 5 Loaves waitlist";
-  return "About your 5 Loaves application";
+  if (decision === "accepted") return "Your family has a spot in Full Spoons";
+  if (decision === "waitlist") return "You're on the Full Spoons waitlist";
+  return "About your Full Spoons application";
 }
 
 export async function POST(req: NextRequest) {

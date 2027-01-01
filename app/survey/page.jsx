@@ -1,6 +1,6 @@
 export const metadata = {
-  title: '5 Loaves Family Survey | Seed & Spoon',
-  description: 'Participant survey for 5 Loaves families. Share your experience to help us measure impact and keep the program running.',
+  title: 'Full Spoons Family Survey | Seed & Spoon',
+  description: 'Participant survey for Full Spoons families. Share your experience to help us measure impact and keep the program running.',
   robots: { index: false, follow: false },
 };
 
