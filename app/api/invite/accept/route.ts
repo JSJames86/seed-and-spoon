@@ -49,10 +49,16 @@ export async function POST(request: NextRequest) {
     role, updated_at: new Date().toISOString(),
   })
 
-  const { data: general } = await supabase.from('channels').select('id').eq('name', 'general').single()
-  if (general) await supabase.from('channel_members').upsert({ channel_id: general.id, member_id: user!.id })
-  if (invite.default_channel_id && invite.default_channel_id !== general?.id) {
-    await supabase.from('channel_members').upsert({ channel_id: invite.default_channel_id, member_id: user!.id })
+  // Everyone invited joins general, plus the channel chosen on the invite.
+  // A failure here is logged, not fatal: the account already exists.
+  const { data: general } = await supabase.from('channels').select('id').eq('name', 'general').maybeSingle()
+  const channelIds = [...new Set([general?.id, invite.default_channel_id].filter(Boolean))]
+  if (channelIds.length > 0) {
+    const { error: channelError } = await supabase.from('channel_members').upsert(
+      channelIds.map((channel_id) => ({ channel_id, user_id: user!.id })),
+      { onConflict: 'channel_id,user_id', ignoreDuplicates: true }
+    )
+    if (channelError) console.error('[invite/accept] could not add to channels:', channelError.message)
   }
 
   // Log activity
