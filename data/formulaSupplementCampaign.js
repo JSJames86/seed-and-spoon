@@ -26,7 +26,7 @@ export const formulaDonateHref = (amountDollars) =>
 export const formula = {
   title: 'Formula Supplement Pilot',
   metaDescription:
-    'Help Seed & Spoon provide supplemental weekend infant formula for 5 to 10 Newark babies over 15 weekends, alongside our 5 Loaves weekend meals.',
+    'Help Seed & Spoon provide supplemental weekend infant formula for 5 to 10 Newark babies over 15 weekends, alongside our Full Spoons weekend meals.',
   image: {
     src: '/images/campaigns/formula-supplement-pilot-bottles.jpg',
     alt: 'Four baby bottles of formula beneath the Seed & Spoon logo',
@@ -36,8 +36,8 @@ export const formula = {
   hero: {
     headline: 'Weekend formula support for Newark babies',
     paragraphs: [
-      'When families reached out to Seed & Spoon for food support, some of the children were infants. Our 5 Loaves weekend meals are for children who eat solid food, so we’re adding a small pilot to help families with babies too.',
-      'The Formula Supplement Pilot provides supplemental weekend formula for 5 to 10 babies over the same 15 weekends as 5 Loaves. We’re budgeting two cans per baby each weekend, 150 to 300 cans in all.',
+      'When families reached out to Seed & Spoon for food support, some of the children were infants. Our Full Spoons weekend meals are for children who eat solid food, so we’re adding a small pilot to help families with babies too.',
+      'The Formula Supplement Pilot provides supplemental weekend formula for 5 to 10 babies over the same 15 weekends as Full Spoons. We’re budgeting two cans per baby each weekend, 150 to 300 cans in all.',
     ],
   },
   howItWorks: {

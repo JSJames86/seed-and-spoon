@@ -334,7 +334,7 @@ export async function POST(req: NextRequest) {
       await sendTransactional({
         type: "application_received",
         to: email,
-        subject: "We received your 5 Loaves intake form",
+        subject: "We received your Full Spoons intake form",
         from: FROM.program,
         react: ApplicationReceived({
           firstName,

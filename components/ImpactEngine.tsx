@@ -301,7 +301,7 @@ export default function ImpactEngine({ need, org, ledger = null }: { need: NeedD
                 </p>
               )}
               <p style={{ margin: "8px 0 0", fontSize: 12, color: BRAND.muted }}>
-                The 2027 pilot itself runs 15 weekends; its campaign goal is on the 5 Loaves page. This view models year-round coverage.
+                The 2027 pilot itself runs 15 weekends; its campaign goal is on the Full Spoons page. This view models year-round coverage.
               </p>
             </div>
           )}
@@ -329,7 +329,7 @@ export default function ImpactEngine({ need, org, ledger = null }: { need: NeedD
           {tab === "outputs" && (
             <div role="tabpanel">
               <div style={{ ...grid(200), marginBottom: 14 }}>
-                <StatCard label="Children" value={fmt(out.children)} sub={selectedOurPhase?.families ? `up to ${selectedOurPhase.families} families (pilot plan)` : `~${fmt(out.families)} families (based on 5 Loaves applicants)`} accent />
+                <StatCard label="Children" value={fmt(out.children)} sub={selectedOurPhase?.families ? `up to ${selectedOurPhase.families} families (pilot plan)` : `~${fmt(out.families)} families (based on Full Spoons applicants)`} accent />
                 <StatCard label="Meal-equivalents / year" value={fmt(out.mealEqPerYear)} sub={`${MEAL_EQUIVALENTS_PER_CHILD_WEEK} per child per week`} />
                 <StatCard label="Lbs food / year" value={fmt(out.lbsPerYear)} sub="est. 1.2 lbs per meal-equivalent" />
                 <StatCard label="Grocery trips avoided" value={fmt(out.tripsAvoided)} sub="per year, est." />

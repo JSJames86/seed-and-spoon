@@ -56,7 +56,7 @@ export default function FoodDistributionEssexCountyPage() {
             <li>
               <strong>
                 <Link href="/campaigns/five-loaves" className="text-green-700 underline underline-offset-2">
-                  5 Loaves
+                  Full Spoons
                 </Link>
               </strong>{" "}
               — launching first. Freshly prepared weekend meals, 10 meal-equivalents per child, for
@@ -79,7 +79,7 @@ export default function FoodDistributionEssexCountyPage() {
             Who&apos;s Eligible
           </h2>
           <p className="text-base text-black/70 leading-relaxed mb-4">
-            We never ask for proof of income. Families applying to 5 Loaves attach a SNAP or WIC
+            We never ask for proof of income. Families applying to Full Spoons attach a SNAP or WIC
             award letter, or a referral from a school administrator, parent advocate, or local
             church official. During enrollment we ask about household size and any dietary, allergen, or medical needs so
             we can pack food that actually fits your family — not to determine whether you
@@ -92,7 +92,7 @@ export default function FoodDistributionEssexCountyPage() {
             How to Get Food
           </h2>
           <p className="text-base text-black/70 leading-relaxed mb-4">
-            Apply for 5 Loaves or browse our live directory of food resources across
+            Apply for Full Spoons or browse our live directory of food resources across
             Essex County — all run by other organizations — on
             our{" "}
             <Link href="/get-help" className="text-green-700 underline underline-offset-2">

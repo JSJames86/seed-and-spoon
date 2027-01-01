@@ -13,7 +13,7 @@ export default function PlannedNotice({ children }) {
         <p className="text-base leading-relaxed">
           {children} Right now we&apos;re raising funds to launch{" "}
           <Link href="/campaigns/five-loaves" className="underline underline-offset-2 font-medium">
-            5 Loaves
+            Full Spoons
           </Link>
           , our weekend meal program. Need food today? Visit{" "}
           <Link href="/get-help" className="underline underline-offset-2 font-medium">

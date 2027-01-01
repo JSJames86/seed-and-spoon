@@ -81,7 +81,7 @@ function StatCard({ label, mainStat, percentage, description, delay = 0 }) {
 // only once the work has actually started.
 const DOING_NOW = [
   {
-    title: "Launching 5 Loaves",
+    title: "Launching Full Spoons",
     href: "/campaigns/five-loaves",
     text: "We're raising funds to send children home with 10 meal-equivalents each weekend.",
   },

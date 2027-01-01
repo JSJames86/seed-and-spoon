@@ -22,7 +22,7 @@ export const FROM = {
   hello: "Seed & Spoon <hello@seedandspoon.org>",
   donations: "Seed & Spoon <donors@seedandspoon.org>",
   volunteer: "Seed & Spoon <volunteers@seedandspoon.org>",
-  program: "Seed & Spoon 5 Loaves <hello@seedandspoon.org>",
+  program: "Full Spoons at Seed & Spoon <hello@seedandspoon.org>",
 } as const;
 
 interface SendArgs {

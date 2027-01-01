@@ -69,7 +69,7 @@ export function DonationDeterminationEmail({
           </Text>
           <Text style={paragraph}>
             You believed in this before the government put a stamp on it. You were one of our
-            very first supporters — and when the first 5 Loaves meal boxes reach Newark families,
+            very first supporters — and when the first Full Spoons meal boxes reach Newark families,
             that will be partly your doing.
           </Text>
 

@@ -16,11 +16,11 @@ export default function ApplicationReceived({
   const hi = firstName ? `${firstName},` : "Hello,";
 
   return (
-    <Layout preview="We received your 5 Loaves application.">
+    <Layout preview="We received your Full Spoons application.">
       <Heading style={s.h1}>We&rsquo;ve got your application</Heading>
       <Text style={s.p}>{hi}</Text>
       <Text style={s.p}>
-        Thank you for applying to the 5 Loaves weekend meal program. We wanted
+        Thank you for applying to the Full Spoons weekend meal program. We wanted
         you to know right away that your application came through — you don&rsquo;t need
         to do anything else for now.
       </Text>
@@ -51,7 +51,7 @@ export default function ApplicationReceived({
       <Text style={s.p}>
         Warmly,
         <br />
-        The 5 Loaves team · Seed &amp; Spoon
+        The Full Spoons team · Seed &amp; Spoon
       </Text>
     </Layout>
   );

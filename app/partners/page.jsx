@@ -73,7 +73,7 @@ export default function PartnersHubPage() {
           <header className="text-center mb-12">
             <h2 className="text-3xl font-bold text-gray-900 mb-4">What partners help make possible</h2>
             <p className="text-gray-600 max-w-2xl mx-auto">
-              Our first program, the 5 Loaves pilot, sends Newark children home each Friday with a weekend
+              Our first program, the Full Spoons pilot, sends Newark children home each Friday with a weekend
               of prepared meals and snacks. It begins once the food goal is mostly funded, which is why
               funding partners matter most right now.
             </p>
@@ -88,7 +88,7 @@ export default function PartnersHubPage() {
           </div>
           <p className="text-center mt-8">
             <Link href="/campaigns/five-loaves" className="font-semibold text-[#2d5a27] hover:underline">
-              See the 5 Loaves campaign →
+              See the Full Spoons campaign →
             </Link>
           </p>
         </div>

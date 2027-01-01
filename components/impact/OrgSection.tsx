@@ -58,7 +58,7 @@ export default function OrgSection({ org, homeCountyNeed, ledger = null }: { org
         <div style={{ ...card, marginBottom: 14, borderLeft: `4px solid ${BRAND.orange}` }}>
           <div style={{ ...label, color: BRAND.orangeDark, fontWeight: 700 }}>Status</div>
           <p style={{ margin: "4px 0 0", fontSize: 16, fontWeight: 700, color: BRAND.dark }}>
-            Preparing to launch: the 5 Loaves pilot begins in 2027.
+            Preparing to launch: the Full Spoons pilot begins in 2027.
           </p>
         </div>
       )}

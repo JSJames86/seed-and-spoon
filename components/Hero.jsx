@@ -34,7 +34,7 @@ export default function Hero() {
 
         {/* Subtext */}
         <p className="hero-text-shadow body-lg text-white/90 mt-4 mb-10">
-          We&apos;re a Newark nonprofit working to understand and solve childhood food insecurity. We&apos;re raising funds to launch 5 Loaves, weekend meals for children in Essex County.
+          We&apos;re a Newark nonprofit working to understand and solve childhood food insecurity. We&apos;re raising funds to launch Full Spoons, weekend meals for children in Essex County.
         </p>
 
         {/* Call to Action Buttons */}

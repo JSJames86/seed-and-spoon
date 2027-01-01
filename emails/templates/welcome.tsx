@@ -48,7 +48,7 @@ export function WelcomeEmail({ firstName }: WelcomeEmailProps) {
           <Text style={paragraph}>
             Thank you for joining Seed &amp; Spoon. We&rsquo;re a Newark nonprofit
             working to understand and solve childhood food insecurity. Right now we&rsquo;re raising
-            funds to launch 5 Loaves, weekend meals for children in Essex County.
+            funds to launch Full Spoons, weekend meals for children in Essex County.
           </Text>
 
           <Text style={paragraph}>
@@ -56,7 +56,7 @@ export function WelcomeEmail({ firstName }: WelcomeEmailProps) {
           </Text>
 
           <Section style={bulletSection}>
-            <Text style={bullet}>🌱 &nbsp;Our progress toward launching 5 Loaves</Text>
+            <Text style={bullet}>🌱 &nbsp;Our progress toward launching Full Spoons</Text>
             <Text style={bullet}>📣 &nbsp;Ways to volunteer and give back</Text>
             <Text style={bullet}>📊 &nbsp;What our research is finding</Text>
             <Text style={bullet}>💛 &nbsp;The people and partners behind the work</Text>

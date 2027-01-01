@@ -396,7 +396,7 @@ export const VOLUNTEER_ROLES = [
     days: ['Flexible'],
     schedule: 'Project-based',
     duties: [
-      'Help evaluate the 5 Loaves pilot',
+      'Help evaluate the Full Spoons pilot',
       'Review research on youth food insecurity',
       'Design surveys and analyze combined results',
       'Write briefs and reports on what we learn',

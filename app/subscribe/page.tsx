@@ -40,7 +40,7 @@ export default function SubscribePage() {
           </h2>
           <div className="grid sm:grid-cols-3 gap-6 text-center">
             {[
-              { emoji: '📊', title: 'Progress & Research', desc: 'Where we are on the road to launching 5 Loaves, and what our research is finding.' },
+              { emoji: '📊', title: 'Progress & Research', desc: 'Where we are on the road to launching Full Spoons, and what our research is finding.' },
               { emoji: '📣', title: 'Ways to Help', desc: 'Volunteer opportunities, community events, and ways to pitch in.' },
               { emoji: '💛', title: 'Community Stories', desc: 'The people, partners, and ideas behind the work, shared with permission.' },
             ].map(({ emoji, title, desc }) => (
