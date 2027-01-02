@@ -24,8 +24,8 @@ import Link from "next/link";
 import {
   fiveLoaves,
   FIVE_LOAVES_SLUG,
-  KIT_COST,
-  TOTAL_KITS,
+  CAMPAIGN_GOAL,
+  START_AMOUNT,
   LAUNCH,
 } from "@/data/fiveLoavesCampaign";
 import { getCampaignCashRaised } from "@/lib/campaignTotals";
@@ -36,7 +36,7 @@ import {
   FORMULA_DEFAULT_CONFIG,
 } from "@/data/formulaSupplementCampaign";
 
-// Featured campaign card shows a live kit count; refresh every 5 minutes.
+// Featured campaign card shows a live total; refresh every 5 minutes.
 export const revalidate = 300;
 
 // Causes hub data
@@ -144,7 +144,7 @@ export default async function CausesPage() {
   const { raised } = LAUNCH.launched
     ? await getCampaignCashRaised(FIVE_LOAVES_SLUG)
     : { raised: 0 };
-  const kitsFunded = Math.min(Math.floor(raised / KIT_COST), TOTAL_KITS);
+  const usd = (n) => "$" + Math.round(n).toLocaleString("en-US");
   const card = fiveLoaves.causesCard;
 
   const formulaRecord = await getCampaignRecord(FORMULA_SLUG);
@@ -210,7 +210,7 @@ export default async function CausesPage() {
               </h2>
               <p className="text-lg text-gray-800 leading-relaxed">{card.body}</p>
               <p className="text-gray-700 font-semibold">
-                {kitsFunded.toLocaleString("en-US")} of {TOTAL_KITS} weekend kits funded
+                {usd(raised)} of {usd(CAMPAIGN_GOAL)} · The pilot begins at {usd(START_AMOUNT)} (75%)
               </p>
             </div>
             <Link

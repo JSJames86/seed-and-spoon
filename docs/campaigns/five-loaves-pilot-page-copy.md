@@ -1,4 +1,4 @@
-# 5 Loaves Pilot Page — Final Copy
+# Full Spoons Pilot Page — Final Copy
 
 
 ## Hero
@@ -18,7 +18,7 @@ More than 100 families have reached out to Seed & Spoon for food support, repres
 
 ## The pilot
 
-We started with a plan to serve five families over eight weeks. The redesigned 5 Loaves pilot is built to serve up to 25 children across about 15 Newark families over 15 weekends.
+We started with a plan to serve five families over eight weeks. The redesigned Full Spoons pilot is built to serve up to 25 children across about 15 Newark families over 15 weekends.
 
 Each enrolled child receives a kit with eight prepared meals and five snacks: seven meals covering Friday dinner through Sunday dinner, plus one extra meal for whenever the family needs it.
 
@@ -36,7 +36,7 @@ Every family who applies hears back. Families not selected join a waitlist and r
 
 **$50 covers the food in one child's weekend kit: eight prepared meals and five snacks.**
 
-We budget each kit at $5 per meal equivalent. At full capacity, the pilot's 375 kits come to an estimated $18,750 in food costs. Our full campaign goal will add kitchen time, packaging, and delivery once those estimates are final.
+We budget each kit at $5 per meal equivalent. At full capacity, the pilot's 375 kits come to an estimated $18,750 in food. The rest of our $34,323 goal covers what it takes to cook, pack, and deliver those meals safely.
 
 ### Giving options (preset buttons)
 
@@ -50,18 +50,28 @@ We budget each kit at $5 per meal equivalent. At full capacity, the pilot's 375 
 
 **Monthly option:** $50 a month sponsors one child's weekend, every month.
 
-### Campaign goal, in phases
+### Where the $34,323 goes
 
-- **Phase 1 – Food: $18,750** (live now)
-- **Phase 2 – Kitchen, packaging, and delivery:** goal added when the full pilot budget is final
+| | |
+| --- | --- |
+| Food | $18,750 |
+| Packaging, labels, totes, utensils, and printing | $6,451 |
+| Kitchen | $4,290 |
+| Contingency | $3,027 |
+| Processing fees | $1,030 |
+| Delivery and insurance | $775 |
 
-**We begin when we reach 75% of our goal.** We'll keep raising the rest while kits go out. If we don't reach the full goal, we'll size the cohort so every enrolled child is covered for all 15 weekends.
+### When the pilot begins
 
-**Progress display:** "[X] of 375 weekend kits funded" (raised amount ÷ $50), with a marker at 75% labeled "Pilot starts here."
+We haven't started serving meals yet. We're holding all donations until we raise $25,742, 75% of our goal. Then the pilot begins, and we'll keep raising the rest while kits go out.
+
+If we don't reach the full goal, we'll size the cohort so every enrolled child is covered for all 15 weekends.
+
+**Progress display:** "[$X] raised of $34,323", with a marker at 75% labeled "Pilot starts here."
 
 ### Gift-use statement (under the button)
 
-Gifts to this campaign support 5 Loaves. Funds raised beyond the pilot's needs will support future 5 Loaves cohorts and related Seed & Spoon youth hunger programs.
+Gifts to this campaign support Full Spoons. Funds raised beyond the pilot's needs will support future Full Spoons cohorts and related Seed & Spoon youth hunger programs.
 
 ## Our privacy commitment
 
@@ -79,7 +89,7 @@ During the pilot, we'll track what it costs to prepare and deliver each kit, whe
 | On-time delivery | Share of kits at the drop-off site by Friday dismissal |
 | Pickup rate | Share of enrolled children picking up each week |
 | Family feedback | Short check-ins at weeks 1, 8, and 15 |
-| Food security | USDA six-item screener at enrollment and at the end |
+| Food security | Hunger Vital Sign, a two-question screener, before the first kit and at the end |
 | Food waste | What families report going uneaten |
 
 ### Live progress (updates weekly)
@@ -100,11 +110,11 @@ What we learn will help us plan how to reach more children.
 
 ## Causes page card
 
-**5 Loaves Weekend Meals**
+**Full Spoons Weekend Meal Kit Program**
 
-300+ Newark children were referred to us. Help us send the first 25 home each Friday with a weekend of meals, for 15 weeks.
+Families of more than 300 children reached out to us for food support. Help us send the first 25 children home each Friday with a weekend of meals, for 15 weeks.
 
-[X] of 375 weekend kits funded · **Give now**
+[$X] of $34,323 · The pilot begins at $25,742 (75%) · **Give now**
 
 ## Footer
 
@@ -113,7 +123,7 @@ Seed & Spoon, Inc. is a 501(c)(3) public charity. EIN 41-4059078. Gifts are tax-
 ## Before launch
 
 - [ ] Get written OK from Michelle Obama Elementary to name the school on a fundraising page
-- [ ] Fill in the Phase 2 goal once the full pilot budget is final
+- [x] Set the full goal from the board-approved budget ($34,323)
 - [ ] Write the resource list sent to waitlisted families
 - [ ] Approve the family release form
 - [ ] Line up a GivingTuesday (Dec. 1) match
