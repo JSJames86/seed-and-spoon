@@ -29,23 +29,11 @@ export default function Header() {
   const hamburgerRef = useRef(null);
   const menuRef = useRef(null);
 
-  // Helper function for dynamic navigation link styling
-  const getNavLinkClass = (isScrolled) => {
-    return `body-sm font-bold whitespace-nowrap transition-colors ${
-      isScrolled
-        ? "text-charcoal hover:text-primary-soil"
-        : "text-white hover:text-cream drop-shadow-lg"
-    }`;
-  };
+  // The bar is always cream, so links stay dark at every scroll position.
+  const navLinkClass =
+    "body-sm font-bold whitespace-nowrap transition-colors text-charcoal hover:text-primary-soil";
 
-  // Helper function for social media icon styling
-  const getSocialIconClass = (isScrolled) => {
-    return `transition-colors ${
-      isScrolled
-        ? "text-charcoal hover:text-primary-soil"
-        : "text-white hover:text-cream drop-shadow-lg"
-    }`;
-  };
+  const socialIconClass = "transition-colors text-charcoal hover:text-primary-soil";
 
   const logoDefault = "/assets/new-logos/logo-full.png";
   const logoScrolled = "/assets/new-logos/logo-compact.png";
@@ -146,8 +134,8 @@ export default function Header() {
       <header
         className={`fixed top-0 left-0 right-0 h-14 md:h-16 lg:h-[72px] z-[1000] transition-all duration-300 ${
           isScrolled
-            ? "bg-white/10 backdrop-blur-xl shadow-2xl border-b border-white/30"
-            : "bg-white/5 backdrop-blur-lg"
+            ? "bg-[#F8F6F0]/95 backdrop-blur-xl shadow-lg border-b border-charcoal/10"
+            : "bg-[#F8F6F0]/95 backdrop-blur-lg"
         }`}
         style={{
           backdropFilter: isScrolled
@@ -184,8 +172,8 @@ export default function Header() {
           </Link>
 
           {/* DESKTOP NAV */}
-          <nav className="hidden md:flex items-center gap-3 lg:gap-4">
-            <Link href="/about" className={getNavLinkClass(isScrolled)}>
+          <nav className="hidden xl:flex items-center gap-3 lg:gap-4">
+            <Link href="/about" className={navLinkClass}>
               About
             </Link>
 
@@ -197,7 +185,7 @@ export default function Header() {
             >
               <button
                 type="button"
-                className={`inline-flex items-center gap-1 ${getNavLinkClass(isScrolled)}`}
+                className={`inline-flex items-center gap-1 ${navLinkClass}`}
               >
                 <span>Causes</span>
                 <span
@@ -255,19 +243,19 @@ export default function Header() {
               </AnimatePresence>
             </div>
 
-            <Link href="/campaigns" className={getNavLinkClass(isScrolled)}>
+            <Link href="/campaigns" className={navLinkClass}>
               Campaigns
             </Link>
 
-            <Link href="/get-help" className={getNavLinkClass(isScrolled)}>
+            <Link href="/get-help" className={navLinkClass}>
               Get Help
             </Link>
 
-            <Link href="/spoonassist" className={getNavLinkClass(isScrolled)}>
+            <Link href="/spoonassist" className={navLinkClass}>
               SpoonAssist
             </Link>
 
-            <Link href="/impact" className={getNavLinkClass(isScrolled)}>
+            <Link href="/impact" className={navLinkClass}>
               Impact
             </Link>
 
@@ -288,7 +276,7 @@ export default function Header() {
                 aria-haspopup="true"
                 aria-expanded={isInvolvedOpen}
                 onClick={() => setIsInvolvedOpen((open) => !open)}
-                className={`inline-flex items-center gap-1 ${getNavLinkClass(isScrolled)}`}
+                className={`inline-flex items-center gap-1 ${navLinkClass}`}
               >
                 <span>Get Involved</span>
                 <span
@@ -337,7 +325,7 @@ export default function Header() {
                 href="https://instagram.com/seedandspoon_nj"
                 target="_blank"
                 rel="noopener"
-                className={getSocialIconClass(isScrolled)}
+                className={socialIconClass}
                 aria-label="Instagram"
               >
                 <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
@@ -348,7 +336,7 @@ export default function Header() {
                 href="https://facebook.com/seedandspoon_nj"
                 target="_blank"
                 rel="noopener"
-                className={getSocialIconClass(isScrolled)}
+                className={socialIconClass}
                 aria-label="Facebook"
               >
                 <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
@@ -359,7 +347,7 @@ export default function Header() {
                 href="https://x.com/seedandspoon_nj"
                 target="_blank"
                 rel="noopener"
-                className={getSocialIconClass(isScrolled)}
+                className={socialIconClass}
                 aria-label="X"
               >
                 <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
@@ -369,30 +357,26 @@ export default function Header() {
             </div>
 
             {/* Authentication section */}
-            <div className={`flex items-center gap-3 lg:gap-4 border-l pl-3 lg:pl-4 ${isScrolled ? "border-charcoal/30" : "border-white/30"}`}>
+            <div className="flex items-center gap-3 lg:gap-4 border-l pl-3 lg:pl-4 border-charcoal/30">
               {user ? (
                 <>
                   {user?.email === 'janelle.shanise@gmail.com' && (
-                    <Link href="/admin" className={getNavLinkClass(isScrolled)}>
+                    <Link href="/admin" className={navLinkClass}>
                       Admin
                     </Link>
                   )}
-                  <Link href="/messages" className={getNavLinkClass(isScrolled)}>
+                  <Link href="/messages" className={navLinkClass}>
                     Messages
                   </Link>
-                  <Link href="/documents" className={getNavLinkClass(isScrolled)}>
+                  <Link href="/documents" className={navLinkClass}>
                     Documents
                   </Link>
-                  <Link href="/dashboard" className={getNavLinkClass(isScrolled)}>
+                  <Link href="/dashboard" className={navLinkClass}>
                     Dashboard
                   </Link>
                   <button
                     onClick={logout}
-                    className={`body-sm font-bold transition-colors ${
-                      isScrolled
-                        ? "text-charcoal hover:text-primary-soil"
-                        : "text-white hover:text-cream drop-shadow-lg"
-                    }`}
+                    className={navLinkClass}
                   >
                     Logout
                   </button>
@@ -401,11 +385,7 @@ export default function Header() {
                 <>
                   <Link
                     href="/login"
-                    className={`body-sm font-bold whitespace-nowrap px-4 py-2 rounded-lg transition-all border ${
-                      isScrolled
-                        ? "border-charcoal/30 text-charcoal hover:bg-charcoal/5"
-                        : "border-white/30 text-white hover:bg-white/10 drop-shadow-lg"
-                    }`}
+                    className="body-sm font-bold whitespace-nowrap px-4 py-2 rounded-lg transition-all border border-charcoal/30 text-charcoal hover:bg-charcoal/5"
                   >
                     Login
                   </Link>
@@ -417,7 +397,7 @@ export default function Header() {
           {/* MOBILE HAMBURGER */}
           <button
             ref={hamburgerRef}
-            className="md:hidden p-2 relative w-12 h-12 flex items-center justify-center"
+            className="xl:hidden p-2 relative w-12 h-12 flex items-center justify-center"
             onClick={() => setIsOpen(!isOpen)}
             aria-label={isOpen ? "Close menu" : "Open menu"}
             aria-expanded={isOpen}

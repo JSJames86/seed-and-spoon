@@ -131,6 +131,9 @@ export default function DonatePage({ showDisclosurePlaceholder = false }) {
     }
   };
 
+  // Formula gifts have their own banner, so the Full Spoons copy stays off that view.
+  const isFormula = campaign === FORMULA_SLUG;
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-green-50 via-white to-orange-50">
       <div className="container mx-auto px-4 py-20">
@@ -143,12 +146,16 @@ export default function DonatePage({ showDisclosurePlaceholder = false }) {
           {/* Header */}
           <div className="text-center mb-12">
             <h1 className="text-5xl font-bold text-gray-900 mb-4">
-              Make a Difference Today
+              {isFormula ? formula.title : 'Help Us Launch Full Spoons'}
             </h1>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-              Your donation helps us provide fresh, nutritious meals to families in
-              need across New Jersey. Every dollar makes a real impact.
-            </p>
+            {!isFormula && (
+              <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+                We&rsquo;re raising funds to start Full Spoons, our weekend meal
+                program for children in Essex County. We haven&rsquo;t started serving
+                meals yet. We&rsquo;re holding donations until we reach 75% of our
+                campaign goal, and then the pilot begins.
+              </p>
+            )}
           </div>
 
           {campaign && CAMPAIGN_BANNERS[campaign] && (
@@ -343,7 +350,7 @@ export default function DonatePage({ showDisclosurePlaceholder = false }) {
           </div>
 
           {/* Impact Section */}
-          <motion.div
+          {!isFormula && <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
@@ -351,17 +358,17 @@ export default function DonatePage({ showDisclosurePlaceholder = false }) {
           >
             <div className="bg-white rounded-2xl p-6 text-center shadow-lg">
               <div className="text-4xl font-bold text-green-600 mb-2">$25</div>
-              <p className="text-gray-600">Provides 5 meal-equivalents for a child</p>
+              <p className="text-gray-600">Will cover 5 meal-equivalents for a child</p>
             </div>
             <div className="bg-white rounded-2xl p-6 text-center shadow-lg">
               <div className="text-4xl font-bold text-orange-500 mb-2">$50</div>
-              <p className="text-gray-600">Covers one child&rsquo;s full weekend of meals</p>
+              <p className="text-gray-600">Will cover the food in one child&rsquo;s weekend kit</p>
             </div>
             <div className="bg-white rounded-2xl p-6 text-center shadow-lg">
               <div className="text-4xl font-bold text-green-600 mb-2">$100</div>
-              <p className="text-gray-600">Feeds a child for two weekends</p>
+              <p className="text-gray-600">Will cover the food in two weekend kits</p>
             </div>
-          </motion.div>
+          </motion.div>}
 
           {/* Tax-deductibility + NJ disclosure */}
           <motion.div

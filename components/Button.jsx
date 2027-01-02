@@ -14,6 +14,9 @@ const variantClasses = {
     'bg-[var(--dark-forest)] text-[var(--white)] hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--dark-forest)]',
   outline:
     'bg-transparent text-[var(--dark-forest)] border-2 border-[var(--green-primary)] hover:bg-[rgba(79,175,59,0.1)] hover:border-[var(--leaf-mid)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--green-primary)]',
+  // For use over dark photos, where the green outline is hard to read.
+  outlineLight:
+    'bg-black/20 text-white border-2 border-white hover:bg-white hover:text-[var(--dark-forest)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white',
   ghost:
     'bg-transparent text-[var(--dark-forest)] border-2 border-[var(--green-primary)] px-[30px] py-3 hover:bg-[rgba(79,175,59,0.1)] hover:border-[var(--leaf-mid)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--green-primary)]',
 };
