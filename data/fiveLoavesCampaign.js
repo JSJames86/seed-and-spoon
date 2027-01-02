@@ -70,7 +70,7 @@ export const fiveLoaves = {
         ],
       },
     ],
-    primaryCta: { label: 'Fund a weekend kit — $50', href: donate(50) },
+    primaryCta: { label: 'Fund the food in a weekend kit — $50', href: donate(50) },
   },
 
   pilot: {

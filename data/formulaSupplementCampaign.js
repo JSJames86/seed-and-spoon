@@ -73,7 +73,7 @@ export const formula = {
   },
   causesCard: {
     title: 'Formula Supplement Pilot',
-    body: 'Some of the children referred to us are babies. Help us provide weekend formula for up to 10 infants over 15 weeks.',
+    body: 'Some of the children whose families reached out to us are babies. Help us provide weekend formula for up to 10 infants over 15 weeks.',
     pending: 'Goal coming soon',
     cta: 'Give now',
   },
