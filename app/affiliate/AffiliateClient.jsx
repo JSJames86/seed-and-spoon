@@ -126,7 +126,7 @@ function SuccessCard({ onReset }) {
       </h3>
       <p className="text-gray-700 mb-6 max-w-md mx-auto">
         Thanks for wanting to be part of this. Our team reviews every application
-        personally — you&apos;ll hear from us within a few days.
+        personally, and we&apos;ll be in touch at our earliest convenience.
       </p>
       <div className="flex flex-col sm:flex-row gap-3 justify-center">
         <Link
@@ -323,7 +323,7 @@ function AffiliateForm() {
       </button>
 
       <p className="text-xs text-gray-500">
-        * Required fields. We review every application personally and respond within a few days.
+        * Required fields. We review every application personally and respond at our earliest convenience.
       </p>
     </form>
   );
@@ -446,7 +446,7 @@ function ApplySection() {
         <div className="text-center mb-12">
           <h2 className="text-3xl font-bold text-gray-900 mb-4">Apply to Be an Affiliate</h2>
           <p className="text-gray-600 text-lg">
-            We review every application personally and follow up within a few days.
+            We review every application personally and follow up at our earliest convenience.
           </p>
         </div>
         <div className="bg-gray-50 rounded-2xl p-8 sm:p-10">

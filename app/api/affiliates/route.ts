@@ -19,7 +19,7 @@ export const POST = publicFormHandler({
     subject: 'We received your affiliate application',
     paragraphs: [
       'We received your application to become a Seed & Spoon affiliate. Thank you for wanting to help us reach children in Newark.',
-      'We read every application and will contact you about next steps.',
+      'We read every application and will contact you at our earliest convenience about next steps.',
     ],
   },
 })
