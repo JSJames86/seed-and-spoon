@@ -539,8 +539,7 @@ export const VOLUNTEER_ROLES = [
     ],
     idealFor: 'Social work students or caring mentors',
     summary: 'The lifeline between families and Seed & Spoon.',
-    paid: true,
-    note: 'Works with family information, so a background check is required.',
+    note: 'This is an unpaid volunteer role. It works with family information, so a background check is required.',
   },
 ];
 
