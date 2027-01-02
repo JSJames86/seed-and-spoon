@@ -42,6 +42,7 @@ export default function VolunteerPage() {
   }, []);
 
   const roles = VOLUNTEER_ROLES;
+  const hasPaidRoles = roles.some(role => role.paid);
   const [rolesError, setRolesError] = useState(null);
 
   const smoothScroll = (id) => {
@@ -220,7 +221,7 @@ export default function VolunteerPage() {
               </div>
               <h3 className="text-xl font-bold mb-3 text-gray-800">Get Oriented</h3>
               <p className="text-gray-600">
-                Our coordinator will reach out within 48 hours to schedule orientation.
+                We'll reach out within two weeks to talk about next steps.
               </p>
             </div>
           </div>
@@ -287,19 +288,21 @@ export default function VolunteerPage() {
               </select>
             </div>
 
-            <div>
-              <label htmlFor="type-filter" className="mr-2 font-semibold text-gray-700">Type:</label>
-              <select
-                id="type-filter"
-                value={selectedFilters.type}
-                onChange={(e) => setSelectedFilters({...selectedFilters, type: e.target.value})}
-                className="px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-500"
-              >
-                <option value="all">All</option>
-                <option value="volunteer">Volunteer</option>
-                <option value="paid">Paid/Stipend</option>
-              </select>
-            </div>
+            {hasPaidRoles && (
+              <div>
+                <label htmlFor="type-filter" className="mr-2 font-semibold text-gray-700">Type:</label>
+                <select
+                  id="type-filter"
+                  value={selectedFilters.type}
+                  onChange={(e) => setSelectedFilters({...selectedFilters, type: e.target.value})}
+                  className="px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-500"
+                >
+                  <option value="all">All</option>
+                  <option value="volunteer">Volunteer</option>
+                  <option value="paid">Paid/Stipend</option>
+                </select>
+              </div>
+            )}
 
             <button
               onClick={() => setSelectedFilters({ day: 'all', category: 'all', where: 'all', type: 'all' })}
@@ -407,7 +410,7 @@ export default function VolunteerPage() {
               Join the Volunteer Team
             </h2>
             <p className="text-center text-lg text-gray-600 mb-12">
-              Every shift helps feed families with dignity. Fill out this form and we'll reach out within 48 hours.
+              Every shift helps feed families with dignity. Fill out this form and we'll reach out within two weeks.
             </p>
 
             {/* Error Message */}
@@ -434,7 +437,7 @@ export default function VolunteerPage() {
                 <div className="text-5xl mb-4">🎉</div>
                 <h3 className="text-2xl font-bold text-green-800 mb-4">Thank You!</h3>
                 <p className="text-lg text-gray-700">
-                  We received your application and will contact you about next steps.
+                  We received your application and will contact you within two weeks about next steps.
                 </p>
                 <button
                   onClick={() => setFormSubmitted(false)}

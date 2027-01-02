@@ -122,7 +122,6 @@ export const VOLUNTEER_ROLES = [
     ],
     idealFor: 'Detail-focused individuals',
     summary: 'The backbone of safety and hygiene.',
-    paid: true,
   },
   {
     id: 'nutrition-advisor',
