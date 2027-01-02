@@ -1,4 +1,5 @@
 import { AMAZON_WISHLIST_URL, ORG_TAX_STATUS_LINE } from '@/lib/org';
+import FoodCostNote from '@/components/FoodCostNote';
 
 const CONTENT = {
   meta: {
@@ -19,7 +20,7 @@ const CONTENT = {
       amountCents: 5000,
       interval: 'one_time',
       source: 'give_sponsor_weekend',
-      description: 'Covers one full weekend kit: 10 meal-equivalents at $5 each.',
+      description: 'Covers one full weekend kit: the food for 10 meal-equivalents at $5* each.',
     },
     {
       label: 'Feed a kid for a month',
@@ -143,7 +144,7 @@ export default function GivePage() {
                 Sponsor a Kid
               </h2>
               <p className="text-xl text-gray-700 leading-relaxed">
-                We budget $5 per meal-equivalent, and every weekend kit holds 10. Choose a tier
+                We budget $5* per meal-equivalent, and every weekend kit holds 10. Choose a tier
                 below to sponsor a child directly&mdash;every gift goes straight to freshly prepared, nutritious meals.
               </p>
             </header>
@@ -195,6 +196,7 @@ export default function GivePage() {
             <p className="max-w-3xl mx-auto mt-8 text-center text-sm text-gray-500">
               {ORG_TAX_STATUS_LINE}
             </p>
+            <FoodCostNote className="max-w-3xl mx-auto mt-2 text-center text-sm text-gray-600" />
           </div>
         </section>
 

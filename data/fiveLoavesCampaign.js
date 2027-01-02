@@ -96,9 +96,9 @@ export const fiveLoaves = {
     heading: 'How your gift works',
     lead: '$50 covers the food in one child’s weekend kit: eight prepared meals and five snacks.',
     body:
-      'We budget each kit at $5 per meal equivalent. At full capacity, the pilot’s 375 kits come to an estimated $18,750 in food. The rest of our $34,323 goal covers what it takes to cook, pack, and deliver those meals safely.',
+      'We budget each kit at $5* per meal equivalent. At full capacity, the pilot’s 375 kits come to an estimated $18,750 in food. The rest of our $34,323 goal covers what it takes to cook, pack, and deliver those meals safely.',
     options: [
-      { amount: 5, label: 'Feeds one child one meal' },
+      { amount: 5, label: 'Covers the food for one child’s meal' },
       { amount: 50, label: 'Covers the food in one child’s weekend kit' },
       { amount: 250, label: 'Covers food for one child for five weekends' },
       { amount: 750, label: 'Covers food for one child for the whole pilot' },

@@ -222,7 +222,7 @@ export default function CreateCampaignPage() {
                     placeholder="50" />
                 </div>
               </div>
-              <p className="text-xs text-green-700">Example: $50 provides 10 meals</p>
+              <p className="text-xs text-green-700">Example: $50 covers the food for 10 meals</p>
             </div>
 
             <div className="flex gap-4 pt-6">

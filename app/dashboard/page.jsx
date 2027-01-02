@@ -7,8 +7,9 @@ import Link from 'next/link';
 import { supabase } from '@/lib/supabase';
 import BlogTab from './BlogTab';
 import { authFetch } from '@/lib/auth-fetch';
+import FoodCostNote from '@/components/FoodCostNote';
+import { mealsFundable } from '@/data/foodCost';
 
-const MEALS_PER_DOLLAR = 3; // $1 = ~3 meals
 const SUGGESTED_AMOUNTS = [10, 25, 50, 100];
 
 export default function DashboardPage() {
@@ -54,7 +55,7 @@ export default function DashboardPage() {
     .filter(d => d.status === 'completed')
     .reduce((sum, d) => sum + Number(d.amount), 0);
 
-  const mealsProvided = Math.round(totalGiven * MEALS_PER_DOLLAR);
+  const mealsFunded = mealsFundable(totalGiven);
   const firstName = profile?.first_name || (profile === null ? (user?.email?.split('@')[0] || 'Friend') : '...');
   const canBlog = profile?.role === 'editor' || profile?.role === 'admin';
 
@@ -80,16 +81,17 @@ export default function DashboardPage() {
                   <p className="text-3xl font-bold">{fmt(totalGiven)}</p>
                 </div>
                 <div className="bg-white/10 rounded-xl p-5">
-                  <p className="text-green-200 text-xs uppercase tracking-wide mb-1">Meals Provided</p>
-                  <p className="text-3xl font-bold">~{mealsProvided.toLocaleString()}</p>
-                  <p className="text-green-200 text-xs mt-1">to Newark families</p>
+                  <p className="text-green-200 text-xs uppercase tracking-wide mb-1">Meals your gifts can fund*</p>
+                  <p className="text-3xl font-bold">{mealsFunded.toLocaleString()}</p>
+                  <p className="text-green-200 text-xs mt-1">at $5 of food per meal</p>
                 </div>
               </div>
             ) : (
               <div className="bg-white/10 rounded-xl p-5">
-                <p className="text-white/80 text-sm">You haven&apos;t donated yet — every dollar provides ~3 meals to Newark families.</p>
+                <p className="text-white/80 text-sm">You haven&apos;t donated yet. Every $5* covers the food for one meal.</p>
               </div>
             )}
+            <FoodCostNote className="mt-4 text-xs text-green-100" />
           </div>
         </div>
 

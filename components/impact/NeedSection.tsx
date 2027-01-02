@@ -204,7 +204,7 @@ export default function NeedSection({ need, selectedCounty }: { need: NeedData; 
           <li>The source table&apos;s title says 2019, while its columns say 2020; we follow the column labels. The published 2020 statewide rate also doesn&apos;t fully reconcile with the 2020 county rates.</li>
           <li>
             <strong>Full coverage</strong> uses Seed &amp; Spoon&apos;s prepared-meal standard: 10 meal-equivalents a week, year-round,
-            at $5 each ({fmtDollar(perChild)} per child per year). It is not comparable to Feeding America&apos;s food-budget-shortfall estimate.
+            at $5 of food each ({fmtDollar(perChild)} per child per year). It is not comparable to Feeding America&apos;s food-budget-shortfall estimate.
           </li>
         </ul>
       </details>

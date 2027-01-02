@@ -1,5 +1,6 @@
 'use client';
 
+import FoodCostNote from '@/components/FoodCostNote';
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { captureEvent } from '@/analytics/posthog';
@@ -351,17 +352,18 @@ export default function DonatePage({ showDisclosurePlaceholder = false }) {
           >
             <div className="bg-white rounded-2xl p-6 text-center shadow-lg">
               <div className="text-4xl font-bold text-green-600 mb-2">$25</div>
-              <p className="text-gray-600">Provides 5 meal-equivalents for a child</p>
+              <p className="text-gray-600">Covers the food for 5 meal-equivalents*</p>
             </div>
             <div className="bg-white rounded-2xl p-6 text-center shadow-lg">
               <div className="text-4xl font-bold text-orange-500 mb-2">$50</div>
-              <p className="text-gray-600">Covers one child&rsquo;s full weekend of meals</p>
+              <p className="text-gray-600">Covers the food for one child&rsquo;s weekend*</p>
             </div>
             <div className="bg-white rounded-2xl p-6 text-center shadow-lg">
               <div className="text-4xl font-bold text-green-600 mb-2">$100</div>
-              <p className="text-gray-600">Feeds a child for two weekends</p>
+              <p className="text-gray-600">Covers the food for one child for two weekends*</p>
             </div>
           </motion.div>
+          <FoodCostNote className="mt-4 text-center text-sm text-gray-600" />
 
           {/* Tax-deductibility + NJ disclosure */}
           <motion.div

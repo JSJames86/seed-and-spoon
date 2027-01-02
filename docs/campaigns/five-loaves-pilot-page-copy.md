@@ -36,17 +36,19 @@ Every family who applies hears back. Families not selected join a waitlist and r
 
 **$50 covers the food in one child's weekend kit: eight prepared meals and five snacks.**
 
-We budget each kit at $5 per meal equivalent. At full capacity, the pilot's 375 kits come to an estimated $18,750 in food. The rest of our $34,323 goal covers what it takes to cook, pack, and deliver those meals safely.
+We budget each kit at $5* per meal equivalent. At full capacity, the pilot's 375 kits come to an estimated $18,750 in food. The rest of our $34,323 goal covers what it takes to cook, pack, and deliver those meals safely.
 
 ### Giving options (preset buttons)
 
 | Gift | What it does |
 | --- | --- |
-| $5 | Feeds one child one meal |
+| $5 | Covers the food for one child's meal |
 | $50 | Covers the food in one child's weekend kit |
 | $250 | Covers food for one child for five weekends |
 | $750 | Covers food for one child for the whole pilot |
 | $18,750 | Covers food for all 25 children |
+
+*Footnote: $5 covers food costs only. Kitchen time, packaging, delivery, and other program costs are separate.*
 
 **Monthly option:** $50 a month sponsors one child's weekend, every month.
 

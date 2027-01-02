@@ -1,7 +1,7 @@
 export const metadata = {
   title: "Donate to Seed & Spoon NJ | Support Hunger Relief & Food Justice",
   description:
-    "Your donation helps Seed & Spoon launch Full Spoons, weekend meals for children in Essex County, NJ. $5 covers one meal-equivalent.",
+    "Your donation helps Seed & Spoon launch Full Spoons, weekend meals for children in Essex County, NJ. $5 covers the food for one meal-equivalent.",
   openGraph: {
     title: "Donate | Seed & Spoon NJ - Every Dollar Feeds Families",
     description:

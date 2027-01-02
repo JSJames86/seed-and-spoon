@@ -1,5 +1,6 @@
 'use client';
 
+import FoodCostNote from '@/components/FoodCostNote';
 import { useState } from 'react';
 import Link from 'next/link';
 
@@ -500,9 +501,9 @@ function CtaReinforcement() {
           Not ready to host? You can still help.
         </h2>
         <p className="text-gray-600 mb-8 max-w-xl mx-auto">
-          A monetary donation goes just as far. Every $2.85 puts a meal on someone&apos;s
-          table today.
+          A monetary donation goes just as far. Every $5* covers the food for one meal.
         </p>
+        <FoodCostNote className="-mt-4 mb-8 text-sm text-gray-500" />
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <Link
             href="/donate"

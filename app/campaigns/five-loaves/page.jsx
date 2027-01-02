@@ -15,6 +15,7 @@ import CampaignGiftOptions from '@/components/campaigns/CampaignGiftOptions';
 import CampaignPrivacy from '@/components/campaigns/CampaignPrivacy';
 import CampaignFooter from '@/components/campaigns/CampaignFooter';
 import CampaignPhoto from '@/components/campaigns/CampaignPhoto';
+import FoodCostNote from '@/components/FoodCostNote';
 
 // Static route; takes precedence over app/campaigns/[slug] for this slug.
 // Totals refresh every 5 minutes.
@@ -141,6 +142,7 @@ export default async function FiveLoavesCampaignPage() {
             monthly={{ title: '$50 / month', label: c.gift.monthly.label, href: c.gift.monthly.href }}
           />
 
+          <FoodCostNote />
           <p className="text-sm text-gray-600">{c.gift.giftUse}</p>
 
           <div className="bg-white/80 rounded-xl p-6 shadow-lg space-y-4">
