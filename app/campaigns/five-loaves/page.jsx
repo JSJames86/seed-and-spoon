@@ -102,7 +102,7 @@ export default async function FiveLoavesCampaignPage() {
 
           <Link
             href={c.hero.primaryCta.href}
-            className="mt-10 inline-flex items-center justify-center px-10 py-4 bg-[#EA802F] hover:bg-[#d6722a] text-white font-bold rounded-lg shadow-lg hover:shadow-xl transition-all text-lg"
+            className="mt-10 inline-flex items-center justify-center text-center px-10 py-4 bg-[#EA802F] hover:bg-[#d6722a] text-white font-bold rounded-lg shadow-lg hover:shadow-xl transition-all text-lg"
           >
             {c.hero.primaryCta.label}
           </Link>

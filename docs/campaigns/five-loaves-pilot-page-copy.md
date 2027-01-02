@@ -14,7 +14,7 @@ More than 100 families have reached out to Seed & Spoon for food support, repres
 | **100+** families | **Up to 25** children (about 15 families) |
 | **300+** children and teens | **3,000** meals and **1,875** snacks over 15 weekends |
 
-**Primary button:** Fund a weekend kit — $50
+**Primary button:** Fund the food in a weekend kit — $50
 
 ## The pilot
 
