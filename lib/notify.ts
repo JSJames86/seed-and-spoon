@@ -50,6 +50,41 @@ const FORMATTERS: Record<string, (record: Record_) => { subject: string; text: s
         .join('\n'),
     }
   },
+  // Food drives and affiliates have no admin dashboard tab, so these two alerts
+  // carry the whole submission.
+  food_drives: (r) => ({
+    subject: `New food drive request: ${str(r.name, 'Someone new')}`,
+    text: [
+      `${str(r.name)} wants to host a food drive.`,
+      '',
+      `Email: ${str(r.email, 'none')}`,
+      r.phone ? `Phone: ${r.phone}` : null,
+      `Type: ${str(r.drive_type)}`,
+      `Date: ${str(r.expected_date)}`,
+      `Location: ${str(r.location)}`,
+      `Collection: ${str(r.collection_type)}`,
+      `Asked for support: ${r.needs_support ? 'Yes' : 'No'}`,
+      r.notes ? `Notes: ${r.notes}` : null,
+    ]
+      .filter((l) => l !== null)
+      .join('\n'),
+  }),
+  affiliates: (r) => ({
+    subject: `New affiliate application: ${str(r.name, 'Someone new')}`,
+    text: [
+      `${str(r.name)} applied to be an affiliate.`,
+      '',
+      `Email: ${str(r.email, 'none')}`,
+      r.phone ? `Phone: ${r.phone}` : null,
+      `Type: ${str(r.affiliate_type)}`,
+      r.organization_name ? `Organization: ${r.organization_name}` : null,
+      r.website ? `Website: ${r.website}` : null,
+      r.social_handle ? `Social: ${r.social_handle}` : null,
+      `How they plan to help: ${str(r.plan_to_help)}`,
+    ]
+      .filter((l) => l !== null)
+      .join('\n'),
+  }),
   // Kept deliberately thin: email is a less protected place than the database,
   // so allergies, medical needs, addresses and the referral file stay in
   // Supabase. The alert says who applied and how to reach them -- nothing more.
