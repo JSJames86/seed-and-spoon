@@ -32,7 +32,7 @@ export function VolunteerConfirmationEmail({ firstName, interests, availability 
   return (
     <Html lang="en">
       <Head />
-      <Preview>You're in! Welcome to the Seed & Spoon volunteer family 🌱</Preview>
+      <Preview>We received your volunteer application. Here's what happens next.</Preview>
       <Body style={body}>
         <Section style={header}>
           <Container style={headerInner}>
@@ -42,11 +42,10 @@ export function VolunteerConfirmationEmail({ firstName, interests, availability 
         </Section>
 
         <Container style={container}>
-          <Heading style={h1}>Welcome to the team, {firstName}!</Heading>
+          <Heading style={h1}>Thank you, {firstName}!</Heading>
           <Text style={paragraph}>
-            You&rsquo;re officially part of the Seed &amp; Spoon volunteer family. We&rsquo;re so
-            grateful to have passionate community members like you helping us fight food insecurity
-            in Newark.
+            We received your application to volunteer with Seed &amp; Spoon. Thank you for
+            offering your time to help us reach children facing hunger in Newark.
           </Text>
           <Hr style={divider} />
           <Text style={label}>Your Interests</Text>
@@ -63,8 +62,9 @@ export function VolunteerConfirmationEmail({ firstName, interests, availability 
           </Section>
           <Hr style={divider} />
           <Text style={paragraph}>
-            Our team will reach out with upcoming opportunities that match your interests.
-            In the meantime, explore ways to get involved.
+            We read every application and will contact you about next steps. Some roles,
+            including those that work with family information, require a background check
+            before you can start.
           </Text>
           <Section style={ctaSection}>
             <Button href="https://seedandspoon.org/volunteer" style={ctaButton}>

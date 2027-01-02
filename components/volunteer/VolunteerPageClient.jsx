@@ -407,7 +407,7 @@ export default function VolunteerPage() {
                 <div className="text-5xl mb-4">🎉</div>
                 <h3 className="text-2xl font-bold text-green-800 mb-4">Thank You!</h3>
                 <p className="text-lg text-gray-700">
-                  Our team will contact you soon to schedule orientation and next steps.
+                  We received your application and will contact you about next steps.
                 </p>
                 <button
                   onClick={() => setFormSubmitted(false)}

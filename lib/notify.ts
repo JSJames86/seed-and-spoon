@@ -36,13 +36,16 @@ const FORMATTERS: Record<string, (record: Record_) => { subject: string; text: s
     const name = str(r.name, str(r.email, 'Someone new'))
     const interests = joinList(r.interests)
     return {
-      subject: `New volunteer signup: ${name}`,
+      subject: `New volunteer application: ${name}`,
       text: [
-        `${name} (${str(r.email, 'no email')}) just signed up to volunteer.`,
+        `${name} (${str(r.email, 'no email')}) just applied to volunteer.`,
         r.phone ? `Phone: ${r.phone}` : null,
         interests ? `Interests: ${interests}` : null,
+        r.availability ? `Availability: ${r.availability}` : null,
+        '',
+        'Review it in the admin dashboard, Volunteers tab: https://seedandspoon.org/admin',
       ]
-        .filter(Boolean)
+        .filter((l) => l !== null)
         .join('\n'),
     }
   },
