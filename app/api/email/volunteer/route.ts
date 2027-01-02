@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
 import { sendEmail } from '@/lib/email-service'
+import { notifyStaff } from '@/lib/notify'
 import { renderVolunteerConfirmationEmail } from '@/emails/templates/volunteer'
 
 function getServiceSupabase() {
@@ -55,7 +56,7 @@ export async function POST(req: NextRequest) {
 
     await sendEmail({
       to: volunteer.email,
-      subject: "You're in! Welcome to Seed & Spoon Volunteers 🌱",
+      subject: 'We received your volunteer application',
       html,
       emailType: 'volunteer_confirmation',
       metadata: { volunteer_id: volunteer.id },
@@ -63,6 +64,13 @@ export async function POST(req: NextRequest) {
   } catch (emailError) {
     console.error('[volunteer] email error:', emailError)
   }
+
+  await notifyStaff({
+    type: 'volunteer_internal',
+    table: 'volunteer_applications',
+    record: { name, email: volunteer.email, phone, interests, availability },
+    metadata: { volunteer_id: volunteer.id },
+  })
 
   return NextResponse.json({ success: true, volunteerId: volunteer.id }, { status: 200 })
 }
