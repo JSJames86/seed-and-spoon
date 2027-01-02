@@ -3,7 +3,7 @@ export const metadata = {
   description:
     "Your donation helps Seed & Spoon launch Full Spoons, weekend meals for children in Essex County, NJ. $5 covers one meal-equivalent.",
   openGraph: {
-    title: "Donate | Seed & Spoon NJ - Every Dollar Feeds Families",
+    title: "Donate | Help Seed & Spoon Launch Full Spoons",
     description:
       "Your tax-deductible donation helps launch weekend meals for children in Essex County, NJ.",
     url: "https://seedandspoon.org/donate",
@@ -12,7 +12,7 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Donate | Seed & Spoon NJ - Every Dollar Feeds Families",
+    title: "Donate | Help Seed & Spoon Launch Full Spoons",
     description:
       "Help us launch weekend meals for children in Essex County, NJ.",
     images: ["/og-image.jpg"],

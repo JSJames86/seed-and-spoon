@@ -45,7 +45,7 @@ export default function Hero() {
           <Button variant="secondary" href="/donate">
             I want to donate
           </Button>
-          <Button variant="outline" href="/volunteer">
+          <Button variant="outlineLight" href="/volunteer">
             I want to volunteer
           </Button>
         </div>

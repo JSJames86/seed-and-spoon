@@ -20,7 +20,7 @@ export default function SpoonAssistFeature() {
               />
             </div>
             {/* Floating badge */}
-            <div className="absolute -bottom-6 -right-6 bg-[var(--green-primary)] text-white px-6 py-4 rounded-xl shadow-xl">
+            <div className="absolute -bottom-6 right-0 sm:-right-6 bg-[var(--green-primary)] text-white px-6 py-4 rounded-xl shadow-xl">
               <p className="text-sm font-semibold">Save Money on Groceries</p>
               <p className="text-2xl font-bold">Compare Local Prices</p>
             </div>
