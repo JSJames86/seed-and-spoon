@@ -13,6 +13,7 @@
  * partner. Never present the Together goals as Seed & Spoon's fundraising
  * targets.
  */
+import { FOOD_COST_NOTE } from "@/data/foodCost";
 import { useEffect, useMemo, useState } from "react";
 import {
   calcOutputs,
@@ -176,8 +177,9 @@ export default function ImpactEngine({ need, org, ledger = null }: { need: NeedD
                 <span style={{ fontSize: 22, fontWeight: 800, color: BRAND.green, minWidth: 64 }}>${costPerMeal.toFixed(2)}</span>
               </div>
               <p style={{ margin: "6px 0 0", fontSize: 12, color: BRAND.muted }}>
-                $5 is Seed &amp; Spoon&apos;s standard. {MEAL_EQUIVALENTS_PER_CHILD_WEEK} meal-equivalents per child per week, year-round = {fmtDollar(out.perChild)} per child per year.
+                $5* is Seed &amp; Spoon&apos;s standard. {MEAL_EQUIVALENTS_PER_CHILD_WEEK} meal-equivalents per child per week, year-round = {fmtDollar(out.perChild)} per child per year.
               </p>
+              <p style={{ margin: "6px 0 0", fontSize: 12, color: BRAND.muted }}>{FOOD_COST_NOTE}</p>
             </div>
           </div>
 
@@ -338,7 +340,7 @@ export default function ImpactEngine({ need, org, ledger = null }: { need: NeedD
               </div>
               <div style={{ ...grid(200), marginBottom: 14 }}>
                 <StatCard label="Annual cost" value={fmtDollar(out.annualCost)} sub="year-round, full coverage" />
-                <StatCard label="Cost per meal-equivalent" value={`$${costPerMeal.toFixed(2)}`} sub="fully loaded" />
+                <StatCard label="Cost per meal-equivalent" value={`$${costPerMeal.toFixed(2)}`} sub="food only*" />
                 <StatCard label="Cost per child / year" value={fmtDollar(out.perChild)} />
                 <StatCard label="Children per $100K" value={fmt(out.childrenPer100k)} sub="covered year-round" />
               </div>
@@ -440,7 +442,7 @@ export default function ImpactEngine({ need, org, ledger = null }: { need: NeedD
                   category: "Financial KPIs", color: "#4f46e5",
                   items: [
                     { kpi: "Annual cost", target: fmtDollar(out.annualCost), unit: "projected" },
-                    { kpi: "Cost per meal-equivalent", target: `$${costPerMeal.toFixed(2)}`, unit: "fully loaded" },
+                    { kpi: "Cost per meal-equivalent", target: `$${costPerMeal.toFixed(2)}`, unit: "food only*" },
                     { kpi: "Cost per child / year", target: fmtDollar(out.perChild), unit: "year-round" },
                     { kpi: "Children per $100K", target: fmt(out.childrenPer100k), unit: "annually" },
                     { kpi: "Children per $1M", target: fmt(out.childrenPerMillion), unit: "annually" },

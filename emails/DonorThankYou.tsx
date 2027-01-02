@@ -1,3 +1,4 @@
+import { FOOD_COST_NOTE } from "../data/foodCost";
 import { Section, Heading, Text, Button } from "@react-email/components";
 import Layout, { s } from "./components/Layout";
 import { ORG_TAX_STATUS_LINE, NO_GOODS_OR_SERVICES_LINE } from "@/lib/org";
@@ -28,8 +29,7 @@ export default function DonorThankYou({
       <Text style={s.p}>
         Your gift{amount ? <> of <strong>{amount}</strong></> : null} goes
         straight to the work: weekend meals for kids in Newark who&rsquo;d otherwise go
-        without. At about $5 a meal, support like yours is measured in real
-        plates of food, not overhead.
+        without. Every $5* covers the food for one meal.
       </Text>
 
       {(amount || date) && (
@@ -57,6 +57,8 @@ export default function DonorThankYou({
         {ORG_TAX_STATUS_LINE} {NO_GOODS_OR_SERVICES_LINE} Please keep this email
         for your tax records.
       </Text>
+
+      <Text style={{ ...s.p, fontSize: 13, color: "#6a6a6a" }}>{FOOD_COST_NOTE}</Text>
 
       <Section style={{ margin: "24px 0" }}>
         <Button href="https://seedandspoon.org/impact" style={s.button}>

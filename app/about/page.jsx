@@ -1,5 +1,6 @@
 import FAQAccordion from './FAQAccordion';
 import CapabilityStatementViewer from '@/components/CapabilityStatementViewer';
+import FoodCostNote from '@/components/FoodCostNote';
 import { rootedCommitments, ROOTED_COMMITMENTS_PDF_PATH } from '@/data/rootedCommitments';
 import {
   plantedWithPurpose,
@@ -79,7 +80,7 @@ const CONTENT = {
           'Prepared in a licensed commercial kitchen under a formal HACCP food safety plan, with documented critical control points at cook, cool, and freeze',
           'Matched to each child’s allergen profile through family-level intake before the first box ships',
           'Sealed and verified — tamper-evident seals, per-bag verification against the batch sheet, cold-chain carriers to the doorstep',
-          'Costed up front: we budget food at $5 per meal-equivalent, and we publish our unit costs',
+          'Costed up front: we budget food at $5* per meal-equivalent, and we publish our unit costs',
         ],
         status:
           'Pilot status: launching with 15–25 Newark-area families as funding is secured. Coverage is the standard: every enrolled child, every weekend, no exceptions.',
@@ -101,7 +102,7 @@ const CONTENT = {
     intro: 'Before our first delivery, we have completed:',
     items: [
       'A formal HACCP food safety plan and standard operating procedures covering meal prep, packaging, and delivery',
-      'A published cost model: $5 per meal-equivalent for food, with a full 3-year budget and budget narrative',
+      'A published cost model: $5* per meal-equivalent for food, with a full 3-year budget and budget narrative',
       'Allergen-gated family intake design, so no child ever receives a meal their family didn’t verify',
       {
         text: 'Published research — our white paper, ',
@@ -145,7 +146,7 @@ const CONTENT = {
     cards: [
       {
         title: 'Sponsor a child’s weekend meals',
-        description: 'About $50 covers one child’s full weekend of meals. Your support funds the first pilot cohort.',
+        description: '$50 covers the food for one child’s full weekend of meals. Your support funds the first pilot cohort.',
         buttonText: 'Ways to Give',
         buttonUrl: '/give',
         isPrimary: true,
@@ -540,6 +541,9 @@ function BuildingSection() {
                   <p className="text-gray-800 font-medium bg-orange-50 border-l-4 border-orange-500 pl-4 py-3 rounded">
                     {program.status}
                   </p>
+                  {program.points.some((point) => point.includes('$5*')) && (
+                    <FoodCostNote className="mt-4 text-sm text-gray-600" />
+                  )}
                 </div>
               </div>
             </article>
@@ -583,6 +587,7 @@ function ReadyBeforeDayOneSection() {
               </li>
             ))}
           </ul>
+          <FoodCostNote className="mt-6 text-center text-sm text-gray-600" />
         </div>
       </div>
     </section>

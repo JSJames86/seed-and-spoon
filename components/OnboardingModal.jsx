@@ -26,7 +26,7 @@ const ROLE_STEPS = {
   ],
   donor: [
     { icon: '💚', title: 'Welcome, and thank you!', body: 'Your generosity directly feeds families in Newark. This is your donor portal — track your giving and see your impact.' },
-    { icon: '📊', title: 'Your Impact Dashboard', body: 'Head to your Dashboard to see your total donations, meals provided, and donation history. Every dollar goes directly to the mission.' },
+    { icon: '📊', title: 'Your Impact Dashboard', body: 'Head to your Dashboard to see your total donations, the meals your gifts can fund, and your donation history. Every dollar goes directly to the mission.' },
     { icon: '🙌', title: 'Stay connected', body: 'We\'ll keep you updated on how your support is making a difference. Thank you for believing in Seed & Spoon.' },
   ],
 }
