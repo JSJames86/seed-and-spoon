@@ -15,7 +15,7 @@ const STEPS = [
   {
     number: '02',
     title: 'We Reach Out',
-    body: "Within 48 hours, our team will contact you to confirm details, answer questions, and get everything lined up.",
+    body: "We'll contact you at our earliest convenience to confirm details, answer questions, and get everything lined up.",
   },
   {
     number: '03',
@@ -135,7 +135,7 @@ function SuccessCard({ onReset }) {
         You&apos;re on the list!
       </h3>
       <p className="text-gray-700 mb-6 max-w-md mx-auto">
-        Thank you for stepping up. Our team will reach out within 48 hours to
+        Thank you for stepping up. We&apos;ll reach out at our earliest convenience to
         confirm your drive details and get you everything you need.
       </p>
       <div className="flex flex-col sm:flex-row gap-3 justify-center">
@@ -482,7 +482,7 @@ function RegisterSection() {
         <div className="text-center mb-12">
           <h2 className="text-3xl font-bold text-gray-900 mb-4">Register Your Drive</h2>
           <p className="text-gray-600 text-lg">
-            Fill out the form below and our team will follow up within 48 hours.
+            Fill out the form below and we&apos;ll follow up at our earliest convenience.
           </p>
         </div>
         <div className="bg-gray-50 rounded-2xl p-8 sm:p-10">
