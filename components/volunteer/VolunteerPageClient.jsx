@@ -1,6 +1,14 @@
 'use client';
 import { useState, useEffect } from 'react';
 import { VOLUNTEER_ROLES, VOLUNTEER_CATEGORIES, VOLUNTEER_LOCATIONS } from '@/data/volunteerRoles';
+import {
+  CONTACT_OPTIONS,
+  TRANSPORTATION_OPTIONS,
+  RESUME_MAX_BYTES,
+  RESUME_TYPES,
+  RESUME_TYPE_ERROR,
+  RESUME_SIZE_ERROR,
+} from '@/data/volunteerApplication';
 
 export default function VolunteerPage() {
   const [selectedFilters, setSelectedFilters] = useState({
@@ -59,7 +67,7 @@ export default function VolunteerPage() {
     if (type === 'checkbox') {
       setFormData(prev => ({ ...prev, [name]: checked }));
     } else if (type === 'file') {
-      setFormData(prev => ({ ...prev, [name]: files[0] }));
+      setFormData(prev => ({ ...prev, [name]: files[0] ?? null }));
     } else {
       setFormData(prev => ({ ...prev, [name]: value }));
     }
@@ -90,21 +98,40 @@ export default function VolunteerPage() {
       document.getElementById('roles-group')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
       return;
     }
+    const { resume } = formData;
+    if (resume) {
+      const ext = resume.name.split('.').pop().toLowerCase();
+      const problem = !RESUME_TYPES[ext] ? RESUME_TYPE_ERROR
+        : resume.size > RESUME_MAX_BYTES ? RESUME_SIZE_ERROR
+        : null;
+      if (problem) {
+        setSubmitError(problem);
+        smoothScroll('signup');
+        return;
+      }
+    }
     setIsSubmitting(true);
     setSubmitError(null);
 
     try {
-      const response = await fetch('/api/email/volunteer', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: formData.fullName,
-          email: formData.email,
-          phone: formData.phone || undefined,
-          availability: formData.availability || undefined,
-          interests: formData.roles,
-        }),
-      });
+      const body = new FormData();
+      body.append('payload', JSON.stringify({
+        name: formData.fullName,
+        email: formData.email,
+        phone: formData.phone,
+        preferredContact: formData.preferredContact,
+        interests: formData.roles,
+        availability: formData.availability,
+        linkedin: formData.linkedin,
+        accessibilityNotes: formData.accessibilityNotes,
+        transportation: formData.transportation,
+        message: formData.message,
+        orientationAgreed: formData.orientationAgreed,
+        photoConsent: formData.photoConsent,
+      }));
+      if (resume) body.append('resume', resume);
+
+      const response = await fetch('/api/email/volunteer', { method: 'POST', body });
 
       const result = await response.json();
 
@@ -481,9 +508,7 @@ export default function VolunteerPage() {
                     onChange={handleFormChange}
                     className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-500"
                   >
-                    <option value="email">Email</option>
-                    <option value="text">Text</option>
-                    <option value="phone">Phone Call</option>
+                    {CONTACT_OPTIONS.map((o) => <option key={o.key} value={o.key}>{o.label}</option>)}
                   </select>
                 </div>
 
@@ -545,7 +570,7 @@ export default function VolunteerPage() {
                 {/* Resume Upload */}
                 <div className="mb-6">
                   <label htmlFor="resume" className="block text-gray-700 font-semibold mb-2">
-                    Resume Upload
+                    Resume Upload (optional)
                   </label>
                   <input
                     type="file"
@@ -555,7 +580,7 @@ export default function VolunteerPage() {
                     onChange={handleFormChange}
                     className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-500"
                   />
-                  <p className="text-sm text-gray-500 mt-1">Accepted formats: .pdf, .doc, .docx</p>
+                  <p className="text-sm text-gray-500 mt-1">Accepted formats: .pdf, .doc, .docx, up to 4 MB</p>
                 </div>
 
                 {/* LinkedIn Profile */}
@@ -603,10 +628,7 @@ export default function VolunteerPage() {
                     className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-500"
                   >
                     <option value="">Select one...</option>
-                    <option value="own-vehicle">I have my own vehicle</option>
-                    <option value="public-transit">I use public transportation</option>
-                    <option value="need-ride">I need transportation assistance</option>
-                    <option value="flexible">Flexible/Other</option>
+                    {TRANSPORTATION_OPTIONS.map((o) => <option key={o.key} value={o.key}>{o.label}</option>)}
                   </select>
                 </div>
 

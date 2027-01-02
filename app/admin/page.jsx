@@ -10,6 +10,7 @@ import { supabase } from '@/lib/supabase'
 import BlogTab from '../dashboard/BlogTab'
 import { authFetch } from '@/lib/auth-fetch';
 import { INVITABLE_ROLES } from '@/data/accessRoles';
+import VolunteerApplicationDetails from '@/components/volunteer/VolunteerApplicationDetails'
 
 const ADMIN_EMAIL = 'janelle.shanise@gmail.com'
 
@@ -494,6 +495,7 @@ export default function AdminPage() {
                     <p className="text-xs text-gray-500 mb-3">
                       <span className="font-medium">Availability:</span> {v.availability ?? '—'}
                     </p>
+                    <VolunteerApplicationDetails id={v.id} />
                     <div className="flex gap-2">
                       {['pending', 'approved', 'active', 'declined'].map(s => (
                         <button key={s} onClick={() => updateVolunteerStatus(v.id, s)}
