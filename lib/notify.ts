@@ -42,8 +42,9 @@ const FORMATTERS: Record<string, (record: Record_) => { subject: string; text: s
         r.phone ? `Phone: ${r.phone}` : null,
         interests ? `Interests: ${interests}` : null,
         r.availability ? `Availability: ${r.availability}` : null,
+        r.resume_path ? 'Resume: attached' : null,
         '',
-        'Review it in the admin dashboard, Volunteers tab: https://seedandspoon.org/admin',
+        'See the full application in the admin dashboard, Volunteers tab: https://seedandspoon.org/admin',
       ]
         .filter((l) => l !== null)
         .join('\n'),
